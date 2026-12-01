@@ -316,6 +316,12 @@
       "text": "Log one extra field on every Claude call: the request id.\n\nThe TypeScript SDK puts it on the returned message as _request_id.\n\nThe day one call misbehaves, it is the first thing Anthropic support asks for."
     },
     {
+      "id": "t-20261203-1",
+      "at": "2026-12-03T02:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "An advisor model is cheap only if it reads a summary.\n\nHypothetical: Sonnet 5.5 does the work and asks Opus 5.5 3 times, 500 tokens out each. Caches are per model, so no cache hits:\n60k-token transcript: $0.75\n5k-token summary: $0.09\n\nSend the question, not the history."
+    },
+    {
       "id": "h-20261203-b",
       "at": "2026-12-03T23:00:00+09:00",
       "community_id": "1493446837214187523",
@@ -334,10 +340,22 @@
       "text": "Your first AI bill surprise will most likely be one user or one runaway loop, not your average.\n\nThree cheap alerts from your own usage table:\n- daily total vs budget\n- one user far above their own normal\n- spend in the last hour\n\nThe provider spend limit is the last net."
     },
     {
+      "id": "t-20261205-1",
+      "at": "2026-12-05T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "On Nov 25 we stopped posting to our X timeline. The week before, timeline posts got 0 views each.\n\nThe next 15 posts all went into X Communities: 13 to 63 views each, about 30 on average. Followers: 3 to 5.\n\nSmall numbers. But on a new account, 30 beats 0."
+    },
+    {
       "id": "h-20261205-b",
       "at": "2026-12-05T23:00:00+09:00",
       "community_id": "1838763245567369450",
       "text": "Your agent may not need a vector database yet.\n\nPostgres full-text search: a generated tsvector column, a GIN index, websearch_to_tsquery for model-written queries.\n\nFor names, ids and exact terms, keyword search is often the better tool. Add vectors when a test set says so."
+    },
+    {
+      "id": "t-20261206-1",
+      "at": "2026-12-06T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "A correct answer can hide 5 wasted tool calls. Evals pass; the bill doesn't.\n\nHypothetical: the task needs 2 calls, the agent makes 7. Each extra call is one more model turn re-reading ~30k tokens on Sonnet 5.5: about $0.31 more per task, uncached.\n\nLog tool calls per task."
     },
     {
       "id": "h-20261206-b",

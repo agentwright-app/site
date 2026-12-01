@@ -329,6 +329,12 @@
       "at": "2026-12-28T23:00:00+09:00",
       "text": "Subagents in a Claude product: when a second loop pays off and when it only adds cost, building one as a tool in your existing loop, read-only workers on a cheaper model, and metering the whole tree. Questions go in the comments on the post; we answer there.",
       "link": "https://agentwright.app/blog/subagents-orchestrator-claude-cost/"
+    },
+    {
+      "id": "r-20261201-1",
+      "at": "2026-12-01T16:00:00+09:00",
+      "text": "Good catch. The post keys on the tool_use block id, not the args: INSERT ... ON CONFLICT (tool_use_id) DO NOTHING. It checkpoints every completed turn, so a retry resumes with the same id instead of a fresh call. If you key on args, yes: strip nonces and timestamps first.",
+      "reply_to": "at://did:plc:f4m4v2ffzkfpnww34o3a6ppa/app.bsky.feed.post/3n3fiz6ju2n2i"
     }
   ]
 }
