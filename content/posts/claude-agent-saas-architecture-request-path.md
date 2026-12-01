@@ -36,7 +36,7 @@ The user ID from the session is the only identity the rest of the request trusts
 
 ## 2. Too many requests?
 
-A rate limit protects you from loops, scripts and abuse before they reach the paid API. A fixed-window counter in Postgres is enough at launch scale and needs no extra service: [rate limiting LLM endpoints with Postgres](/blog/rate-limit-llm-endpoints-postgres/).
+A rate limit protects you from loops, scripts and abuse before they reach the paid API. A sliding-window counter in Postgres is enough at launch scale and needs no extra service: [rate limiting LLM endpoints with Postgres](/blog/rate-limit-llm-endpoints-postgres/).
 
 ## 3. Any budget left?
 

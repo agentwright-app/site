@@ -50,24 +50,30 @@ A fixed window ("10 per calendar minute") lets a user send 10 requests at 12:00:
 export const WINDOW_MS = 60_000;
 
 export async function checkRateLimit(subject: string, limit: number, bucket = "agent") {
-  const now = new Date();
-  const windowStart = new Date(now.getTime() - WINDOW_MS);
-  const inWindow = and(eq(rateLimitHits.subject, subject), eq(rateLimitHits.bucket, bucket), gte(rateLimitHits.createdAt, windowStart));
+  return db.transaction(async (tx) => {
+    // One check at a time per subject + bucket; released when the transaction ends.
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`ratelimit:${bucket}:${subject}`}, 0))`);
 
-  const [, [{ used }], [oldest]] = await Promise.all([
+    const now = new Date();
+    const windowStart = new Date(now.getTime() - WINDOW_MS);
+    const mine = and(eq(rateLimitHits.subject, subject), eq(rateLimitHits.bucket, bucket));
+    const inWindow = and(mine, gte(rateLimitHits.createdAt, windowStart));
+
     // Prune this subject's expired rows: cheap with the index, and no cleanup job needed.
-    db.delete(rateLimitHits).where(and(eq(rateLimitHits.subject, subject), eq(rateLimitHits.bucket, bucket), lt(rateLimitHits.createdAt, windowStart))),
-    db.select({ used: count() }).from(rateLimitHits).where(inWindow),
-    db.select({ at: sql<Date>`min(${rateLimitHits.createdAt})` }).from(rateLimitHits).where(inWindow),
-  ]);
+    await tx.delete(rateLimitHits).where(and(mine, lt(rateLimitHits.createdAt, windowStart)));
+    const [{ used, oldest }] = await tx
+      .select({ used: count(), oldest: sql<Date | null>`min(${rateLimitHits.createdAt})` })
+      .from(rateLimitHits)
+      .where(inWindow);
 
-  const resetAt = new Date((oldest?.at ? new Date(oldest.at) : now).getTime() + WINDOW_MS);
-  const retryAfterSec = Math.max(1, Math.ceil((resetAt.getTime() - now.getTime()) / 1000));
+    const resetAt = new Date((oldest ? new Date(oldest) : now).getTime() + WINDOW_MS);
+    const retryAfterSec = Math.max(1, Math.ceil((resetAt.getTime() - now.getTime()) / 1000));
 
-  if (Number(used) >= limit) return { ok: false, limit, remaining: 0, retryAfterSec, resetAt };
+    if (Number(used) >= limit) return { ok: false, limit, remaining: 0, retryAfterSec, resetAt };
 
-  await db.insert(rateLimitHits).values({ subject, bucket });
-  return { ok: true, limit, remaining: Math.max(0, limit - Number(used) - 1), retryAfterSec: 0, resetAt };
+    await tx.insert(rateLimitHits).values({ subject, bucket });
+    return { ok: true, limit, remaining: Math.max(0, limit - Number(used) - 1), retryAfterSec: 0, resetAt };
+  });
 }
 ```
 
@@ -76,8 +82,11 @@ Details that matter:
 - **Rejected requests are not recorded.** Only allowed requests insert a row, so a client that keeps hammering after a 429 does not extend its own lockout forever. Whether that is what you want is a product choice; for paying users it is the friendlier one.
 - **`Retry-After` comes from the oldest hit in the window.** That is the exact moment one slot frees up, so the client can wait precisely instead of guessing.
 - **Pruning happens inline**, scoped to one subject, so the table stays small without a cron job.
+- **Everything runs in one transaction under a per-user lock.** That is what makes the limit hold under a burst; see the next paragraph.
 
-**The race.** Two requests from the same user that arrive in the same millisecond can both count 9 and both insert, so the user gets 11 instead of 10. For a per-minute limit on an endpoint that takes seconds, being off by one under a race is harmless. If you need it exact (credits, not rate limits), use a transaction with `SELECT ... FOR UPDATE` on a per-user row, or Postgres advisory locks.
+**The race, and why the lock is there.** Without the lock, the count and the insert are separate steps, and parallel requests from one user all read the same count before any of them inserts. That is not off by one: a burst gets through whole. Run 20 or 50 requests at once against a limit of 10 and every one of them passes, which is exactly the script or retry storm the limit is meant to stop. `pg_advisory_xact_lock` on a key built from the subject and bucket makes checks for that user and feature run one after another, so a burst of N lets exactly `min(N, limit)` through. Requests from other users do not wait. The lock is released when the transaction commits, so it also works behind transaction-mode poolers (PgBouncer, Neon, Supabase). The cost: while a burst queues, each waiting request holds a pooled connection for a few milliseconds.
+
+*Corrected 2026-12-01.* The first version of this post ran the count and the insert without a transaction and said a race could let through at most one extra request. A reader, sunnatulla_dev, tested it on Postgres 17 and showed in the DEV comments that bursts went through entirely. The code above is the fixed version.
 
 ## Limits per plan
 
@@ -96,7 +105,7 @@ The fallback map keeps a fresh install working before the plans table is seeded.
 
 ## Wiring it into the route
 
-Check the limit **before** you parse the body or touch the model, so a rejected request costs one query and nothing else:
+Check the limit **before** you parse the body or touch the model, so a rejected request costs one short transaction and nothing else:
 
 ```ts
 export async function POST(req: Request) {
