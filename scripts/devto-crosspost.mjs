@@ -2,6 +2,9 @@
 //
 //   node scripts/devto-crosspost.mjs            # publish at most ONE due post (what the daily trigger runs)
 //   node scripts/devto-crosspost.mjs --dry-run  # show what would be published, write the converted body to dist-devto/
+//   node scripts/devto-crosspost.mjs --update <slug> [--dry-run]
+//                                               # replace the body of an already cross-posted article with the
+//                                               # current blog post (after a correction); title and tags stay as they are
 //
 // Schedule: content/devto-schedule.json — [{ "slug", "date": "YYYY-MM-DD", "tags": [≤4 dev.to tags] }].
 // A post is due when its schedule date AND its blog date are on/before today (Korea time).
@@ -42,7 +45,36 @@ async function existingCanonicals() {
   return urls;
 }
 
+async function update(slug) {
+  if (!process.env.DEVTO_API_KEY) throw new Error("DEVTO_API_KEY is not set");
+  const { body } = parse(readFileSync(join(root, "content/posts", `${slug}.md`), "utf8"));
+  const url = `${SITE}/blog/${slug}/`;
+  const markdown = toDevto(body, url);
+  let found = null;
+  for (let page = 1; page < 20 && !found; page++) {
+    const list = await devto(`/articles/me/all?per_page=100&page=${page}`);
+    found = list.find((a) => (a.canonical_url ?? "").replace(/#.*$/, "") === url) ?? null;
+    if (list.length < 100) break;
+  }
+  if (!found) throw new Error(`no dev.to article has canonical_url ${url}`);
+  if (found.body_markdown === markdown) return console.log(`dev.to ${found.id} already matches ${slug}; nothing to do`);
+  if (DRY) {
+    mkdirSync(join(root, "dist-devto"), { recursive: true });
+    writeFileSync(join(root, "dist-devto", `${slug}.current.md`), found.body_markdown ?? "");
+    writeFileSync(join(root, "dist-devto", `${slug}.md`), markdown);
+    return console.log(`[dry-run] would update dev.to ${found.id} (${found.url}); compare dist-devto/${slug}.current.md with dist-devto/${slug}.md`);
+  }
+  const res = await devto(`/articles/${found.id}`, { method: "PUT", body: JSON.stringify({ article: { body_markdown: markdown } }) });
+  console.log(`updated "${res.title}" → ${res.url} (id ${res.id})`);
+}
+
 async function main() {
+  const u = process.argv.indexOf("--update");
+  if (u !== -1) {
+    const slug = process.argv[u + 1];
+    if (!slug || slug.startsWith("--")) throw new Error("usage: --update <slug>");
+    return update(slug);
+  }
   if (!DRY && !process.env.DEVTO_API_KEY) throw new Error("DEVTO_API_KEY is not set");
   const schedule = JSON.parse(readFileSync(join(root, "content/devto-schedule.json"), "utf8"));
   const due = [];
