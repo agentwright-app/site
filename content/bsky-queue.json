@@ -331,6 +331,24 @@
       "link": "https://agentwright.app/blog/subagents-orchestrator-claude-cost/"
     },
     {
+      "id": "b-redact-1229",
+      "at": "2026-12-29T23:00:00+09:00",
+      "text": "Redact personal data before it reaches Claude: what to mask, placeholders from a keyed hash so the prompt cache still hits, redacting tool results too, restoring values in tool inputs and in a streamed answer, and the limits of regexes. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/redact-personal-data-before-claude/"
+    },
+    {
+      "id": "b-resume-1230",
+      "at": "2026-12-30T23:00:00+09:00",
+      "text": "When the connection drops mid-answer: stop the run, or let it finish and resume. An append-only event log with sequence numbers, SSE ids and Last-Event-ID, batched text deltas, client reconnects, and the cost of runs nobody watches.",
+      "link": "https://agentwright.app/blog/resume-agent-stream-after-disconnect/"
+    },
+    {
+      "id": "b-plans-1231",
+      "at": "2026-12-31T23:00:00+09:00",
+      "text": "Different tools and models per plan, gated in code rather than the prompt: one entitlements map, a per-plan tool list that keeps the prompt cache working, a second check when a tool runs, and plan changes mid-conversation. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/agent-tools-models-by-plan/"
+    },
+    {
       "id": "r-20261201-1",
       "at": "2026-12-01T16:00:00+09:00",
       "text": "Good catch. The post keys on the tool_use block id, not the args: INSERT ... ON CONFLICT (tool_use_id) DO NOTHING. It checkpoints every completed turn, so a retry resumes with the same id instead of a fresh call. If you key on args, yes: strip nonces and timestamps first.",

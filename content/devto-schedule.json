@@ -18,5 +18,6 @@
   {"slug": "pdf-uploads-claude-agent-files-api", "date": "2026-12-20", "tags": ["ai", "nextjs", "typescript", "llm"]},
   {"slug": "large-tool-results-agent-token-costs", "date": "2026-12-22", "tags": ["ai", "llm", "typescript", "performance"]},
   {"slug": "agent-memory-across-conversations-claude", "date": "2026-12-25", "tags": ["ai", "postgres", "typescript", "llm"]},
-  {"slug": "claude-effort-levels-per-route-cost", "date": "2026-12-27", "tags": ["ai", "llm", "typescript", "performance"]}
+  {"slug": "claude-effort-levels-per-route-cost", "date": "2026-12-27", "tags": ["ai", "llm", "typescript", "performance"]},
+  {"slug": "redact-personal-data-before-claude", "date": "2026-12-29", "tags": ["ai", "security", "privacy", "typescript"]}
 ]

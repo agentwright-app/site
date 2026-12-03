@@ -453,5 +453,26 @@
     "files": [
       "lib/agent/loop.ts"
     ]
+  },
+  "redact-personal-data-before-claude": {
+    "text": "Agentwright Starter sends the user's message to Claude as written and stores each conversation per user in Postgres; it has no redaction step. Every Claude call goes through runAgent in lib/agent/loop.ts, the one place such a step would go.",
+    "files": [
+      "lib/agent/loop.ts",
+      "app/api/agent/route.ts"
+    ]
+  },
+  "resume-agent-stream-after-disconnect": {
+    "text": "Agentwright Starter streams each run over SSE from POST /api/agent and stops the run when the browser disconnects; the conversation is saved when the run finishes. It has no resumable streams.",
+    "files": [
+      "app/api/agent/route.ts",
+      "components/chat.tsx"
+    ]
+  },
+  "agent-tools-models-by-plan": {
+    "text": "Agentwright Starter has plans with a monthly token cap and a per-minute request limit (plans table in lib/db/schema.ts); every plan gets the same tools and model. Tools are sent sorted by name (lib/agent/tools.ts), so a per-plan list stays cache-friendly.",
+    "files": [
+      "lib/db/schema.ts",
+      "lib/agent/tools.ts"
+    ]
   }
 }
