@@ -1,0 +1,16 @@
+{
+  "name": "agentwright",
+  "description": "Free agent skills from Agentwright for apps built on the Claude API: per-user cost metering and a pre-launch billing and abuse review.",
+  "owner": {
+    "name": "Agentwright",
+    "url": "https://agentwright.app"
+  },
+  "plugins": [
+    {
+      "name": "ai-saas-guardrails",
+      "source": "./plugins/ai-saas-guardrails",
+      "description": "Two skills for developers building a SaaS on the Claude API: claude-api-cost-metering (per-user cost metering, price snapshots, atomic spend caps) and claude-saas-launch-review (read-only pre-launch review: billing, abuse limits, keys, webhooks, tenant isolation, agent tools).",
+      "category": "development"
+    }
+  ]
+}

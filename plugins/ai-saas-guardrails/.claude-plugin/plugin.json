@@ -1,0 +1,13 @@
+{
+  "name": "ai-saas-guardrails",
+  "description": "Two skills for developers building a SaaS on the Claude API: claude-api-cost-metering (per-user cost metering, price snapshots, atomic spend caps) and claude-saas-launch-review (read-only pre-launch review: billing, abuse limits, keys, webhooks, tenant isolation, agent tools).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Agentwright",
+    "url": "https://agentwright.app"
+  },
+  "homepage": "https://github.com/agentwright-app/site/tree/main/plugins/ai-saas-guardrails",
+  "repository": "https://github.com/agentwright-app/site",
+  "license": "MIT",
+  "keywords": ["claude-api", "anthropic", "billing", "metering", "saas", "security-review"]
+}

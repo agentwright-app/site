@@ -43,6 +43,35 @@ hello@agentwright.app. Wrong price? Same address.
 - [Prompt caching savings calculator](https://agentwright.app/tools/prompt-caching-savings-calculator/?utm_source=github-readme) ([source](tools/prompt-caching-savings-calculator/))
 - [AI SaaS margin calculator](https://agentwright.app/tools/ai-saas-margin-calculator/?utm_source=github-readme) ([source](tools/ai-saas-margin-calculator/))
 
+## Free skills for coding agents
+
+Two agent skills for developers building a product on the Claude API, in
+[`plugins/ai-saas-guardrails/`](plugins/ai-saas-guardrails/):
+
+- [`claude-api-cost-metering`](plugins/ai-saas-guardrails/skills/claude-api-cost-metering/SKILL.md):
+  per-user cost metering with cache-aware pricing, integer micro-dollar costs, price snapshots
+  and spend caps that hold under parallel requests.
+- [`claude-saas-launch-review`](plugins/ai-saas-guardrails/skills/claude-saas-launch-review/SKILL.md):
+  a read-only pre-launch review of billing, abuse limits, keys, webhooks, tenant isolation and
+  agent tools.
+
+```bash
+npx skills add agentwright-app/site --skill claude-api-cost-metering
+npx skills add agentwright-app/site --skill claude-saas-launch-review
+```
+
+Pass `--skill` (or the path `agentwright-app/site/plugins/ai-saas-guardrails/skills`): without
+it the skills CLI also lists the third-party skills in `.claude/skills/`, which this repository
+uses for its own maintenance. In Claude Code you can also install both as a plugin:
+
+```
+/plugin marketplace add agentwright-app/site
+/plugin install ai-saas-guardrails@agentwright
+```
+
+**Licence:** only the folder `plugins/ai-saas-guardrails/` is MIT licensed (each skill folder
+has its own `LICENSE` file). The rest of this repository has no open-source licence.
+
 ## What else is in this repository
 
 A complete, working Cloudflare Pages site that sells a digital product:
