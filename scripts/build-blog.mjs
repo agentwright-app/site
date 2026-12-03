@@ -62,6 +62,19 @@ function readingTime(md) {
   return `${Math.max(1, Math.round(words / 220))} min read`;
 }
 
+// Search results show about 60 characters of a title, and Google adds the site name itself, so the
+// " — Agentwright" suffix is only added where the whole title stays short enough to be read.
+const BRAND = " — Agentwright";
+const withBrand = (title, max = 65) => (title.length + BRAND.length <= max ? title + BRAND : title);
+
+// BreadcrumbList structured data for a trail of [name, url] pairs (the last one is the page itself).
+const breadcrumbLd = (trail) =>
+  `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
+  }).replace(/</g, "\\u003c")}</script>`;
+
 const fmtDate = (iso) =>
   new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
@@ -136,7 +149,7 @@ ${KITBOX_CSS}`;
 // Canonical header nav and footer for every page built here (static pages in tools/ and
 // thanks.html carry the same markup by hand). No GitHub link: the kit is not a public repo.
 const NAV = `<nav><a href="/inside/">What's inside</a><a href="/#pricing">Pricing</a><a href="/docs/">Docs</a><a href="/tools/">Tools</a><a href="/blog/">Blog</a><a href="/faq/">FAQ</a></nav>`;
-const FOOTER = `<footer>© 2026 Agentwright · <a href="/inside/">What's inside</a> · <a href="/docs/">Docs</a> · <a href="/changelog/">Changelog</a> · <a href="/compare/ai-saas-boilerplates/">Compare kits</a> · <a href="/alternatives/">Alternatives</a> · <a href="/tools/">Tools</a> · <a href="/blog/">Blog</a> · <a href="/feed.xml">RSS</a> · <a href="/faq/">FAQ</a> · <a href="/legal/">Refunds &amp; license</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@agentwright.app">hello@agentwright.app</a></footer>`;
+const FOOTER = `<footer>© 2026 Agentwright · <a href="/inside/">What's inside</a> · <a href="/docs/">Docs</a> · <a href="/changelog/">Changelog</a> · <a href="/compare/ai-saas-boilerplates/">Compare kits</a> · <a href="/alternatives/">Alternatives</a> · <a href="/claude-agent-saas-boilerplate/">Claude agent boilerplate</a> · <a href="/tools/">Tools</a> · <a href="/blog/">Blog</a> · <a href="/feed.xml">RSS</a> · <a href="/faq/">FAQ</a> · <a href="/legal/">Refunds &amp; license</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@agentwright.app">hello@agentwright.app</a></footer>`;
 // The checkout link (BUY_URL) lives in scripts/lib/kit-box.mjs; the visit beacon counts clicks on buy.polar.sh as buy_click.
 
 function page({ title, description, url, body, meta = "", type = "website", canonical = true }) {
@@ -166,6 +179,7 @@ ${canonical ? `<link rel="canonical" href="${url}">\n` : ""}<link rel="alternate
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 ${meta}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>${CSS}</style>
 </head>
@@ -257,7 +271,11 @@ const allPosts = readdirSync(POSTS_DIR)
     const { meta, body } = parseFrontmatter(readFileSync(join(POSTS_DIR, f), "utf8"));
     const slug = meta.slug ?? f.replace(/\.md$/, "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date ?? "")) throw new Error(`${f}: date must be YYYY-MM-DD`);
-    return { ...meta, slug, body, url: `${SITE}/blog/${slug}/`, reading: readingTime(body), html: marked.parse(body) };
+    // Optional `updated: YYYY-MM-DD`: the day the post's content last changed in a way a reader would
+    // care about (a fix, a new section). It feeds dateModified, the sitemap lastmod and the visible line.
+    if (meta.updated !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(meta.updated)) throw new Error(`${f}: updated must be YYYY-MM-DD`);
+    if (meta.updated && meta.updated < meta.date) throw new Error(`${f}: updated is before date`);
+    return { ...meta, slug, modified: meta.updated ?? meta.date, body, url: `${SITE}/blog/${slug}/`, reading: readingTime(body), html: marked.parse(body) };
   })
   .sort((a, b) => (a.date < b.date ? 1 : -1));
 const built = allPosts.filter((p) => PREVIEW || p.draft !== "true");
@@ -307,24 +325,31 @@ for (const p of built) {
     headline: p.title,
     description: p.description,
     datePublished: p.date,
-    dateModified: p.date,
+    dateModified: p.modified,
     url: p.url,
+    mainEntityOfPage: p.url,
+    image: `${SITE}/og.png?v=3`,
+    inLanguage: "en",
+    ...(p.tags?.length ? { keywords: p.tags.join(", ") } : {}),
     author: { "@type": "Organization", name: "Agentwright", url: SITE },
-    publisher: { "@type": "Organization", name: "Agentwright", url: SITE },
+    publisher: { "@type": "Organization", name: "Agentwright", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}/icon-512.png` } },
   };
+  const crumbs = breadcrumbLd([["Home", `${SITE}/`], ["Blog", `${SITE}/blog/`], [p.title, p.url]]);
   const body = `<article>
 <p class="meta"><a href="/blog/" style="color:inherit;text-decoration:none">← Blog</a></p>
 <h1>${esc(p.title)}</h1>
-<p class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time> · ${p.reading}</p>
+<p class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.modified !== p.date ? ` · updated <time datetime="${p.modified}">${fmtDate(p.modified)}</time>` : ""} · ${p.reading}</p>
 ${withMidBox(p)}
 </article>
 ${postCta(p.slug)}
 ${commentsBlock(p.slug)}`;
   const meta = `<meta property="article:published_time" content="${p.date}T00:00:00Z">
+<meta property="article:modified_time" content="${p.modified}T00:00:00Z">
 ${(p.tags ?? []).map((t) => `<meta property="article:tag" content="${esc(t)}">`).join("\n")}
-<script type="application/ld+json">${JSON.stringify(jsonld)}</script>
+<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>
+${crumbs}
 `;
-  writeFileSync(join(dir, "index.html"), page({ title: `${p.title} — Agentwright`, description: p.description, url: p.url, body, meta, type: "article" }));
+  writeFileSync(join(dir, "index.html"), page({ title: withBrand(p.title), description: p.description, url: p.url, body, meta, type: "article" }));
 }
 
 // Blog index
@@ -454,8 +479,10 @@ const guideUpdated = guideLastmod({ SITE, root });
 function writeSitemap(base, posts) {
 const urls = [
   { loc: `${SITE}/`, lastmod: posts[0]?.date ?? "2026-11-01", priority: "1.0" },
-  { loc: `${SITE}/tools/`, lastmod: "2026-11-01", priority: "0.8" },
-  ...tools.map((t) => ({ loc: `${SITE}/tools/${t.slug}/`, lastmod: "2026-11-01", priority: "0.8" })),
+  // Every tool page shows the shared pricing.json (prices and the date they were checked), so a pricing
+  // check changes them all.
+  { loc: `${SITE}/tools/`, lastmod: pricingUpdated, priority: "0.8" },
+  ...tools.map((t) => ({ loc: `${SITE}/tools/${t.slug}/`, lastmod: pricingUpdated, priority: "0.8" })),
   ...pricingUrls.map((loc) => ({ loc, lastmod: pricingUpdated, priority: "0.8" })),
   ...kitUrls.map((loc) => ({ loc, lastmod: kitUpdated, priority: loc.endsWith("/inside/") ? "0.9" : "0.6" })),
   ...compareUrls.map((loc) => ({ loc, lastmod: compareChecked[loc], priority: "0.8" })),
@@ -466,7 +493,7 @@ const urls = [
   { loc: `${SITE}/terms/`, lastmod: "2026-11-21", priority: "0.3" },
   { loc: `${SITE}/privacy/`, lastmod: "2026-11-12", priority: "0.3" },
   { loc: `${SITE}/blog/`, lastmod: posts[0]?.date ?? "2026-11-01", priority: "0.8" },
-  ...posts.map((p) => ({ loc: p.url, lastmod: p.date, priority: "0.7" })),
+  ...posts.map((p) => ({ loc: p.url, lastmod: p.modified, priority: "0.7" })),
 ];
 writeFileSync(
   join(base, "sitemap.xml"),

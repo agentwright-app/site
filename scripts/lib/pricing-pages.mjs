@@ -58,9 +58,12 @@ export function buildPricingPages({ page, esc, SITE, OUT, pricing }) {
   ];
   const faqLd = (faq) =>
     `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>`;
+  // BreadcrumbList for the visible "Claude API pricing › …" trail of every page under /pricing/claude/.
+  const crumbLd = (name, url) =>
+    `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", `${SITE}/`], ["Claude API pricing", `${SITE}/pricing/claude/`], [name, url]].map(([n, item], i) => ({ "@type": "ListItem", position: i + 1, name: n, item })) })}</script>`;
   const faqHtml = (faq) => faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("");
 
-  const extra = buildCostPages({ page, esc, SITE, OUT, pricing, faqLd, faqHtml, footerLinks, src, kitModels });
+  const extra = buildCostPages({ page, esc, SITE, OUT, pricing, faqLd, crumbLd, faqHtml, footerLinks, src, kitModels });
 
   mkdirSync(join(OUT, "pricing/claude"), { recursive: true });
   writeFileSync(
@@ -117,7 +120,7 @@ ${extra.hubHtml}
         title: `${m.name} API pricing (${asOf}): $${m.input} / $${m.output} per million tokens`,
         description: `${m.name} costs $${m.input} per million input tokens and $${m.output} per million output tokens. Caching and Batch API prices, worked examples per request and per 1,000 requests, and how it compares with other Claude models.`,
         url: `${SITE}/pricing/claude/${m.id}/`,
-        meta: faqLd(faq),
+        meta: faqLd(faq) + crumbLd(m.name, `${SITE}/pricing/claude/${m.id}/`),
         body: `<p class="meta"><a href="/pricing/claude/">Claude API pricing</a> › ${esc(m.name)}</p><h1>${esc(m.name)} API pricing</h1>${src}<article>
 <table><thead><tr><th>Item</th><th>Price per million tokens</th></tr></thead><tbody>
 <tr><td>Input</td><td>$${m.input}</td></tr><tr><td>Output (incl. thinking)</td><td>$${m.output}</td></tr>

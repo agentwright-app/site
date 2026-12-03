@@ -2,6 +2,7 @@
 title: "Rate limiting an LLM endpoint with only Postgres: per-plan limits, 429s and why requests per minute is not enough"
 description: "A sliding-window rate limiter for a Next.js AI endpoint that needs no Redis: one table, one indexed count, per-plan limits, standard rate-limit headers. Plus the second limit every AI product needs, a monthly token or cost cap."
 date: 2026-11-08
+updated: 2026-12-01
 slug: rate-limit-llm-endpoints-postgres
 tags: [nextjs, postgres, ai, saas]
 ---
