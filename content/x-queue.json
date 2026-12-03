@@ -590,6 +590,42 @@
       "at": "2026-12-28T23:00:00+09:00",
       "community_id": "1670204079619055616",
       "text": "A subagent is a second loop with its own context and its own bill.\n\nWorth it for big reading with a small answer: 45k tokens of tickets read by a Haiku worker, 400 tokens back. Not worth it for a task one tool call can do.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20261229-a",
+      "at": "2026-12-29T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Before a user's message goes to an LLM, swap obvious personal data for placeholders:\n\njane@acme.com → [EMAIL_3f9a2c]\n\nDerive the placeholder from a keyed hash, so the same value gets the same placeholder on every turn and the prompt cache still hits."
+    },
+    {
+      "id": "h-20261229-b",
+      "at": "2026-12-29T23:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Redacting user messages is half of it. In most agents, personal data arrives through tools: a CRM lookup, a support ticket, a database row.\n\nRedact every tool result too, and put the real value back only when a tool needs it.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20261230-a",
+      "at": "2026-12-30T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Our kit's /api/agent stops the Claude run when the browser disconnects: the request's abort signal goes straight into the loop.\n\nSimple and cheap. The trade-off: a dropped mobile connection loses the answer, and the user asks again."
+    },
+    {
+      "id": "h-20261230-b",
+      "at": "2026-12-30T23:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "SSE has resume built in. Send `id:` with every event and the browser's EventSource reconnects with a Last-Event-ID header.\n\nThe server still has to replay. Store events with a sequence number and the reconnect is one query: seq > last id.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20261231-a",
+      "at": "2026-12-31T01:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Gate paid features in code, not in the prompt.\n\n\"Only Pro users may search the web\" in a system prompt is a suggestion. Not sending the web_search tool to a free user is a rule.\n\nCheck again when a tool runs, in case one slips through."
+    },
+    {
+      "id": "h-20261231-b",
+      "at": "2026-12-31T23:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Plans in our kit differ in token cap and requests per minute; tools and model are the same for all.\n\nPer-plan tools still fit the prompt cache if each plan's list is filtered and sorted the same way every time: one cache prefix per plan.\n\nMore on our blog, link in profile."
     }
   ]
 }
