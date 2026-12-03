@@ -125,7 +125,7 @@ const KIT_COST = `An estimate is a guess until you measure it. <strong>Agentwrig
 const KIT_NO_DOCS = "The kit does not include document upload or search; it gives you the agent loop, metering and billing those features build on.";
 const DOC_WORKLOADS = new Set(["rag-document-qa", "document-summarization"]);
 
-export function buildCostPages({ page, esc, SITE, OUT, pricing, faqLd, faqHtml, footerLinks, src, kitModels = new Set() }) {
+export function buildCostPages({ page, esc, SITE, OUT, pricing, faqLd, crumbLd = () => "", faqHtml, footerLinks, src, kitModels = new Set() }) {
   const models = [...pricing.models].sort((a, b) => b.input + b.output - (a.input + a.output)); // most expensive first
   const urls = [];
   const bd = pricing.batchDiscount;
@@ -157,7 +157,7 @@ export function buildCostPages({ page, esc, SITE, OUT, pricing, faqLd, faqHtml, 
         title: `${u.title} (${pricing.updated.slice(0, 7)} prices)`,
         description: `Worked cost of a ${u.short.toLowerCase()} on every Claude model: per ${u.unit}, per 1,000 ${u.units} and per month, with and without prompt caching${u.batch ? " and the Batch API" : ""}.`,
         url: `${SITE}/pricing/claude/cost/${u.slug}/`,
-        meta: faqLd(faq),
+        meta: faqLd(faq) + crumbLd(`Cost of a ${u.short.toLowerCase()}`, `${SITE}/pricing/claude/cost/${u.slug}/`),
         body: `<p class="meta"><a href="/pricing/claude/">Claude API pricing</a> › Cost of a ${esc(u.short.toLowerCase())}</p><h1>${esc(u.title)}</h1>${src}<article>
 <p class="lede">A worked estimate you can check line by line. Change the numbers to your own in the <a href="/tools/claude-api-cost-calculator/">cost calculator</a>.</p>
 <h2>What we assume</h2><p>${esc(u.assume)}</p>
@@ -212,7 +212,7 @@ export function buildCostPages({ page, esc, SITE, OUT, pricing, faqLd, faqHtml, 
         title: `${sa} vs ${sb} pricing: ${x(ratioOut)} difference, worked examples (${pricing.updated.slice(0, 7)})`,
         description: `${a.name} costs $${a.input} / $${a.output} per million input / output tokens; ${b.name} costs $${b.input} / $${b.output}. Side-by-side prices, caching and batch rates, and what the gap means per request and per month.`,
         url: `${SITE}/pricing/claude/compare/${slug}/`,
-        meta: faqLd(faq),
+        meta: faqLd(faq) + crumbLd(`${sa} vs ${sb}`, `${SITE}/pricing/claude/compare/${slug}/`),
         body: `<p class="meta"><a href="/pricing/claude/">Claude API pricing</a> › ${esc(sa)} vs ${esc(sb)}</p><h1>${esc(a.name)} vs ${esc(b.name)}: price comparison</h1>${src}<article>
 <p class="lede">${esc(sa)} costs ${x(ratioIn)} as much as ${esc(sb)} for input tokens and ${x(ratioOut)} as much for output tokens. Here is what that difference looks like on real workloads.</p>
 <h2>Prices per million tokens</h2>

@@ -1,5 +1,5 @@
 ---
-title: "Claude API pricing calculator: monthly, per-request and per-user cost in 30 seconds"
+title: "How our free Claude API cost calculator works: the inputs, the prices and what it leaves out"
 description: "A free calculator for Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5 costs. Enter requests, tokens and cache hit rate, get monthly and per-user cost, share the result by link."
 date: 2026-11-01
 slug: claude-api-pricing-calculator

@@ -26,6 +26,7 @@
 <meta name="twitter:description" content="Free remote MCP server: current Claude API prices and cost estimates inside Claude, Cursor or any MCP client.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Claude Pricing MCP Server","url":"https://agentwright.app/tools/claude-pricing-mcp/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Agentwright","url":"https://agentwright.app"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FAFAF9;--ink:#1C1917;--muted:#57534E;--primary:#0F172A;--accent:#F59E0B;--card:#FFFFFF;--line:#E7E5E4;--link:#B45309;--soft:#FFFBEB}
@@ -129,12 +130,12 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
 
 <h2>Where the prices come from</h2>
 <p>The server reads the same price table as our <a href="/tools/claude-api-cost-calculator/">Claude API cost calculator</a>, checked against the official Claude pricing page. Every answer states the date of the table it used. If you spot a wrong price, tell us at <a href="mailto:hello@agentwright.app">hello@agentwright.app</a>.</p>
-<p>The source code is public: <a href="https://github.com/agentwright-app/site/blob/main/functions/mcp.ts">functions/mcp.ts</a>. It is a small, dependency-free implementation of the MCP Streamable HTTP transport on Cloudflare Pages Functions, so it also works as an example of a remote MCP server.</p>
+<p>The source code is public: <a href="https://github.com/agentwright-app/site/blob/main/functions/mcp.ts">functions/mcp.ts</a>. It is a small, dependency-free implementation of the MCP Streamable HTTP transport on Cloudflare Pages Functions, so it also works as an example of a remote MCP server. How it is built, step by step: <a href="/blog/remote-mcp-server-cloudflare-without-sdk/">Build a remote MCP server on Cloudflare Pages without an SDK</a>.</p>
 </section>
 
 <div class="cta"><p><strong>Agentwright Starter</strong> is the client side of MCP: it connects stdio or HTTP MCP servers like this one to its Claude agent loop as tools, through one <code>MCP_SERVERS</code> variable. It does not include an MCP server. <a href="/faq/" style="color:var(--link)">FAQ</a></p><a class="btn" href="/inside/">Read the code</a></div>
 </main>
-<footer>© 2026 Agentwright · <a href="/inside/">What's inside</a> · <a href="/docs/">Docs</a> · <a href="/changelog/">Changelog</a> · <a href="/compare/ai-saas-boilerplates/">Compare kits</a> · <a href="/tools/">Tools</a> · <a href="/blog/">Blog</a> · <a href="/feed.xml">RSS</a> · <a href="/faq/">FAQ</a> · <a href="/legal/">Refunds &amp; license</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@agentwright.app">hello@agentwright.app</a></footer>
+<footer>© 2026 Agentwright · <a href="/inside/">What's inside</a> · <a href="/docs/">Docs</a> · <a href="/changelog/">Changelog</a> · <a href="/compare/ai-saas-boilerplates/">Compare kits</a> · <a href="/alternatives/">Alternatives</a> · <a href="/claude-agent-saas-boilerplate/">Claude agent boilerplate</a> · <a href="/tools/">Tools</a> · <a href="/blog/">Blog</a> · <a href="/feed.xml">RSS</a> · <a href="/faq/">FAQ</a> · <a href="/legal/">Refunds &amp; license</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@agentwright.app">hello@agentwright.app</a></footer>
 </div>
 </body>
 </html>
