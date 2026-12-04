@@ -346,6 +346,12 @@
       "text": "On Nov 25 we stopped posting to our X timeline. The week before, timeline posts got 0 views each.\n\nThe next 15 posts all went into X Communities: 13 to 63 views each, about 30 on average. Followers: 3 to 5.\n\nSmall numbers. But on a new account, 30 beats 0."
     },
     {
+      "id": "t-20261205-2",
+      "at": "2026-12-05T02:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "A tool timeout that's too short can cost more than a slow tool.\n\nA job takes 3 minutes, the harness kills calls at 30s, so the agent polls. Each poll is a model turn that re-reads the context.\n\nHypothetical: Sonnet 5.5, 40k uncached tokens, 10 polls = $0.80 just to wait."
+    },
+    {
       "id": "h-20261205-b",
       "at": "2026-12-05T23:00:00+09:00",
       "community_id": "1838763245567369450",
@@ -358,6 +364,12 @@
       "text": "A correct answer can hide 5 wasted tool calls. Evals pass; the bill doesn't.\n\nHypothetical: the task needs 2 calls, the agent makes 7. Each extra call is one more model turn re-reading ~30k tokens on Sonnet 5.5: about $0.31 more per task, uncached.\n\nLog tool calls per task."
     },
     {
+      "id": "t-20261206-2",
+      "at": "2026-12-06T02:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Caching tool results? Put the user id in the cache key.\n\nKeyed only on the query (\"price for plan Pro\"), a cache can hand one customer's private data to the next customer who asks the same.\n\nKey = tenant id + tool name + normalized args. Never let the model pick the tenant id."
+    },
+    {
       "id": "h-20261206-b",
       "at": "2026-12-06T23:00:00+09:00",
       "community_id": "1493446837214187523",
@@ -368,6 +380,12 @@
       "at": "2026-12-07T01:00:00+09:00",
       "community_id": "1670204079619055616",
       "text": "Never let the model tell your tool who the user is.\n\nIf get_invoices takes user_id as an argument, one sentence hidden in an uploaded PDF can ask for someone else's.\n\nTake the user id from the server session. The model can be fooled; your auth check can't."
+    },
+    {
+      "id": "t-20261207-2",
+      "at": "2026-12-07T02:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Every Claude call in our kit goes through one function.\n\nNo route or component calls the SDK directly. That function refuses a model with no price row, checks the user's plan cap before every turn and records the cost after it.\n\nA second code path = a second, unmetered bill."
     },
     {
       "id": "h-20261207-b",
