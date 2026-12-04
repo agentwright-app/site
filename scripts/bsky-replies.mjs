@@ -7,8 +7,9 @@
 // Read-only: public Bluesky API, no login, no secrets, nothing is posted.
 // A post counts as handled when (a) we already replied under it, (b) content/bsky-queue.json has an item
 // with `reply_to` set to it, or (c) it is listed in content/bsky-replies-seen.json (looked at, no answer).
-// Each listed reply or mention also shows how many of our replies sit above it in its thread; at 3 or more the
-// next answer wraps the conversation up (README "Bluesky replies" in the ops x-growth folder).
+// Each listed reply or mention also shows how many of our replies sit above it in its thread; at 3 or more every
+// further answer is short and carries one link to the matching page on our site (README "Bluesky replies" in
+// the ops x-growth folder).
 // To answer: add {id, at, text, reply_to: "<uri>"} to content/bsky-queue.json; the cron worker posts it at
 // the first :07 at or after `at` and refuses a reply to anyone who did not write to us first.
 import { readFileSync } from "node:fs";
@@ -113,7 +114,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const c of list) {
       console.log(`\n[${c.kind}] ${c.at}  @${c.author.handle} (${c.author.name}; followers ${c.author.followers ?? "?"}, posts ${c.author.posts ?? "?"})`);
       if (c.on) console.log(`  on our post: ${c.on}`);
-      if (c.ourReplies !== undefined) console.log(`  our replies above it in this thread: ${c.ourReplies}${c.ourReplies >= 3 ? "  -> WRAP UP: last reply, point longer questions to our blog comments" : ""}`);
+      if (c.ourReplies !== undefined) console.log(`  our replies above it in this thread: ${c.ourReplies}${c.ourReplies >= 3 ? "  -> SHORT + LINK: short answer plus one link to the matching page on our site" : ""}`);
       console.log(`  text: ${c.text.replace(/\n/g, "\n        ")}`);
       console.log(`  reply_to: ${c.uri}\n  ${c.url}`);
     }
