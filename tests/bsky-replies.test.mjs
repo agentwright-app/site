@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { summoned } from "../workers/cron/bsky.mjs";
-import { pending } from "../scripts/bsky-replies.mjs";
+import { pending, ourRepliesAbove } from "../scripts/bsky-replies.mjs";
 import { checkQueue } from "../scripts/check-queues.mjs";
 
 const ME = "did:plc:pvgxmysqaezcfmornmfrkjod";
@@ -43,4 +43,15 @@ test("check-queues: a Bluesky reply needs a post URI and stays out of 03:00-07:0
   assert.equal(checkQueue("bsky", { posts: [{ id: "r1", at: "2026-11-13T04:00:00+09:00", text: "ok", reply_to: uri }] }, NOW).errors.length, 1);
   assert.equal(checkQueue("bsky", { posts: [{ id: "r1", at: "2026-11-13T15:00:00+09:00", text: "ok", reply_to: "https://bsky.app/profile/x/post/y" }] }, NOW).errors.length, 1);
   assert.equal(checkQueue("x", { posts: [{ id: "r1", at: "2026-11-13T23:00:00+09:00", text: "ok", reply_to: uri }] }, NOW).errors.length, 1);
+});
+
+test("ourRepliesAbove: counts only our replies in the parent chain, not our original post", () => {
+  const node = (did, reply, parent) => ({ post: { author: { did }, record: reply ? { text: "", reply: {} } : { text: "" } }, parent });
+  const O = "did:plc:other";
+  // our post <- them <- us <- them <- us <- them <- us <- (new reply from them)
+  let chain = node(ME, false);
+  for (let i = 0; i < 3; i++) chain = node(ME, true, node(O, true, chain));
+  assert.equal(ourRepliesAbove({ post: {}, parent: chain }, ME), 3);
+  assert.equal(ourRepliesAbove({ post: {}, parent: node(O, true, node(ME, false)) }, ME), 0);
+  assert.equal(ourRepliesAbove(undefined, ME), 0);
 });
