@@ -10,6 +10,7 @@
 //   3. IndexNow: tell Bing/Naver/Yandex about today's post + /blog/ (key file public/<key>.txt);
 //   4. any problem → one "[Agentwright 알림]" mail to 형 via Resend (branded template).
 // The 07:17 KST Claude routine only reads public pages/APIs afterwards and reports in the project.
+// Hourly X/Bluesky problems are NOT mailed (since 2026-12-06): see alerts.mjs.
 //
 // Content is read from the public GitHub repo (main branch), so merged schedule/post changes apply
 // without redeploying this worker. Deploy/redeploy: node scripts/deploy-cron-worker.mjs (interactive).
@@ -19,6 +20,7 @@
 import { SITE, DEVTO_ORG, devtoOrgId, parse, toDevto } from "./devto-format.mjs";
 import { render } from "./render-mail.mjs";
 import { runBsky } from "./bsky.mjs";
+import { noteProblems } from "./alerts.mjs";
 
 const RAW = "https://raw.githubusercontent.com/agentwright-app/site/main";
 const UA = "agentwright-cron/1.0 (+https://agentwright.app)";
@@ -210,7 +212,7 @@ async function runX(env) {
     let community = p.community_id ?? null;
     if (r.status !== 201 && p.community_id) {
       // Community post refused (left the community, removed, policy change): post to the timeline instead.
-      problems.push(`X 글 ${p.id}를 커뮤니티 ${p.community_id}에 올리지 못해(${r.status}) 일반 글로 올렸습니다: ${r.body}`);
+      problems.push(`X 글 ${p.id}를 커뮤니티 ${p.community_id}에 올리지 못해(${r.status}) 일반 글로 다시 시도했습니다: ${r.body.slice(0, 300)}`);
       r = await postToX(env, p.text);
       community = null;
     }
@@ -241,15 +243,14 @@ async function hourly(env) {
     await runX(env);
   } catch (e) {
     console.log(`X error: ${e.message}`);
+    await noteProblems(env, "x", [`X 자동 게시 오류: ${e.message}`]).catch(() => {});
   }
   const problems = await runBsky(env, { get, raw: RAW, ua: UA, today: todayKST() });
-  if (problems.length) {
-    await sendAlert(env, `${todayKST()} Bluesky 자동 게시 알림`, "매시간 도는 Bluesky 자동 게시 작업이 아래 내용을 알려 드립니다. Claude가 프로젝트에서 확인하겠습니다.", problems);
-  }
+  await noteProblems(env, "bsky", problems);
 }
 
 async function alertX(env, problems) {
-  await sendAlert(env, `${todayKST()} X 자동 게시 알림`, "매시간 도는 X 자동 게시 작업이 아래 내용을 알려 드립니다. Claude가 프로젝트에서 확인하겠습니다.", problems);
+  await noteProblems(env, "x", problems);
 }
 
 export default {

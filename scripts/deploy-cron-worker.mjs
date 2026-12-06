@@ -48,6 +48,7 @@ if (/readFileSync|process\./.test(mail)) throw new Error("render-mail.mjs still 
 const modules = {
   "index.mjs": readFileSync(join(root, "workers/cron/index.mjs"), "utf8"),
   "bsky.mjs": readFileSync(join(root, "workers/cron/bsky.mjs"), "utf8"),
+  "alerts.mjs": readFileSync(join(root, "workers/cron/alerts.mjs"), "utf8"),
   "devto-format.mjs": readFileSync(join(root, "scripts/lib/devto-format.mjs"), "utf8"),
   "render-mail.mjs": mail,
 };
