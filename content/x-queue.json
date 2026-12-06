@@ -1,5 +1,5 @@
 {
-  "note": "X posts for the agentwright-cron worker. Each item is posted once at or after `at` (within 3 hours; later than that it is skipped and reported). The worker runs at :07 every hour, so the real posting time is the first :07 at or after `at` (`at` 02:30 goes out at 03:07). No post may really go out between 03:00 and 07:00 KST, so never set `at` between 02:08 and 06:07 KST; night slots are 23:00, 01:00 and 02:00 KST, one item per slot (two items due in the same hour go out an hour apart). No links unless the item is a click-now item (max 1 link post/day). Edit on main; no redeploy needed. Before merging a change to this file run `npm run check:queues` (real posting times, length limits, links to posts that are not open yet). Optional per item: community_id (numeric X Community id the account has joined; posted with share_with_followers, falls back to a normal post + alert if refused; max 1 post per community per KST day, never the same text in two communities). Top-level \"paused\": true stops all posting (emergency stop for policy changes).",
+  "note": "X posts for the agentwright-cron worker. Each item is posted once at or after `at` (within 3 hours; later than that it is skipped and reported). The worker runs at :07 every hour, so the real posting time is the first :07 at or after `at` (`at` 02:30 goes out at 03:07). No post may really go out between 03:00 and 07:00 KST, so never set `at` between 02:08 and 06:07 KST; night slots are 23:00, 01:00 and 02:00 KST, one item per slot (two items due in the same hour go out an hour apart). No links unless the item is a click-now item (max 1 link post/day). Edit on main; no redeploy needed. Before merging a change to this file run `npm run check:queues` (real posting times, length limits, links to posts that are not open yet). Optional per item: community_id (numeric X Community id the account has joined; posted with share_with_followers, falls back to a normal post + alert if refused; max 1 post per community per KST day, never the same text in two communities). Top-level \"paused\": true stops all posting (emergency stop for policy changes). Length is counted the way X counts it (check:queues uses twitter-text): anything that looks like a link, even a bare \"dev.to\" or \"README.md\", counts as 23 characters, an emoji or a CJK character as 2. Write \"DEV Community\", not \"dev.to\", in X text.",
   "posts": [
     {
       "id": "d1-2",
@@ -439,7 +439,13 @@
       "id": "h-20261211-b",
       "at": "2026-12-11T23:00:00+09:00",
       "community_id": "1493446837214187523",
-      "text": "dev.to's rules say AI-assisted posts must say so, and may not promote a business, including your own.\n\nSo our dev.to posts carry an AI note, teach one thing, and stop. No product pitch.\n\nRead each platform's AI rules before you post. They differ a lot."
+      "text": "DEV Community's rules say AI-assisted posts must say so, and may not promote a business, including your own.\n\nSo our posts there carry an AI note, teach one thing, and stop. No product pitch.\n\nRead each platform's AI rules before you post. They differ a lot."
+    },
+    {
+      "id": "h-20261212-a",
+      "at": "2026-12-12T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Our site has a new post every day, and search sends us only a handful of visitors. New domain, slow indexing.\n\nSo in the first weeks, readers come from places where people already are: X Communities, DEV Community, newsletters.\n\nSEO is the long game. Communities are this month."
     },
     {
       "id": "h-20261212-b",

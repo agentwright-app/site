@@ -59,3 +59,12 @@ test("x: two posts to the same community on one KST day, or the same text twice,
   ] }, NOW);
   assert.equal(r.errors.length, 2); // b: same community and day as a; d: same text as c
 });
+
+test("x: length is counted the way X counts it (a bare dev.to is a link, 23 characters)", () => {
+  const text = "x".repeat(260) + " dev.to"; // 267 plain characters, 284 as X counts them
+  const r = checkQueue("x", { posts: [{ id: "a", at: "2026-11-13T23:00:00+09:00", text }] }, NOW);
+  assert.equal(r.errors.length, 1);
+  assert.match(r.errors[0], /284 characters/);
+  const ok = checkQueue("x", { posts: [{ id: "a", at: "2026-11-13T23:00:00+09:00", text: "x".repeat(260) + " DEV Community" }] }, NOW);
+  assert.deepEqual(ok.errors, []);
+});

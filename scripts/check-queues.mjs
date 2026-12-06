@@ -9,10 +9,27 @@
 //      hour, so the real posting time is the first :07 at or after `at`, and 03:00-07:00 KST is ruled out.
 //   2. A Bluesky item linked to a blog post one day before the post's date. Posts open on their KST
 //      date (functions/_middleware.ts); before that the page is 404 and the link card is empty.
+// And (2026-12-06): X refused h-20261206-b (403, "longer than 280 characters") although it had 271
+// characters. X counts the way its twitter-text library does: anything that looks like a link,
+// a bare "dev.to" or "README.md" included, counts as 23, an emoji or a CJK character as 2. This
+// check used to count plain characters; it now uses the same library (`npm install` first).
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { graphemes } from "../workers/cron/bsky.mjs";
+
+let twitterText;
+try {
+  twitterText = (await import("twitter-text")).default;
+} catch {
+  console.error("check-queues needs the twitter-text package to count X posts the way X does. Run `npm install` first.");
+  process.exit(1);
+}
+
+/** Length as X counts it (links 23, emoji and CJK 2), plus the links X finds in the text. */
+export function xLength(text) {
+  return { length: twitterText.parseTweet(text).weightedLength, links: twitterText.extractUrls(text) };
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const HOUR = 60 * 60 * 1000;
@@ -79,9 +96,11 @@ export function checkQueue(name, queue, now = Date.now()) {
     if (texts.has(p.text)) errors.push(`${tag}: same text as ${texts.get(p.text)}`);
     else texts.set(p.text, p.id);
 
-    const len = isX ? [...p.text].length : graphemes(p.text);
+    const xl = isX ? xLength(p.text) : null;
+    const len = isX ? xl.length : graphemes(p.text);
     const max = isX ? X_MAX : BSKY_MAX;
-    if (len > max) errors.push(`${tag}: ${len} characters, limit ${max}`);
+    if (len > max)
+      errors.push(`${tag}: ${len} characters as ${isX ? "X" : "Bluesky"} counts them, limit ${max}${xl?.links.length ? ` (X reads ${xl.links.map((u) => `"${u}"`).join(", ")} as a link, 23 each)` : ""}`);
     if (isX && kstHour(run) >= QUIET[0] && kstHour(run) < QUIET[1])
       errors.push(`${tag}: \`at\` ${kst(at)} KST really goes out at ${kst(run)} KST, inside 03:00-07:00 KST. Use 02:00 or earlier.`);
 
