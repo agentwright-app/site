@@ -134,8 +134,7 @@ before counting stops; the site and sales are not affected when it does.
 `CLOUDFLARE_ACCOUNT_ID`), the writes the counter used per day, and a note on days known to be wrong;
 for days written since stage 0 also landing pages by referrer, an hourly histogram (with a note when one
 hour holds most of a day's new visitors), `kit_click` by page and `price_seen` against views of `/`
-(`scripts/lib/stats-report.mjs`). The cron Worker's 07:00 KST run mails an "[Agentwright 알림]" when
-yesterday's (UTC) day document is missing or has no visitor (`workers/cron/stats-check.mjs`).
+(`scripts/lib/stats-report.mjs`).
 
 ### Launch-list signup
 `functions/api/subscribe.ts` is a Cloudflare Pages Function behind the form on the landing page.
