@@ -19,9 +19,6 @@ const CRONS = [
   "7 * * * *", // hourly at :07, X posts (content/x-queue.json) then Bluesky posts (content/bsky-queue.json)
 ];
 const STATE_KV = "be212341e70a4670889b4f2a93acebd4"; // KV namespace agentwright-cron-state
-// The site's visit counter (Pages binding STATS; same id as scripts/stats.mjs). The Worker only reads
-// yesterday's `day:` document from it, once a day (workers/cron/stats-check.mjs).
-const STATS_KV = "3ccc8a8bd1be4b8f90186b90c8a4614b";
 const MAIL = process.env.MAIL_TEMPLATE ?? "/mnt/project-files/agentwright/mail/render-mail.mjs";
 
 const SECRETS = ["DEVTO_API_KEY", "RESEND_API_KEY", "X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_TOKEN_SECRET"];
@@ -52,7 +49,6 @@ const modules = {
   "index.mjs": readFileSync(join(root, "workers/cron/index.mjs"), "utf8"),
   "bsky.mjs": readFileSync(join(root, "workers/cron/bsky.mjs"), "utf8"),
   "alerts.mjs": readFileSync(join(root, "workers/cron/alerts.mjs"), "utf8"),
-  "stats-check.mjs": readFileSync(join(root, "workers/cron/stats-check.mjs"), "utf8"),
   "devto-format.mjs": readFileSync(join(root, "scripts/lib/devto-format.mjs"), "utf8"),
   "render-mail.mjs": mail,
 };
@@ -62,7 +58,6 @@ const metadata = {
   bindings: [
     ...SECRETS.map((name) => ({ type: "secret_text", name, text: process.env[name] })),
     { type: "kv_namespace", name: "STATE", namespace_id: STATE_KV },
-    { type: "kv_namespace", name: "STATS", namespace_id: STATS_KV },
   ],
 };
 const form = new FormData();
