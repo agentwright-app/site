@@ -31,6 +31,7 @@ header nav{margin-left:auto}
 @media (max-width:560px){header{padding:14px 0}header nav{order:3;width:100%;margin-left:0}}
 .kitbox{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;padding:18px 20px;background:var(--card);margin:36px 0;max-width:720px}
 .kitbox p{margin:0 0 8px;font-size:16px;line-height:1.55}
+.kitbox p a{color:var(--link)}
 .kitbox p.kitbox-terms{color:var(--muted);font-size:14px;margin:0 0 14px}.kitbox-terms b{color:var(--ink)}
 .kitbox-btns{display:flex;flex-wrap:wrap;gap:8px}
 .kitbox a.kb-btn{display:inline-block;background:var(--primary);color:var(--bg);border:1px solid var(--primary);padding:10px 18px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px;line-height:1.4}

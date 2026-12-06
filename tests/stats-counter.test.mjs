@@ -23,7 +23,9 @@ function fakeKv() {
 }
 const NOW = new Date("2026-11-14T10:00:00Z");
 const noWait = async () => {};
-const view = (path, extra = {}) => ({ path, referrer: "", event: "", utm: "", ...extra });
+const view = (path, extra = {}) => ({ path, referrer: "", event: "", utm: "", box: false, ...extra });
+const zeros = () => new Array(24).fill(0);
+const hours = (h, n = 1) => { const a = zeros(); a[h] = n; return a; };
 const day = (kv) => JSON.parse(kv.data.get("day:2026-11-14"));
 
 test("a new visitor costs two writes, another page view one", async () => {
@@ -36,6 +38,7 @@ test("a new visitor costs two writes, another page view one", async () => {
   assert.equal(kv.writes, 4);
   assert.deepEqual(day(kv), {
     w: 4, uv: 1, pv: { "/": 1, "/faq/": 1 }, ref: { "google.com": 1 }, utm: { x: 1 }, ev: { "buy_click:/": 1 }, net: { "Korea Telecom": 1 },
+    land: { "/|google.com": 1 }, hr: hours(10),
   });
 });
 
@@ -94,7 +97,7 @@ test("automated clients and cloud hosts are recognised, people are not", () => {
 });
 
 test("the beacon body: made-up paths and unknown events are refused", () => {
-  assert.deepEqual(S.parseHit('{"p":"/blog/x/","r":"https://t.co/a","u":"Product Hunt!"}'), { path: "/blog/x/", referrer: "https://t.co/a", event: "", utm: "producthunt" });
+  assert.deepEqual(S.parseHit('{"p":"/blog/x/","r":"https://t.co/a","u":"Product Hunt!"}'), { path: "/blog/x/", referrer: "https://t.co/a", event: "", utm: "producthunt", box: false });
   assert.equal(S.parseHit("not json"), null);
   assert.equal(S.parseHit('{"p":"/<script>"}'), null);
   assert.equal(S.parseHit('{"p":"https://evil.example/"}'), null);
@@ -123,4 +126,135 @@ test("referrers: our own pages are not a source", () => {
   assert.equal(S.referrerHost("https://www.google.com/search?q=x"), "google.com");
   assert.equal(S.referrerHost("https://agentwright.app/blog/"), "");
   assert.equal(S.referrerHost("garbage"), "(direct)");
+});
+
+// ---- Stage 0 (2026-12): land, hr, kit_click, price_seen ----
+
+test("land and hr: recorded for a new visitor in the same write, not for later page views", async () => {
+  const kv = fakeKv();
+  const at = new Date("2026-11-14T01:40:00Z");
+  await S.recordHit(kv, view("/blog/count-tokens-before-sending-claude/", { referrer: "https://www.google.com/" }), "a", "SK Broadband", at, noWait);
+  assert.equal(kv.writes, 2, "new visitor: still the marker and the document, nothing more");
+  await S.recordHit(kv, view("/"), "a", "SK Broadband", at, noWait);
+  assert.equal(kv.writes, 3, "later page view: one write");
+  await S.recordHit(kv, view("/faq/"), "b", "Comcast", new Date("2026-11-14T23:59:00Z"), noWait);
+  await S.recordHit(kv, view("/blog/x/", { referrer: "https://agentwright.app/" }), "c", "Comcast", at, noWait);
+  const d = day(kv);
+  assert.deepEqual(d.land, { "/blog/count-tokens-before-sending-claude/|google.com": 1, "/faq/|(direct)": 1, "/blog/x/|(internal)": 1 });
+  const h = zeros(); h[1] = 2; h[23] = 1;
+  assert.deepEqual(d.hr, h);
+  assert.equal(d.uv, 3);
+  assert.equal(d.w, 7);
+});
+
+test("land: at most MAX land keys a day, the rest folded into (other)", () => {
+  const doc = S.emptyDay();
+  for (let i = 0; i < 300; i++) S.applyHit(doc, view(`/p${i}`, { referrer: "https://google.com/" }), true, "", NOW);
+  assert.equal(Object.keys(doc.land).length, 151);
+  assert.equal(doc.land["(other)"], 150);
+  assert.equal(doc.hr[10], 300);
+});
+
+test("an old day document without land or hr is read and extended, not reset", () => {
+  const old = JSON.stringify({ w: 9, uv: 3, pv: { "/": 5 }, ref: { "(direct)": 3 }, utm: {}, ev: { "preview_click:/": 1 }, net: { x: 3 } });
+  const doc = S.parseDay(old);
+  assert.equal(doc.uv, 3);
+  assert.deepEqual(doc.land, {});
+  assert.deepEqual(doc.hr, zeros());
+  assert.deepEqual(S.parseDay(JSON.stringify({ hr: [1, 2] })).hr, zeros(), "a malformed hr is replaced");
+  assert.deepEqual(S.parseDay(JSON.stringify({ land: [1] })).land, {}, "an array is not a map");
+});
+
+test("kit_click and price_seen: accepted only where they mean something", () => {
+  assert.equal(S.parseHit('{"p":"/blog/x/","e":"kit_click"}').event, "kit_click");
+  assert.equal(S.parseHit('{"p":"/","e":"kit_click"}'), null, "kit_click from / itself is not a way to the kit");
+  assert.equal(S.parseHit('{"p":"/","e":"price_seen"}').event, "price_seen");
+  assert.equal(S.parseHit('{"p":"/blog/x/","e":"price_seen"}'), null, "the pricing block is only on /");
+  assert.equal(S.parseHit('{"p":"/blog/x/","e":"preview_click","k":1}').box, true);
+  assert.equal(S.parseHit('{"p":"/blog/x/","e":"buy_click","k":true}').box, true);
+  assert.equal(S.parseHit('{"p":"/blog/x/","e":"preview_click","k":"yes"}').box, false);
+  assert.equal(S.parseHit('{"p":"/","e":"buy_click","k":1}').box, false, "no kit_click on /");
+  assert.equal(S.parseHit('{"p":"/blog/x/","k":1}').box, false, "a page view is never a click");
+  assert.equal(S.parseHit('{"p":"/blog/x/","e":"kit_click","k":1}').box, false, "kit_click is not counted twice");
+});
+
+test("every event is one write; a kit-box button counts its own event and kit_click in that one write", async () => {
+  const kv = fakeKv();
+  const hit = (raw) => S.recordHit(kv, S.parseHit(raw), "", "Comcast", NOW, noWait);
+  await hit('{"p":"/blog/x/","e":"preview_click","k":1}');
+  assert.equal(kv.writes, 1);
+  await hit('{"p":"/blog/x/","e":"kit_click"}');
+  await hit('{"p":"/blog/x/","e":"preview_click"}');
+  await hit('{"p":"/","e":"price_seen"}');
+  await hit('{"p":"/tools/claude-api-cost-calculator/","e":"buy_click","k":1}');
+  assert.equal(kv.writes, 5);
+  const d = day(kv);
+  assert.deepEqual(d.ev, {
+    "preview_click:/blog/x/": 2,
+    "kit_click:/blog/x/": 2,
+    "price_seen:/": 1,
+    "buy_click:/tools/claude-api-cost-calculator/": 1,
+    "kit_click:/tools/claude-api-cost-calculator/": 1,
+  });
+  assert.equal(d.uv, 0, "events never count visitors");
+  assert.equal(d.w, 5);
+  assert.deepEqual(d.hr, zeros());
+});
+
+test("worst case writes per visitor: unchanged for page views, one per event as before", async () => {
+  // A visitor who lands on a post from Google, clicks the kit box's preview button, reads /inside/,
+  // goes to / and scrolls to the pricing block.
+  const kv = fakeKv();
+  const rec = (h, v = "a") => S.recordHit(kv, h, v, "Comcast", NOW, noWait);
+  await rec(view("/blog/x/", { referrer: "https://www.google.com/" }));
+  await rec(S.parseHit('{"p":"/blog/x/","e":"preview_click","k":1}'), "");
+  await rec(view("/inside/"));
+  await rec(S.parseHit('{"p":"/inside/","e":"kit_click"}'), "");
+  await rec(view("/"));
+  await rec(S.parseHit('{"p":"/","e":"price_seen"}'), "");
+  // 2 (new visitor) + 1 + 1 (page views) + 3 events = 7. Before stage 0 the same visit cost 5:
+  // the kit_click and price_seen events did not exist.
+  assert.equal(kv.writes, 7);
+});
+
+// ---- scripts/stats.mjs output ----
+const { formatReport, bursts } = await import("../scripts/lib/stats-report.mjs");
+
+/** A made-up day as the counter would write it (used for the sample in the PR too). */
+export function simulatedDay() {
+  const doc = S.emptyDay();
+  const visit = (path, ref, hour, org = "SK Broadband") => S.applyHit(doc, view(path, { referrer: ref }), true, org, new Date(Date.UTC(2026, 11, 8, hour, 12)));
+  for (let i = 0; i < 8; i++) visit("/blog/count-tokens-before-sending-claude/", "https://www.google.com/", 1);
+  visit("/blog/prompt-caching-claude-agent-loop/", "https://www.google.com/", 6);
+  visit("/", "", 9);
+  visit("/", "https://bsky.app/", 13);
+  visit("/blog/meter-claude-api-costs-per-user-nextjs/", "https://dev.to/", 14);
+  S.applyHit(doc, view("/"), false, "", NOW);
+  S.applyHit(doc, view("/inside/"), false, "", NOW);
+  for (const raw of ['{"p":"/blog/count-tokens-before-sending-claude/","e":"preview_click"}', '{"p":"/blog/count-tokens-before-sending-claude/","e":"kit_click"}', '{"p":"/blog/meter-claude-api-costs-per-user-nextjs/","e":"preview_click","k":1}', '{"p":"/","e":"price_seen"}'])
+    S.applyHit(doc, S.parseHit(raw), false, "", NOW);
+  return doc;
+}
+
+test("stats.mjs prints landing pages by referrer, the hourly histogram with a burst note, kit_click by page and price_seen vs views of /", () => {
+  const doc = simulatedDay();
+  const ev = {};
+  for (const [k, n] of Object.entries(doc.ev)) { const i = k.indexOf(":"); ev[`${k.slice(0, i)}  ${k.slice(i + 1)}`] = n; }
+  const out = formatReport({ since: "2026-12-08", uv: { "2026-12-08": doc.uv }, pv: doc.pv, ref: doc.ref, ev, net: doc.net, writes: { "2026-12-08": doc.w }, days: [["2026-12-08", doc]] });
+  if (process.env.PRINT_STATS_SAMPLE) console.log(out);
+  assert.match(out, /8  \/blog\/count-tokens-before-sending-claude\/  ← google\.com/);
+  assert.match(out, /1  \/  ← \(direct\)/);
+  assert.match(out, /01h    8  #{40}/);
+  assert.match(out, /NOTE: 2026-12-08: 8 of 12 new visitors arrived in one hour \(01:00 UTC\)/);
+  assert.match(out, /kit_click by page[^\n]*\n\s+1  \/blog\/count-tokens-before-sending-claude\/\n\s+1  \/blog\/meter-claude-api-costs-per-user-nextjs\//);
+  assert.match(out, /price_seen vs views of \/: 1 of 3 views of \/ scrolled the pricing block into view \(33%\)/);
+});
+
+test("stats.mjs: no burst note on quiet days, and days from before stage 0 are said to lack the new counters", () => {
+  assert.deepEqual(bursts([["d", { hr: hours(3, 4) }]]), [], "4 visitors is below the minimum");
+  const spread = zeros(); spread[1] = 3; spread[2] = 3;
+  assert.deepEqual(bursts([["d", { hr: spread }]]), [], "half is not most");
+  assert.equal(bursts([["d", { hr: hours(5, 5) }]])[0].hour, 5);
+  const out = formatReport({ since: "2026-11-20", uv: { "2026-11-20": 3 }, days: [["2026-11-20", { uv: 3, pv: {} }]] });
+  assert.match(out, /no day with these counters yet/);
 });

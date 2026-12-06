@@ -6,8 +6,9 @@
  * `STATS` KV namespace:
  *   - `day:<YYYY-MM-DD>`        one JSON document per day (UTC) with every counter: unique
  *                                visitors, page views per path, new visitors per referring site,
- *                                per `utm_source` and per network operator, and the clicks we care
- *                                about (`buy_click`, `preview_click`) per page
+ *                                per `utm_source`, per network operator, per landing page × referring
+ *                                site (`land`) and per UTC hour (`hr`), and the events we care about
+ *                                per page (`buy_click`, `preview_click`, `kit_click`, `price_seen`)
  *   - `v:<YYYY-MM-DD>:<hash>`   "seen today" marker, hash of IP + user agent + date,
  *                                expires after 2 days. No raw IP, no cookie, no email.
  * Days before this version are stored as separate `pv:`, `uv:`, `ref:`, `utm:` and `ev:` keys;

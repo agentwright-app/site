@@ -16,14 +16,24 @@
       "lib/db/schema.ts",
       "app/usage/page.tsx",
       "lib/agent/loop.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Step 3: record and enforce",
+      "file": "lib/billing/metering.ts",
+      "text": "The kit's lib/billing/metering.ts is this file as it ships today: every row also stores the id of the price row behind its cost, and a model without a price fails before the API call: [read it in full on What's inside]."
+    }
   },
   "claude-agent-sdk-vs-your-own-tool-loop": {
     "text": "Agentwright Starter takes option 1: lib/agent/loop.ts is a hand-written streaming loop of about 100 lines with parallel tool calls, a 12-turn guard, prompt caching on the system prompt and per-turn metering. You can read and change every line of it.",
     "files": [
       "lib/agent/loop.ts",
       "lib/agent/tools.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Option 1: your own loop",
+      "file": "lib/agent/loop.ts",
+      "text": "The kit's lib/agent/loop.ts is this option as it ships: about 100 lines with streaming, all tool results in one message, failures returned as is_error results and a 12-turn guard: [read it in full on What's inside]."
+    }
   },
   "snapshot-llm-prices-per-request": {
     "text": "Agentwright Starter ships this as the model_prices table (drizzle/0002_price_snapshots.sql) and usage_events.price_id: recordUsage in lib/billing/metering.ts picks the price in effect at request time and stores the cost and the price id on every row. docs/pricing.md shows how to add a price change as a new row.",
@@ -33,7 +43,12 @@
       "drizzle/0002_price_snapshots.sql",
       "docs/pricing.md",
       "tests/pricing.test.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Snapshot at write time",
+      "file": "lib/billing/metering.ts",
+      "text": "The kit's recordUsage in lib/billing/metering.ts works this way: it throws on a missing price, keeps the price table in memory for a minute and stores price_id and the cost on every row: [read it in full on What's inside]."
+    }
   },
   "verify-lemon-squeezy-webhooks-nextjs": {
     "text": "Agentwright Starter bills through Polar by default (app/api/webhooks/polar/route.ts). For developers who already have a Lemon Squeezy store it keeps this handler as app/api/webhooks/lemonsqueezy/route.ts with lib/billing/lemonsqueezy.ts: HMAC-SHA256 over the raw body with a timing-safe compare, a webhook_events log written before processing, and a 500 on failure so Lemon Squeezy retries. It maps subscription variants to your plans and issues license keys for one-time orders.",
@@ -50,7 +65,12 @@
       "app/api/agent/route.ts",
       "components/chat.tsx",
       "lib/agent/loop.ts"
-    ]
+    ],
+    "inline": {
+      "after": "The route handler",
+      "file": "app/api/agent/route.ts",
+      "text": "The kit's streaming endpoint is app/api/agent/route.ts: the same seven events, with sign-in and the per-plan rate limit checked before the stream starts: [find it in the file list on What's inside]."
+    }
   },
   "prompt-caching-claude-agent-loop": {
     "text": "Agentwright Starter puts one cache breakpoint on the system prompt in lib/agent/loop.ts, keeps tool definitions sorted by name in lib/agent/tools.ts so the cached prefix stays the same, and stores cache reads and writes on every usage_events row. Version 0.4.1 removed per-tool cache_control markers after they pushed requests past the API's limit of four cache breakpoints, with a regression test in tests/tools.test.ts.",
@@ -59,7 +79,12 @@
       "lib/agent/tools.ts",
       "lib/agent/system-prompt.ts",
       "tests/tools.test.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Where the markers go in an agent loop",
+      "file": "lib/agent/loop.ts",
+      "text": "The kit's lib/agent/loop.ts uses marker 2 from this example, the breakpoint on the system prompt with the tools ahead of it, and records cache reads and writes from every response: [read it in full on What's inside]."
+    }
   },
   "rate-limit-llm-endpoints-postgres": {
     "text": "Agentwright Starter ships this limiter as lib/ratelimit/index.ts: a rate_limit_hits table, a one-minute sliding window per user, limits from plans.requests_per_minute (seeded 10/60/200) and 429 responses with Retry-After from app/api/agent/route.ts. The monthly cap from the second half of the post is a token cap, enforced by assertWithinCap in lib/billing/metering.ts.",
@@ -68,20 +93,35 @@
       "app/api/agent/route.ts",
       "lib/billing/metering.ts",
       "scripts/seed.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Wiring it into the route",
+      "file": "lib/ratelimit/index.ts",
+      "text": "The kit's app/api/agent/route.ts runs this check before the agent starts and answers 429 with Retry-After; its limiter, lib/ratelimit/index.ts, is a one-minute sliding window over a rate_limit_hits table: [find it in the file list on What's inside]."
+    }
   },
   "evals-for-claude-agents-typescript": {
     "text": "Agentwright Starter ships this runner as evals/run.ts with three golden cases in evals/cases.ts: it runs them through the real agent loop without a database, checks tool calls, text and turn counts, prints cost per case and exits non-zero on failure. Run it against another model with npm run eval -- --model <id>.",
     "files": [
       "evals/run.ts",
       "evals/cases.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Cases as data",
+      "file": "evals/cases.ts",
+      "text": "These are the three cases the kit ships in evals/cases.ts, and its evals/run.ts sends them through the real agent loop: [read the cases in full on What's inside]."
+    }
   },
   "remote-mcp-server-cloudflare-without-sdk": {
-    "text": "Agentwright Starter does not include an MCP server; it is the client side: lib/agent/mcp.ts connects stdio or Streamable HTTP servers like this one through a single MCP_SERVERS variable and registers their tools in the agent loop. Point it at the server you build here and your agent can call it.",
+    "text": "The server this post builds is live at agentwright.app/mcp: [add it to Claude, Cursor or Claude Code](/tools/claude-pricing-mcp/) for current Claude prices and cost estimates, free and without sign-up. To call servers like it from your own product, Agentwright Starter's lib/agent/mcp.ts connects them to its agent loop through one MCP_SERVERS variable.",
     "files": [
       "lib/agent/mcp.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Testing with the official client",
+      "file": "lib/agent/mcp.ts",
+      "text": "On the client side, the kit's lib/agent/mcp.ts connects Streamable HTTP servers like this one from one MCP_SERVERS entry and registers their tools in its agent loop: [find it in the file list on What's inside]."
+    }
   },
   "mcp-servers-as-tools-in-your-agent": {
     "text": "Agentwright Starter ships this layer as lib/agent/mcp.ts: stdio and Streamable HTTP servers from one MCP_SERVERS variable, tools named <server>__<tool>, a per-server allowTools list and graceful failure per server. Tool definitions are sorted by name and carry no cache_control markers (lib/agent/tools.ts), so the cached prefix stays the same from one request to the next.",
@@ -89,7 +129,12 @@
       "lib/agent/mcp.ts",
       "lib/agent/tools.ts",
       "tests/tools.test.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Connect once per process",
+      "file": "lib/agent/loop.ts",
+      "text": "The kit makes this call in lib/agent/loop.ts: runAgent awaits connectMcpServers() before its first model turn, and lib/agent/mcp.ts reads the same MCP_SERVERS variable: [read the loop in full on What's inside]."
+    }
   },
   "price-ai-saas-plan-margins": {
     "text": "Agentwright Starter stores each plan's monthly token cap and requests-per-minute limit in the plans table (seeded by scripts/seed.ts), records the dollar cost of every request per user, and shows usage against the cap on /usage. Once this post has helped you pick your numbers, applying them means changing rows in the plans table, not building a feature.",
@@ -130,7 +175,12 @@
     "files": [
       "lib/billing/metering.ts",
       "lib/db/schema.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Check the worst case before each call",
+      "file": "lib/billing/metering.ts",
+      "text": "The kit's lib/billing/metering.ts makes the token version of this check before every model turn (assertWithinCap) and stores each call's cost in micro-USD, the column a dollar budget sums: [read it in full on What's inside]."
+    }
   },
   "structured-outputs-claude-typescript": {
     "text": "The kit does not include a structured-output helper. What it has is lib/agent/tools.ts, which defines tools with Zod schemas, converts them to JSON Schema for Claude and validates the model's input against that schema before the tool runs; its eval runner (evals/run.ts) is where an extraction check would go.",
@@ -147,12 +197,16 @@
     ]
   },
   "store-agent-conversations-append-only": {
-    "text": "The agent loop in Agentwright Starter (lib/agent/loop.ts) returns the full history with every content block, including tool calls and tool results, and app/api/agent/route.ts saves it per user in the conversations table. The history is one jsonb column per conversation, rewritten after each run rather than stored as append-only rows, and it is deleted together with the user (onDelete cascade in lib/db/schema.ts).",
     "files": [
       "lib/agent/loop.ts",
       "app/api/agent/route.ts",
       "lib/db/schema.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Store content blocks, not text",
+      "file": "lib/agent/loop.ts",
+      "text": "The kit's agent loop has this exact line: lib/agent/loop.ts keeps each turn's full content array, tool calls and results included, and returns the whole history for the route to store: [read the loop in full on What's inside]."
+    }
   },
   "find-most-expensive-users-sql": {
     "text": "The kit does not ship these six queries or an admin cost report, but it records the usage_events table they run on: one row per model call with user, model, token counts including cache reads and writes, cost in micro-USD and price_id (lib/db/schema.ts, lib/billing/metering.ts). Each user sees their own month on /usage.",
@@ -197,11 +251,16 @@
     ]
   },
   "count-tokens-before-sending-claude": {
-    "text": "The kit does not call count_tokens. It checks the rate limit before each request and the plan cap before each model turn, and records exact usage from each response with a price snapshot (lib/billing/metering.ts); a count before sending, as described in this post, would go just before assertWithinCap in lib/agent/loop.ts.",
+    "text": "Agentwright Starter records the exact usage of every Claude response per user, with a price snapshot (lib/billing/metering.ts), and checks the user's plan cap before every model turn in lib/agent/loop.ts. A count_tokens call from this post would go just before that check (assertWithinCap); the kit itself does not make one.",
     "files": [
       "lib/agent/loop.ts",
       "lib/billing/metering.ts"
-    ]
+    ],
+    "inline": {
+      "after": "When not to call it: the agent loop",
+      "file": "lib/agent/loop.ts",
+      "text": "The kit's agent loop reads these same usage fields after every turn and records them per user with a price snapshot: lib/agent/loop.ts is one of the three files you can [read in full on What's inside]."
+    }
   },
   "long-agent-conversations-compaction-context-editing": {
     "text": "Agentwright Starter does not turn on context editing or compaction; its loop sends the full stored history on every run. It keeps each assistant turn as the API's full content blocks and records usage per response, so either feature can be added in lib/agent/loop.ts and its cost shows up on /usage.",
@@ -363,7 +422,12 @@
     "text": "Agentwright Starter's agent loop already does this: lib/agent/loop.ts runs every tool call of a turn with Promise.all, returns a failed call as an is_error result, and sends all results back in one user message.",
     "files": [
       "lib/agent/loop.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Rule 2: run the calls concurrently",
+      "file": "lib/agent/loop.ts",
+      "text": "The kit's lib/agent/loop.ts runs a turn's tool calls this way, with Promise.all, returns a failed call as an is_error result and sends all results back in one user message: [read it in full on What's inside]."
+    }
   },
   "api-keys-for-your-ai-saas-users": {
     "text": "Agentwright Starter has no user API keys. Its agent route (app/api/agent/route.ts) signs users in with Auth.js and runs each request through the rate limit (lib/ratelimit/index.ts) and the monthly cap (lib/billing/metering.ts), which is the path an API key from this post should join.",

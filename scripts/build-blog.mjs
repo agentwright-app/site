@@ -9,7 +9,7 @@ import { marked } from "marked";
 import { buildPricingPages } from "./lib/pricing-pages.mjs";
 import { priceAlertBox, wantsPriceAlert, PRICE_ALERT_MARK } from "./lib/price-alert.mjs";
 import { markedHighlight, HL_CSS } from "./lib/highlight.mjs";
-import { buildKitPages, renderLanding } from "./lib/kit-pages.mjs";
+import { buildKitPages, renderLanding, insideLink, kitAnchors, loadKit } from "./lib/kit-pages.mjs";
 import { buildComparePages, compareLastmod } from "./lib/compare-page.mjs";
 import { buildAlternativePages, alternativeLastmod } from "./lib/alternative-pages.mjs";
 import { buildGuidePages, guideLastmod } from "./lib/guide-pages.mjs";
@@ -292,26 +292,62 @@ const POST_CTA = JSON.parse(readFileSync(join(root, "content/post-cta.json"), "u
 }
 const CTA_FALLBACK = KIT_ONE_LINE;
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// File paths named in a sentence become <code>; `[label](/path/)` becomes a link to one of our own pages.
+function ctaHtml(text, files) {
+  let html = esc(text);
+  const re = [...files].sort((a, b) => b.length - a.length).map((f) => reEsc(esc(f)));
+  if (re.length) html = html.replace(new RegExp(`(?<![\\w/.-])(${re.join("|")})(?![\\w/-])`, "g"), "<code>$1</code>");
+  return html.replace(/\[([^\]]+)\]\((\/[a-z0-9\/#._-]*)\)/g, (_, label, href) => `<a href="${href}">${label}</a>`);
+}
 function postCta(slug) {
   const entry = POST_CTA[slug];
-  let text = CTA_FALLBACK;
-  if (entry) {
-    text = esc(entry.text);
-    const files = [...(entry.files ?? [])].sort((a, b) => b.length - a.length).map((f) => reEsc(esc(f)));
-    if (files.length) text = text.replace(new RegExp(`(?<![\\w/.-])(${files.join("|")})(?![\\w/-])`, "g"), "<code>$1</code>");
+  // An entry may carry only an in-text link (`inline`, below) and keep the neutral box text.
+  if (!entry?.text) return kitBox(CTA_FALLBACK);
+  return kitBox(ctaHtml(entry.text, entry.files ?? []));
+}
+// In-text link to the kit (stage 0, 2026-12): `inline` in a post's content/post-cta.json entry puts ONE sentence
+// at the end of a section whose code has a counterpart in the kit, linking to that file's anchor on /inside/:
+//   "inline": { "after": "<the section's ## heading, exact>", "file": "lib/billing/metering.ts",
+//               "text": "The kit's lib/billing/metering.ts …: [read it in full on What's inside]." }
+// The [label] becomes the link to /inside/#<file anchor>. Like the kit box it is page-only: the Markdown, the RSS
+// feed and the dev.to copy (built from the Markdown) never contain it. The build fails on a heading that is not in
+// the post, a section without code, a file /inside/ does not list, or "in full" for a file that is only listed.
+const KIT = loadKit(root);
+const KIT_ANCHORS = KIT ? kitAnchors(KIT) : new Map();
+function withInlineKitLink(slug, body) {
+  const inl = POST_CTA[slug]?.inline;
+  if (!inl) return body;
+  const where = `content/post-cta.json "${slug}".inline`;
+  const href = insideLink(root, inl.file);
+  const labels = [...inl.text.matchAll(/\[([^\]]+)\]/g)];
+  if (labels.length !== 1 || /\]\(/.test(inl.text)) throw new Error(`${where}: text needs exactly one [label] for the link`);
+  if (/in full/i.test(inl.text) && KIT_ANCHORS.get(inl.file)?.at !== "full")
+    throw new Error(`${where}: ${inl.file} is only listed on /inside/, not shown in full`);
+  const html = ctaHtml(inl.text.replace(/\[([^\]]+)\]/, `[$1](${href})`), [...new Set([inl.file, ...(POST_CTA[slug].files ?? [])])]);
+  const lines = body.split("\n");
+  let fence = false, start = -1, end = lines.length, code = false;
+  for (let i = 0; i < lines.length; i++) {
+    if (/^(```|~~~)/.test(lines[i])) { fence = !fence; if (start >= 0) code = true; continue; }
+    if (fence) continue;
+    if (start < 0 && lines[i] === `## ${inl.after}`) start = i;
+    else if (start >= 0 && (/^#{1,2} /.test(lines[i]) || lines[i].trim() === "<!-- site-only -->")) { end = i; break; }
   }
-  return kitBox(text);
+  if (start < 0) throw new Error(`${where}: no heading "## ${inl.after}" in the post`);
+  if (!code) throw new Error(`${where}: section "${inl.after}" has no code block`);
+  while (end > start && !lines[end - 1].trim()) end--;
+  lines.splice(end, 0, "", `<p class="kit-pointer kit-inline">${html}</p>`);
+  return lines.join("\n");
 }
 // Long posts (6+ min, 6+ sections) also get the box once in the middle: before the section
 // heading closest to the halfway point, never before the first two sections. Page only; the
 // RSS feed and the dev.to copy (built from the Markdown) never contain it.
-function withMidBox(p) {
+function withMidBox(p, html = p.html) {
   const mins = parseInt(p.reading, 10);
-  const starts = [...p.html.matchAll(/^<h2[\s>]/gm)].map((m) => m.index);
-  if (mins < 6 || starts.length < 6) return p.html;
-  const half = p.html.length / 2;
+  const starts = [...html.matchAll(/^<h2[\s>]/gm)].map((m) => m.index);
+  if (mins < 6 || starts.length < 6) return html;
+  const half = html.length / 2;
   const at = starts.slice(2, -1).reduce((best, i) => (Math.abs(i - half) < Math.abs(best - half) ? i : best));
-  return `${p.html.slice(0, at)}${kitBox()}\n${p.html.slice(at)}`;
+  return `${html.slice(0, at)}${kitBox()}\n${html.slice(at)}`;
 }
 const queued = built.filter((p) => !posts.includes(p)).sort((a, b) => (a.date < b.date ? -1 : 1));
 const futureDates = [...new Set(queued.map((p) => p.date))].sort();
@@ -339,7 +375,7 @@ for (const p of built) {
 <p class="meta"><a href="/blog/" style="color:inherit;text-decoration:none">← Blog</a></p>
 <h1>${esc(p.title)}</h1>
 <p class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.modified !== p.date ? ` · updated <time datetime="${p.modified}">${fmtDate(p.modified)}</time>` : ""} · ${p.reading}</p>
-${withMidBox(p)}
+${withMidBox(p, POST_CTA[p.slug]?.inline ? marked.parse(withInlineKitLink(p.slug, p.body)) : p.html)}
 </article>
 ${postCta(p.slug)}
 ${commentsBlock(p.slug)}`;
@@ -491,7 +527,7 @@ const urls = [
   { loc: `${SITE}/faq/`, lastmod: FAQ_UPDATED, priority: "0.6" },
   { loc: `${SITE}/legal/`, lastmod: "2026-11-03", priority: "0.3" },
   { loc: `${SITE}/terms/`, lastmod: "2026-11-21", priority: "0.3" },
-  { loc: `${SITE}/privacy/`, lastmod: "2026-11-12", priority: "0.3" },
+  { loc: `${SITE}/privacy/`, lastmod: "2026-12-06", priority: "0.3" },
   { loc: `${SITE}/blog/`, lastmod: posts[0]?.date ?? "2026-11-01", priority: "0.8" },
   ...posts.map((p) => ({ loc: p.url, lastmod: p.modified, priority: "0.7" })),
 ];
@@ -604,10 +640,18 @@ writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/
 // Cookieless visit counter (functions/api/hit.ts): add one beacon to every HTML page in dist/.
 {
   // Owner opt-out: open any page once with ?notrack=1 (per browser/device) to stop counting your own visits; ?notrack=0 undoes it.
-  // Also counts new visitors per ?utm_source= and clicks on checkout links (buy_click) and on the code preview (preview_click).
+  // Also counts new visitors per ?utm_source= and these events (lib/stats.ts), each with the page path:
+  //   buy_click      a click on a checkout link (buy.polar.sh)
+  //   preview_click  a click on any link that starts with /inside/ (anchors such as /inside/#lib-agent-loop-ts included)
+  //   kit_click      on a page other than "/": a click on a link to "/" or "/#pricing", or on a button in a kit box
+  //                  (.kitbox .kb-btn; a text link inside a box is not a button); a kit-box button that is already a buy_click or preview_click sends that event with
+  //                  k:1 instead, and the server counts both in one write
+  //   price_seen     on "/": the pricing block (#pricing) came into view; at most once per page view, and only
+  //                  after the page view itself was sent, so it is never sent where a page view is not
   // Not counted: automated browsers (navigator.webdriver), pages closed or left in the background before
   // they were visible for three seconds, and the 404 page (crawlers guess addresses such as /login).
-  const BEACON = `<script>var n=0,u="";try{var s=new URLSearchParams(location.search),q=s.get("notrack");u=s.get("utm_source")||"";if(q==="1")localStorage.setItem("aw_notrack","1");if(q==="0")localStorage.removeItem("aw_notrack");n=localStorage.getItem("aw_notrack")}catch(e){}try{if(!n&&!navigator.webdriver){var d=0,t=0,v=function(){clearTimeout(t);if(!d&&document.visibilityState==="visible")t=setTimeout(function(){d=1;navigator.sendBeacon("/api/hit",JSON.stringify({p:location.pathname,r:document.referrer,u:u}))},3000)};document.addEventListener("visibilitychange",v);v();document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"",ev=h.indexOf("buy.polar.sh")>=0?"buy_click":(h.indexOf("/inside/")===0?"preview_click":"");if(ev)navigator.sendBeacon("/api/hit",JSON.stringify({e:ev,p:location.pathname}))},true)}}catch(e){}</script>`;
+  // Wrapped in a function so its short variable names cannot clash with a page's own scripts.
+  const BEACON = `<script>(function(){var n=0,u="";try{var s=new URLSearchParams(location.search),q=s.get("notrack");u=s.get("utm_source")||"";if(q==="1")localStorage.setItem("aw_notrack","1");if(q==="0")localStorage.removeItem("aw_notrack");n=localStorage.getItem("aw_notrack")}catch(e){}try{if(!n&&!navigator.webdriver){var P=location.pathname,b=function(o){navigator.sendBeacon("/api/hit",JSON.stringify(o))},d=0,t=0,w=0,f=function(){if(d&&w===1){w=2;b({e:"price_seen",p:P})}},v=function(){clearTimeout(t);if(!d&&document.visibilityState==="visible")t=setTimeout(function(){d=1;b({p:P,r:document.referrer,u:u});f()},3000)};document.addEventListener("visibilitychange",v);v();var g=P==="/"&&document.getElementById("pricing");if(g&&window.IntersectionObserver){var o=new IntersectionObserver(function(x){for(var i=0;i<x.length;i++)if(x[i].isIntersecting&&!w){w=1;o.disconnect();f()}});o.observe(g)}document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"",k=P!=="/"&&a.classList.contains("kb-btn")&&a.closest(".kitbox")?1:0,ev=h.indexOf("buy.polar.sh")>=0?"buy_click":(h.indexOf("/inside/")===0?"preview_click":(P!=="/"&&(k||h==="/"||h==="/#pricing")?"kit_click":""));if(ev){var m={e:ev,p:P};if(k&&ev!=="kit_click")m.k=1;b(m)}},true)}}catch(e){}})()</script>`;
   const walk = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true })) {
       const f = join(d, e.name);
