@@ -39,6 +39,48 @@ const DOC_TITLES = {
 
 const n = (x) => x.toLocaleString("en-US");
 
+// ---- Per-file anchors on /inside/ ----
+// Every file of the kit has one stable id on /inside/: "lib/agent/loop.ts" → #lib-agent-loop-ts, a folder
+// row of the file map such as "drizzle/" → #dir-drizzle. Posts link to them (content/post-cta.json
+// `inline`), so an id must never change for a file that keeps its path. Where the id sits:
+//   - the three files shown in full: on their heading (with a visible # link);
+//   - files named in the file map: on their path in that table;
+//   - every other file: on its row in "All files with line counts" (a <details>; a small script opens it
+//     when the address points inside it).
+// Anchors add no code to the page: the same three files stay the only ones shown in full.
+const RESERVED_IDS = new Set(["files", "code", "tests", "docs", "not", "buy"]);
+export const fileAnchor = (path) =>
+  (path.endsWith("/") ? "dir-" : "") + path.replace(/\/+$/, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-+|-+$/g, "").toLowerCase();
+// "app/chat/page.tsx + components/chat.tsx", "AGENTS.md, CLAUDE.md" → one entry per path.
+const rowPaths = (path) => path.split(/\s*(?:\+|,)\s*/).map((x) => x.trim()).filter(Boolean);
+
+/** Where each file and file-map folder gets its id: Map<path, { id, at: "full" | "map" | "list" }>. Throws on a clash. */
+export function kitAnchors(kit) {
+  const { meta, layout } = kit;
+  const out = new Map();
+  const used = new Map();
+  const put = (path, at) => {
+    if (out.has(path)) return;
+    const id = fileAnchor(path);
+    if (RESERVED_IDS.has(id)) throw new Error(`/inside/: the id #${id} for ${path} is already a section id`);
+    if (used.has(id)) throw new Error(`/inside/: ${path} and ${used.get(id)} would share the id #${id}`);
+    used.set(id, path);
+    out.set(path, { id, at });
+  };
+  for (const p of meta.previewFiles) put(p, "full");
+  for (const row of layout) for (const p of rowPaths(row.path)) put(p, "map");
+  for (const f of meta.files) put(f.path, "list");
+  return out;
+}
+
+/** The /inside/ link for one kit file; throws when the file is not listed there (a typo in post-cta.json). */
+export function insideLink(root, path) {
+  const kit = loadKit(root);
+  const a = kit && kitAnchors(kit).get(path);
+  if (!a) throw new Error(`/inside/ lists no file ${path}`);
+  return `/inside/#${a.id}`;
+}
+
 export function loadKit(root) {
   const dir = join(root, "content/kit");
   if (!existsSync(join(dir, "meta.json"))) return null;
@@ -262,19 +304,36 @@ export function buildKitPages({ page, esc, SITE, OUT, root }) {
 <pre><code>$ npm run eval -- --model claude-haiku-5-5\n${out("eval.txt")}</code></pre>`;
     }
   }
+  const anchors = kitAnchors(kit);
+  const idOf = (p) => anchors.get(p).id;
+  const mapCode = (p) => {
+    const a = anchors.get(p);
+    return a.at === "map" ? `<code id="${a.id}">${esc(p)}</code>` : `<code>${esc(p)}</code>`;
+  };
   const fileRows = layout
-    .map((f) => `<tr><td><code>${esc(f.path)}</code></td><td>${esc(f.note).replace(/`([^`]+)`/g, "<code>$1</code>")}</td></tr>`)
+    .map((f) => {
+      const paths = rowPaths(f.path);
+      // Keep the README's joiners ("a + b", "a, b") as they are; only the paths become anchors.
+      const cell = f.path.split(/(\s*(?:\+|,)\s*)/).map((part) => (paths.includes(part.trim()) && part.trim() === part ? mapCode(part) : esc(part))).join("");
+      const full = paths.filter((p) => anchors.get(p).at === "full").map((p) => ` <a href="#${idOf(p)}">Read it in full</a>.`).join("");
+      return `<tr><td>${cell}</td><td>${esc(f.note).replace(/`([^`]+)`/g, "<code>$1</code>")}${full}</td></tr>`;
+    })
     .join("\n");
   // The table above is the README's file map (folders grouped). This is the literal list: every tracked file.
   const allFiles = meta.files
-    .map((f) => `<tr><td><code>${esc(f.path)}</code></td><td>${n(f.lines)}</td></tr>`)
+    .map((f) => {
+      const a = anchors.get(f.path);
+      return a.at === "list"
+        ? `<tr id="${a.id}"><td><code>${esc(f.path)}</code></td><td>${n(f.lines)}</td></tr>`
+        : `<tr><td><a href="#${a.id}"><code>${esc(f.path)}</code></a></td><td>${n(f.lines)}</td></tr>`;
+    })
     .join("\n");
   const previews = meta.previewFiles
     .map((p) => {
       const note = PREVIEW_NOTES[p] ?? { title: p, intro: "" };
       const code = readFileSync(join(dir, "files", p), "utf8").replace(/\n+$/, "");
-      const id = p.replace(/[^a-z0-9]+/gi, "-");
-      return `<h3 id="${id}">${esc(note.title)}: <code>${esc(p)}</code></h3>
+      const id = idOf(p);
+      return `<h3 id="${id}">${esc(note.title)}: <code>${esc(p)}</code> <a class="file-link" href="#${id}" aria-label="Link to ${esc(p)}">#</a></h3>
 <p>${esc(note.intro)}</p>
 <pre class="file"><code class="language-ts">${hl(code, "ts")}</code></pre>`;
     })
@@ -306,7 +365,7 @@ export function buildKitPages({ page, esc, SITE, OUT, root }) {
 <table class="files"><thead><tr><th>File</th><th>What it does</th></tr></thead><tbody>
 ${fileRows}
 </tbody></table>
-<details><summary>All ${meta.files.length} files with line counts</summary>
+<details id="all-files"><summary>All ${meta.files.length} files with line counts</summary>
 <table class="files counts"><thead><tr><th>File</th><th>Lines</th></tr></thead><tbody>
 ${allFiles}
 </tbody></table>
@@ -341,7 +400,9 @@ ${docLinks}
 <li><strong>A hosted service.</strong> You get source code. You run it on your own Vercel, Neon and Anthropic accounts.</li>
 </ul>
 </article>
-${buyBox(esc, "If it is not what you expected, email us within 14 days and you get your money back.")}`,
+${buyBox(esc, "If it is not what you expected, email us within 14 days and you get your money back.")}
+<style>.files code[id],tr[id],h3[id]{scroll-margin-top:16px}.files code:target,tr:target td,h3:target{background:color-mix(in srgb,var(--accent) 22%,transparent)}a.file-link{color:var(--muted);text-decoration:none;font-weight:400;margin-left:4px}a.file-link:hover{color:var(--link)}</style>
+<script>(function(){function o(){var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h));if(!e)return;var d=e.closest("details");if(d&&!d.open){d.open=true;e.scrollIntoView()}}o();window.addEventListener("hashchange",o)})()</script>`,
     }),
   );
 

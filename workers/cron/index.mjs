@@ -8,19 +8,22 @@
 //   1. blog check: today's post (KST) is the newest feed item, opens with 200 and is listed on /blog/;
 //   2. dev.to: publish at most ONE due post from content/devto-schedule.json (same rules as the script);
 //   3. IndexNow: tell Bing/Naver/Yandex about today's post + /blog/ (key file public/<key>.txt);
-//   4. any problem → one "[Agentwright 알림]" mail to 형 via Resend (branded template).
+//   4. visit counter: yesterday's (UTC) `day:` document exists and has a visitor (stats-check.mjs);
+//   5. any problem → one "[Agentwright 알림]" mail to 형 via Resend (branded template).
 // The 07:17 KST Claude routine only reads public pages/APIs afterwards and reports in the project.
 // Hourly X/Bluesky problems are NOT mailed (since 2026-12-06): see alerts.mjs.
 //
 // Content is read from the public GitHub repo (main branch), so merged schedule/post changes apply
 // without redeploying this worker. Deploy/redeploy: node scripts/deploy-cron-worker.mjs (interactive).
 // Secrets (worker secrets, never in code): DEVTO_API_KEY, RESEND_API_KEY, X_API_KEY, X_API_SECRET,
-// X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET, optional BLUESKY_HANDLE + BLUESKY_APP_PASSWORD. KV binding STATE (agentwright-cron-state) remembers posted X ids.
+// X_ACCESS_TOKEN, X_ACCESS_TOKEN_SECRET, optional BLUESKY_HANDLE + BLUESKY_APP_PASSWORD. KV binding STATE (agentwright-cron-state) remembers posted X ids;
+// KV binding STATS (the site's visit counter, read only here) is read once a day by stats-check.mjs.
 // No fetch handler: not reachable over HTTP.
 import { SITE, DEVTO_ORG, devtoOrgId, parse, toDevto } from "./devto-format.mjs";
 import { render } from "./render-mail.mjs";
 import { runBsky } from "./bsky.mjs";
 import { noteProblems } from "./alerts.mjs";
+import { checkStatsDay } from "./stats-check.mjs";
 
 const RAW = "https://raw.githubusercontent.com/agentwright-app/site/main";
 const UA = "agentwright-cron/1.0 (+https://agentwright.app)";
@@ -91,7 +94,7 @@ async function crosspost(env, today) {
 }
 
 async function alert(env, today, problems) {
-  await sendAlert(env, `${today} 블로그·dev.to 자동 점검에서 문제가 발견되었습니다`, "매일 07:00(한국시간)에 도는 자동 점검이 아래 문제를 발견했습니다. Claude가 프로젝트에서 이어서 확인하고 고치겠습니다.", problems);
+  await sendAlert(env, `${today} 블로그·dev.to·방문 집계 자동 점검에서 문제가 발견되었습니다`, "매일 07:00(한국시간)에 도는 자동 점검이 아래 문제를 발견했습니다. Claude가 프로젝트에서 이어서 확인하고 고치겠습니다.", problems);
 }
 
 async function sendAlert(env, title, intro, problems) {
@@ -148,6 +151,11 @@ async function run(env) {
     console.log(await crosspost(env, today));
   } catch (e) {
     problems.push(`dev.to 게시 실패: ${e.message}`);
+  }
+  try {
+    problems.push(...(await checkStatsDay(env)));
+  } catch (e) {
+    problems.push(`방문 집계 점검 오류: ${e.message}`);
   }
   console.log(problems.length ? `problems: ${problems.join(" | ")}` : "all OK");
   if (problems.length) await alert(env, today, problems);

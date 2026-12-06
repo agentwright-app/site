@@ -114,19 +114,28 @@ and used as the sitemap `lastmod`. Re-check the sources every month and update `
 The build injects a small beacon into every page except the 404 page. Three seconds after the page
 became visible it posts the path, the referrer and any `?utm_source=` to `/api/hit`
 (`functions/api/hit.ts`), which keeps only daily counters in the `STATS` KV namespace, one JSON
-document per day: page views, unique visitors, referrers, `utm` sources, network operators, and two
-click events per page, `buy_click` (a link to `buy.polar.sh`) and `preview_click` (a link whose `href`
-starts with `/inside/`). Use exactly those hrefs for buy and preview links, or the clicks are not
-counted. `?notrack=1` turns counting off in your own browser (`?notrack=0` turns it back on).
+document per day: page views, unique visitors, referrers, `utm` sources, network operators, new
+visitors per landing page × referrer (`land`, at most 150 keys a day, the rest in `(other)`) and per
+UTC hour (`hr`), and four events per page: `buy_click` (a link to `buy.polar.sh`), `preview_click` (a
+link whose `href` starts with `/inside/`, anchors such as `/inside/#lib-agent-loop-ts` included),
+`kit_click` (on a page other than `/`, a link to `/` or `/#pricing`, or a `.kb-btn` button in a kit box)
+and `price_seen` (the `#pricing` block on `/` came into view, once per counted page view). Use exactly
+those hrefs and classes, or the clicks are not counted. `?notrack=1` turns counting off in your own
+browser (`?notrack=0` turns it back on).
 
 Automated clients are not counted: automated browsers, requests that do not come from our own pages,
 bot user agents and cloud hosts. The counter also stops for the day after 400 KV writes
 (`DAILY_WRITE_CAP` in `lib/stats.ts`), because the free plan's 1,000 writes a day are shared with
-license issuing. A page view costs one write and a new visitor two, so a day holds about 130 to 200
-visitors before counting stops; the site and sales are not affected when it does.
+license issuing. A page view costs one write, a new visitor two and every event one (a kit-box button
+counts its own event and `kit_click` in that one write), so a day holds about 130 to 200 visitors
+before counting stops; the site and sales are not affected when it does.
 
 `node scripts/stats.mjs [since YYYY-MM-DD]` prints the totals (needs `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ACCOUNT_ID`), the writes the counter used per day, and a note on days known to be wrong.
+`CLOUDFLARE_ACCOUNT_ID`), the writes the counter used per day, and a note on days known to be wrong;
+for days written since stage 0 also landing pages by referrer, an hourly histogram (with a note when one
+hour holds most of a day's new visitors), `kit_click` by page and `price_seen` against views of `/`
+(`scripts/lib/stats-report.mjs`). The cron Worker's 07:00 KST run mails an "[Agentwright 알림]" when
+yesterday's (UTC) day document is missing or has no visitor (`workers/cron/stats-check.mjs`).
 
 ### Launch-list signup
 `functions/api/subscribe.ts` is a Cloudflare Pages Function behind the form on the landing page.
@@ -149,9 +158,13 @@ Posts are Markdown files in `content/posts/*.md` (frontmatter: title, descriptio
 `BLOG_OUT=/tmp/some-dir npm run build:blog` builds into another folder instead of `dist/` (for test builds).
 
 #### Call to action per post
-`content/post-cta.json` maps a post slug to `{ text, files[] }`: the kit box under that post. File paths
-in `files` are shown as code. Every sentence must be true for the current kit. A slug that matches no
-post fails the build; a post without an entry gets a neutral default text.
+`content/post-cta.json` maps a post slug to `{ text, files[], inline }`: the kit box under that post. File paths
+in `files` are shown as code, and `[label](/path/)` links to one of our pages. Every sentence must be true for
+the current kit. A slug that matches no post fails the build; a post without `text` gets a neutral default text.
+`inline` (`{ after, file, text }`) adds one sentence at the end of the section `## <after>`, where the post's code
+has a counterpart in the kit; its `[label]` links to that file's anchor on `/inside/` (every file there has one,
+e.g. `#lib-agent-loop-ts`, folders `#dir-drizzle`). Say "in full" only for the three files shown in full. Like the
+box, the sentence is page-only: the RSS feed and the dev.to copy are built without it.
 
 #### Scheduled posts
 A post goes live on its frontmatter `date` (Korea time) **without a new deploy**. The build renders every
