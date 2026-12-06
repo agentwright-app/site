@@ -365,6 +365,12 @@
       "at": "2026-12-05T16:00:00+09:00",
       "text": "Agreed, a started row first is the right split. Started with no outcome means check the target, or pass the tool_use id as its idempotency key so a rerun is a no-op: https://agentwright.app/blog/claude-api-errors-retries-agent-loop/",
       "reply_to": "at://did:plc:f4m4v2ffzkfpnww34o3a6ppa/app.bsky.feed.post/3n3tx7waxt62j"
+    },
+    {
+      "id": "r-20261206-1",
+      "at": "2026-12-06T16:00:00+09:00",
+      "text": "Mostly by misses, not size: keep ~20 real questions and add vectors when they fail on wording (customer words vs doc words) or need cross-language. pgvector puts them in the same Postgres table; the HNSW index wants to fit in RAM, so memory becomes the cost to watch.",
+      "reply_to": "at://did:plc:cxczzi5db2lsdvjs326jryfz/app.bsky.feed.post/3n3wno3m4oq24"
     }
   ]
 }
