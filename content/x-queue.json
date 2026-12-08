@@ -412,6 +412,12 @@
       "text": "We never edit a price in our kit. A price change is a new row with a start date.\n\nEvery usage row points at the price it was billed with, so last month's totals don't move when a model gets cheaper, and every charge can still be explained."
     },
     {
+      "id": "t-20261209-1",
+      "at": "2026-12-09T02:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "An MCP server you run locally has the same access you do.\n\nTreat it like a dependency:\n- pin the exact version\n- re-read its tool descriptions after updates; the model reads them too\n- give it only the env vars it needs\n- allowlist the tools your agent may call"
+    },
+    {
       "id": "h-20261209-b",
       "at": "2026-12-09T23:00:00+09:00",
       "community_id": "1670204079619055616",
@@ -424,6 +430,12 @@
       "text": "A double click can start the same agent run twice, and you pay for both.\n\nThe client sends an idempotency key, Postgres has a unique constraint on it, and the second request replays the stored answer instead of calling Claude again."
     },
     {
+      "id": "t-20261210-1",
+      "at": "2026-12-10T02:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Our kit has one rules file for coding agents. Claude Code's own instructions file is one line that imports it.\n\nSo every coding agent reads the same 10 rules: all Claude calls go through one function, never edit a price row, scope every query to the user.\n\nOne file, no drift."
+    },
+    {
       "id": "h-20261210-b",
       "at": "2026-12-10T23:00:00+09:00",
       "community_id": "1670204079619055616",
@@ -434,6 +446,12 @@
       "at": "2026-12-11T01:00:00+09:00",
       "community_id": "1838763245567369450",
       "text": "Claude's web search tool costs $10 per 1,000 searches, on top of tokens.\n\nAn agent that searches 5 times per question spends $0.05 before the first token.\n\nSet max_uses, use domain filters, and meter searches per user like tokens."
+    },
+    {
+      "id": "t-20261211-1",
+      "at": "2026-12-11T02:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Trimming a cached system prompt saves less than you think.\n\nSay you cut 4,500 tokens on Opus 5.5:\nuncached: 4,500 x $4/M = $0.018 per turn\ncached read: 4,500 x $0.20/M = $0.0009 per turn\n\nCache first. Then trim for the model's sake: fewer rules to juggle, not fewer cents."
     },
     {
       "id": "h-20261211-b",
