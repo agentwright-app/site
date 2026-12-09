@@ -572,5 +572,20 @@
       "lib/db/schema.ts",
       "lib/agent/tools.ts"
     ]
+  },
+  "migrate-nextjs-saas-lemon-squeezy-to-polar": {
+    "text": "Agentwright Starter has billing adapters for Polar (the default) and Lemon Squeezy, and both webhooks work at the same time, so new sales can go to Polar while existing Lemon Squeezy subscriptions keep setting plans. A Lemon Squeezy event never changes a plan that a Polar subscription pays for. Its Lemon Squeezy guide has the steps for moving a live app, and license keys sold through either provider live in your own licenses table. The kit has no special handling for Polar's subscription.migrated event and has not been run through a Lemon Squeezy switch.",
+    "files": [
+      "lib/billing/polar-events.ts",
+      "lib/billing/lemonsqueezy.ts",
+      "app/api/webhooks/polar/route.ts",
+      "app/api/webhooks/lemonsqueezy/route.ts",
+      "docs/lemonsqueezy.md"
+    ],
+    "inline": {
+      "after": "The Polar route",
+      "file": "lib/billing/polar-events.ts",
+      "text": "The kit's lib/billing/polar-events.ts is a Polar handler of this kind, with its own polar_subscriptions table and event-time ordering; it tracks Lemon Squeezy subscriptions in columns on users rather than in the same table, and does not treat subscription.migrated specially: [see it on What's inside]."
+    }
   }
 }
