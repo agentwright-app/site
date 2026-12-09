@@ -1,5 +1,5 @@
 ---
-title: "Give your Claude agent web search: the server tool, what it costs per user, and the limits to set"
+title: "How much does Claude's web search tool cost per user? Setup, limits and metering"
 description: "How to add Anthropic's web search server tool to an AI agent SaaS: the tool definition, max_uses and domain filters, reading server_tool_use and citations from the response, pause_turn, why encrypted results must be sent back unchanged, and metering the $10 per 1,000 searches per user."
 date: 2026-12-11
 slug: claude-web-search-tool-agent-saas

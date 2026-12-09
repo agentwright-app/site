@@ -1,7 +1,8 @@
 ---
-title: "Use MCP servers as tools in your own Claude agent loop (stdio and HTTP, in TypeScript)"
+title: "MCP client in TypeScript: use MCP servers as tools in your own Claude agent (stdio and Streamable HTTP)"
 description: "Connect Model Context Protocol servers to a hand-written Claude agent: one config variable, stdio and Streamable HTTP transports, namespaced tool names, an allowlist, error handling, and the cache detail most examples miss. Plus when the API's MCP connector is the simpler choice."
 date: 2026-11-10
+updated: 2026-12-10
 slug: mcp-servers-as-tools-in-your-agent
 tags: [claude, mcp, agents, typescript]
 ---

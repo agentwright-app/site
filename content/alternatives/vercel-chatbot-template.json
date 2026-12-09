@@ -107,7 +107,7 @@
       "text": "A paid plan needs its own monthly cap and rate limit, stored in the database, so that a user who upgrades gets the new limits without a deploy.",
       "files": ["lib/billing/metering.ts", "lib/ratelimit/index.ts"],
       "posts": [
-        { "href": "/blog/rate-limit-llm-endpoints-postgres/", "title": "Rate limiting an LLM endpoint with only Postgres" },
+        { "href": "/blog/rate-limit-llm-endpoints-postgres/", "title": "LLM rate limiting per user with Postgres" },
         { "href": "/blog/price-ai-saas-plan-margins/", "title": "How to price an AI SaaS plan so heavy users don't eat your margin" }
       ]
     },

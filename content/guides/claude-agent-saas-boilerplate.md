@@ -67,7 +67,7 @@ Version {{kit_version}} has {{code_files}} code files with {{code_lines}} lines,
 
 {{weaker_list}}
 
-For kits that cover some of these, see [nine starter kits side by side](/compare/ai-saas-boilerplates/) and the [one-to-one comparisons](/alternatives/).
+For kits that cover some of these, see [ten starter kits side by side](/compare/ai-saas-boilerplates/) and the [one-to-one comparisons](/alternatives/).
 
 ## Price
 

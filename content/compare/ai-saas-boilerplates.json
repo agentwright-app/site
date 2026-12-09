@@ -2,7 +2,7 @@
   "slug": "compare/ai-saas-boilerplates",
   "title": "Next.js SaaS starter kits compared for Claude agent products (November 2026)",
   "metaTitle": "Next.js SaaS starter kits compared for Claude agent products (November 2026)",
-  "description": "A vendor's comparison of ShipFast, MakerKit, supastarter, AnotherWrapper, TurboStarter, StartKit.AI, AgentShip, Open SaaS and Agentwright Starter: price, refund, LLM support, usage metering, billing and teams, each fact linked to the kit's own page.",
+  "description": "A vendor's comparison of ShipFast, MakerKit, supastarter, AnotherWrapper, TurboStarter, StartKit.AI, AgentShip, Claude SaaS Starter, Open SaaS and Agentwright Starter: price, refund, LLM support, usage metering, billing and teams, each fact linked to the kit's own page.",
   "checked": "2026-11-11",
   "updated": "2026-11-21",
   "published": "2026-11-11",
@@ -150,6 +150,22 @@
       }
     },
     {
+      "id": "claudesaasstarter",
+      "name": "Claude SaaS Starter",
+      "url": "https://bydaewon.gumroad.com/l/claude-saas-starter",
+      "checked": "2026-12-10",
+      "sources": [{ "url": "https://bydaewon.gumroad.com/l/claude-saas-starter", "what": "Gumroad product page with price, description and FAQ" }],
+      "cells": {
+        "price": { "text": "One-time, $149. The page offers $119 with the code LAUNCH20 for the first 50 buyers. Its FAQ says lifetime updates and no license restrictions on projects you build with it. One ZIP file (177 KB). The page shows no version number or update date.", "source": "https://bydaewon.gumroad.com/l/claude-saas-starter" },
+        "refund": { "text": "Not mentioned on their page.", "source": "https://bydaewon.gumroad.com/l/claude-saas-starter" },
+        "llm": { "text": "Claude through the Anthropic SDK: SSE streaming, a useClaudeStream React hook and a chat UI. The page names Claude Sonnet 4.5; its FAQ says moving to a newer model is a one-string change. A tool loop and MCP are not mentioned on their page.", "source": "https://bydaewon.gumroad.com/l/claude-saas-starter" },
+        "metering": { "text": "Yes per their page: \"Track API calls, tokens, and estimated costs per user\". Plan caps are not mentioned on their page.", "source": "https://bydaewon.gumroad.com/l/claude-saas-starter" },
+        "billing": { "text": "Stripe subscriptions (monthly and yearly plans), webhooks and the Stripe customer portal.", "source": "https://bydaewon.gumroad.com/l/claude-saas-starter" },
+        "teams": { "text": "Not mentioned on their page. It lists admin and user roles.", "source": "https://bydaewon.gumroad.com/l/claude-saas-starter" },
+        "bestFor": { "text": "A Claude chat product on Next.js 16, Supabase and Stripe, with an admin dashboard, Tailwind 4 and shadcn/ui.", "source": "https://bydaewon.gumroad.com/l/claude-saas-starter" }
+      }
+    },
+    {
       "id": "opensaas",
       "name": "Open SaaS",
       "url": "https://opensaas.sh",
@@ -174,6 +190,7 @@
     { "id": "turbostarter", "text": "Pick TurboStarter if you need web, mobile and a browser extension from one codebase, with organizations and many billing providers. The AI templates are in the AI Kit (included in the $549 bundle; listed as a $249 value)." },
     { "id": "startkit", "text": "Pick StartKit.AI if you want a JavaScript (Node.js) AI backend with RAG over uploaded files, and do not need Next.js. Ask them which model providers work today, because the page says two different things." },
     { "id": "agentship", "text": "Pick AgentShip if you want a Claude kit on Stripe, and you want other agents to call your app through an MCP server. It is the closest kit to ours here; compare the code before you choose." },
+    { "id": "claudesaasstarter", "text": "Pick Claude SaaS Starter if you want a Claude chat app on Stripe and Supabase, with email, Google and GitHub sign-in, monthly and yearly plans, an admin dashboard and shadcn/ui ready. Its page lists 40 tests and four setup guides. Ask the seller about refunds before you buy; we did not find a refund policy on the page." },
     { "id": "opensaas", "text": "Pick Open SaaS if you want to pay nothing, want the code to be open source, and are happy with the Wasp framework instead of Next.js. It has tests and CI. Beyond the OpenAI demo app, you would add LLM metering and the agent parts yourself." }
   ],
   "weaker": [

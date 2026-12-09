@@ -105,7 +105,7 @@
       "text": "Before each call to the model, the loop compares the user's tokens this month with the plan's monthly cap. A per-plan rate limit answers 429 with Retry-After.",
       "files": ["lib/agent/loop.ts", "lib/ratelimit/index.ts"],
       "posts": [
-        { "href": "/blog/rate-limit-llm-endpoints-postgres/", "title": "Rate limiting an LLM endpoint with only Postgres" }
+        { "href": "/blog/rate-limit-llm-endpoints-postgres/", "title": "LLM rate limiting per user with Postgres" }
       ]
     },
     {
@@ -121,7 +121,7 @@
       "text": "One setting connects stdio or Streamable HTTP MCP servers. Their tools are registered next to your own, and the agent calls them the same way.",
       "files": ["lib/agent/mcp.ts"],
       "posts": [
-        { "href": "/blog/mcp-servers-as-tools-in-your-agent/", "title": "Use MCP servers as tools in your own Claude agent loop" }
+        { "href": "/blog/mcp-servers-as-tools-in-your-agent/", "title": "MCP client in TypeScript: use MCP servers as tools in your own Claude agent" }
       ]
     },
     {

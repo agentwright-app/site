@@ -1,7 +1,8 @@
 ---
-title: "Half-price Claude calls for work nobody waits for: the Message Batches API in a SaaS background job"
+title: "Claude Message Batches API in a TypeScript background job: half-price calls, custom_id and results"
 description: "When to move Claude calls from the request path to the Message Batches API at 50% of the standard price: which jobs fit, a Postgres table to track batches, a cron job that submits and collects results by custom_id, how to handle errored and expired requests, and how to meter batch usage per user."
 date: 2026-12-07
+updated: 2026-12-10
 slug: message-batches-claude-background-jobs
 tags: [claude, postgres, typescript, cost]
 ---

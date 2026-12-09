@@ -95,7 +95,7 @@ No. Delivery is the zip download and your license key. You put the code in your 
 
 ### Is there a Next.js starter kit for a SaaS built on a Claude agent?
 
-Agentwright Starter is one: a paid Next.js 16 starter kit ($99 launch price for the first 50 licenses, list $149, paid once) for a product where a Claude agent does the work and customers pay for a plan. It ships the parts a general SaaS boilerplate leaves to you: a streaming tool loop, MCP servers as tools, per-user token and cost metering, monthly token caps per plan, per-plan rate limits, billing webhooks and evals. General boilerplates such as ShipFast, MakerKit and supastarter cover sign-in, payments and a marketing site; the [nine-kit comparison](/compare/ai-saas-boilerplates/) shows what each one lists, with a source for every fact. [What a Claude agent SaaS boilerplate has to cover](/claude-agent-saas-boilerplate/) explains each part.
+Agentwright Starter is one: a paid Next.js 16 starter kit ($99 launch price for the first 50 licenses, list $149, paid once) for a product where a Claude agent does the work and customers pay for a plan. It ships the parts a general SaaS boilerplate leaves to you: a streaming tool loop, MCP servers as tools, per-user token and cost metering, monthly token caps per plan, per-plan rate limits, billing webhooks and evals. General boilerplates such as ShipFast, MakerKit and supastarter cover sign-in, payments and a marketing site; the [ten-kit comparison](/compare/ai-saas-boilerplates/) shows what each one lists, with a source for every fact. [What a Claude agent SaaS boilerplate has to cover](/claude-agent-saas-boilerplate/) explains each part.
 
 ### Is there a starter kit with per-user Claude API cost metering?
 
