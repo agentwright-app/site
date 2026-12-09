@@ -1,7 +1,8 @@
 ---
-title: "Claude API errors in an agent loop: what to retry, what to surface, and what never to run twice"
+title: "Claude API 429, 529 overloaded and 500 errors: what to retry in an agent loop (and what never to run twice)"
 description: "Which Claude API errors are retryable (429, 500, 529, connection), what the TypeScript SDK already retries for you, why a failure mid-stream needs its own handling, and how to retry the model call without re-running a tool that already charged a card."
 date: 2026-11-13
+updated: 2026-12-10
 slug: claude-api-errors-retries-agent-loop
 tags: [claude, agents, typescript, reliability]
 ---

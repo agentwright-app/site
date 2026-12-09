@@ -1,7 +1,8 @@
 ---
-title: "Prompt caching in a Claude agent loop: where the breakpoints go and what silently breaks them"
+title: "Claude prompt caching not working? Where the breakpoints go and what silently breaks them"
 description: "How Claude prompt caching works as a prefix match, where to put cache_control in a tool-using agent, the cost math with Claude 5.5 prices, the usage fields that prove it works, and the five changes that quietly drop your hit rate to zero."
 date: 2026-11-07
+updated: 2026-12-10
 slug: prompt-caching-claude-agent-loop
 tags: [claude, caching, agents, typescript]
 ---

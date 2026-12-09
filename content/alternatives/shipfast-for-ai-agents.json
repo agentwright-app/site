@@ -100,7 +100,7 @@
       "text": "A subscription price is fixed and usage is not. Each plan needs a monthly cap that is checked before the model is called, and a requests-per-minute limit that answers 429 instead of spending tokens.",
       "files": ["lib/billing/metering.ts", "lib/ratelimit/index.ts"],
       "posts": [
-        { "href": "/blog/rate-limit-llm-endpoints-postgres/", "title": "Rate limiting an LLM endpoint with only Postgres" },
+        { "href": "/blog/rate-limit-llm-endpoints-postgres/", "title": "LLM rate limiting per user with Postgres" },
         { "href": "/blog/price-ai-saas-plan-margins/", "title": "How to price an AI SaaS plan so heavy users don't eat your margin" }
       ]
     },
@@ -109,7 +109,7 @@
       "text": "An agent sends the same system prompt and tool list on every turn. Caching them lowers the input cost, and small changes can switch the cache off without any error.",
       "files": ["lib/agent/loop.ts", "lib/agent/system-prompt.ts"],
       "posts": [
-        { "href": "/blog/prompt-caching-claude-agent-loop/", "title": "Prompt caching in a Claude agent loop: where the breakpoints go and what silently breaks them" }
+        { "href": "/blog/prompt-caching-claude-agent-loop/", "title": "Claude prompt caching not working? Where the breakpoints go and what silently breaks them" }
       ]
     },
     {
@@ -125,7 +125,7 @@
       "text": "If the agent should use tools that already exist as MCP servers, the loop needs a client that connects to them and registers their tools next to your own.",
       "files": ["lib/agent/mcp.ts"],
       "posts": [
-        { "href": "/blog/mcp-servers-as-tools-in-your-agent/", "title": "Use MCP servers as tools in your own Claude agent loop" }
+        { "href": "/blog/mcp-servers-as-tools-in-your-agent/", "title": "MCP client in TypeScript: use MCP servers as tools in your own Claude agent" }
       ]
     }
   ],

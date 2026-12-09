@@ -157,10 +157,15 @@
     ]
   },
   "claude-api-errors-retries-agent-loop": {
-    "text": "Agentwright Starter does not add its own retry or model-fallback layer; it relies on the Anthropic SDK's default retries. Its loop in lib/agent/loop.ts already appends history and records usage only after a turn completes and returns tool failures as is_error results, which is where the retry rules from this post fit.",
+    "text": "Agentwright Starter's loop in lib/agent/loop.ts has the shape this post recommends: the model call is left to the Anthropic SDK's default retries, a turn's tool calls run once with failures returned as is_error results, and usage is recorded only from a completed response. The kit adds no retry layer, model fallback or per-turn checkpoint of its own.",
     "files": [
       "lib/agent/loop.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Where the retry belongs in an agent loop",
+      "file": "lib/agent/loop.ts",
+      "text": "The kit's lib/agent/loop.ts is this loop without the retry wrapper and the checkpoint: it leaves the model call to the SDK's default retries, runs the tools once and returns a failed tool as an is_error result: [read it in full on What's inside]."
+    }
   },
   "choose-claude-model-per-route": {
     "text": "In Agentwright Starter, runAgent in lib/agent/loop.ts takes a model per call (the default comes from AGENT_MODEL), and lib/billing/pricing.ts has prices for Fable 5.2, Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5, so every usage row is charged at that model's rate. Before you switch a route to a cheaper model, npm run eval -- --model <id> runs your golden cases on it.",
@@ -171,7 +176,7 @@
     ]
   },
   "per-user-spend-limits-in-dollars": {
-    "text": "Agentwright Starter caps each plan in tokens today, not dollars (assertWithinCap in lib/billing/metering.ts, checked before every agent turn), and it does not close the parallel-request race this post describes. Every usage row already stores its cost in micro-USD, so a dollar budget check can sum that column instead.",
+    "text": "Agentwright Starter checks the user's plan cap before every agent turn (assertWithinCap in lib/billing/metering.ts) and stores every usage row's cost in micro-USD, the column a dollar budget check sums. Its cap counts tokens, not dollars, and it does not close the parallel-request race this post describes.",
     "files": [
       "lib/billing/metering.ts",
       "lib/db/schema.ts"
@@ -183,18 +188,28 @@
     }
   },
   "structured-outputs-claude-typescript": {
-    "text": "The kit does not include a structured-output helper. What it has is lib/agent/tools.ts, which defines tools with Zod schemas, converts them to JSON Schema for Claude and validates the model's input against that schema before the tool runs; its eval runner (evals/run.ts) is where an extraction check would go.",
+    "text": "Agentwright Starter defines its agent tools the Zod way: lib/agent/tools.ts converts each tool's Zod schema to the JSON Schema Claude sees and validates the model's input against that schema before the tool runs, and its eval runner (evals/run.ts) is where this post's check for wrong but valid values goes. The kit does not use output_config.format or strict: true; those are yours to add.",
     "files": [
       "lib/agent/tools.ts",
       "evals/run.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Strict tools: valid arguments inside an agent",
+      "file": "lib/agent/tools.ts",
+      "text": "In the kit, lib/agent/tools.ts builds each tool's input_schema from a Zod schema and checks the model's input with that same schema before the tool runs; it does not set strict: true: [find it in the file list on What's inside]."
+    }
   },
   "background-agent-jobs-postgres-skip-locked": {
-    "text": "Agentwright Starter does not include a job queue or worker; agent runs happen inside the streaming request (app/api/agent/route.ts, maxDuration 300). Its runAgent function returns the full history and reports each turn through callbacks, so a worker like the one in this post can call it as it is.",
+    "text": "Agentwright Starter's runAgent (lib/agent/loop.ts) is the function this post's worker calls: it takes a user id, system prompt and messages, meters every turn against that user's plan, reports each turn through callbacks and returns the full history to store. In the kit it runs inside the streaming request (app/api/agent/route.ts, maxDuration 300); a job queue and worker are not included.",
     "files": [
       "lib/agent/loop.ts",
       "app/api/agent/route.ts"
-    ]
+    ],
+    "inline": {
+      "after": "The worker",
+      "file": "lib/agent/loop.ts",
+      "text": "The kit's runAgent in lib/agent/loop.ts takes the same userId, system and messages and returns the full history; its onTurn callback receives the finished message, not the history, so adapt the checkpoint as the post says: [read it in full on What's inside]."
+    }
   },
   "store-agent-conversations-append-only": {
     "files": [
@@ -209,13 +224,18 @@
     }
   },
   "find-most-expensive-users-sql": {
-    "text": "The kit does not ship these six queries or an admin cost report, but it records the usage_events table they run on: one row per model call with user, model, token counts including cache reads and writes, cost in micro-USD and price_id (lib/db/schema.ts, lib/billing/metering.ts). Each user sees their own month on /usage.",
+    "text": "Agentwright Starter writes the usage_events table these six queries run on: recordUsage in lib/billing/metering.ts stores one row per model call with user, model, token counts including cache reads and writes, cost in micro-USD and price_id (schema in lib/db/schema.ts), and each user sees their own month on /usage. The six queries and an admin cost report are not included.",
     "files": [
       "lib/db/schema.ts",
       "lib/billing/metering.ts",
       "lib/billing/usage.ts",
       "app/usage/page.tsx"
-    ]
+    ],
+    "inline": {
+      "after": "The table",
+      "file": "lib/billing/metering.ts",
+      "text": "The kit's recordUsage in lib/billing/metering.ts writes one row of this table per model call, with the same token and cache columns, cost_micro_usd and the id of the price row used: [read it in full on What's inside]."
+    }
   },
   "handle-claude-stop-reasons-agent": {
     "text": "The loop in Agentwright Starter (lib/agent/loop.ts) records usage on every response, continues on tool_use, raises a typed AgentRefusedError with stop_details on refusal and stops after 12 turns. It does not handle max_tokens truncation or pause_turn on their own, which are the two additions this post walks through.",
@@ -263,7 +283,7 @@
     }
   },
   "long-agent-conversations-compaction-context-editing": {
-    "text": "Agentwright Starter does not turn on context editing or compaction; its loop sends the full stored history on every run. It keeps each assistant turn as the API's full content blocks and records usage per response, so either feature can be added in lib/agent/loop.ts and its cost shows up on /usage.",
+    "text": "Agentwright Starter keeps each assistant turn as the API's full content blocks and records usage per response (lib/agent/loop.ts), so context editing or compaction can be added in that one loop and its effect shows up on /usage. As shipped, the loop sends the full stored history on every run; neither feature is turned on.",
     "files": [
       "lib/agent/loop.ts",
       "app/api/agent/route.ts"
@@ -277,7 +297,7 @@
     ]
   },
   "prompt-injection-defenses-agent-tools": {
-    "text": "Agentwright Starter does not include an injection filter or an approval step. It does scope conversations and usage to the signed-in user from the session, keeps API keys in environment variables, and lets you expose only listed tools from each MCP server (allowTools in lib/agent/mcp.ts), which covers part of defence 1.",
+    "text": "Agentwright Starter covers part of defence 1: you can expose only listed tools from each MCP server (allowTools in lib/agent/mcp.ts). It also scopes conversations and usage to the signed-in user from the session and keeps API keys in environment variables. An injection filter and an approval step are not included.",
     "files": [
       "lib/agent/mcp.ts",
       "lib/auth/index.ts",
@@ -285,12 +305,17 @@
     ]
   },
   "approval-gates-for-agent-tool-calls": {
-    "text": "The kit does not include approval gates; every tool call runs as soon as the model asks. Its loop (lib/agent/loop.ts) returns tool failures to the model as error results and its route stores each conversation per user in Postgres, which is where the pending-action table from this post plugs in.",
+    "text": "Agentwright Starter's loop (lib/agent/loop.ts) has the tool_use branch this gate goes into: it runs a turn's tool calls in parallel, returns failures to the model as is_error results and sends every result back in one user message, and its route stores each conversation per user in Postgres. The approval step itself is not included: in the kit, every tool call runs as soon as the model asks.",
     "files": [
       "lib/agent/loop.ts",
       "app/api/agent/route.ts",
       "lib/db/schema.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Step 2: stop the loop on a gated call",
+      "file": "lib/agent/loop.ts",
+      "text": "The kit's lib/agent/loop.ts has the tool_use branch this code changes: it runs a turn's calls with Promise.all, sends all results back in one user message and returns the full history for the route to store: [read it in full on What's inside]."
+    }
   },
   "postgres-row-level-security-multi-tenant-agent-saas": {
     "text": "Agentwright Starter scopes data with WHERE user_id clauses in application code and does not turn on row-level security. Every user-owned table (conversations, usage_events, sessions, accounts) has a user_id with cascading deletes in lib/db/schema.ts, so the policies in this post can be added one migration at a time.",
@@ -329,7 +354,7 @@
     ]
   },
   "spend-anomaly-alerts-llm-costs-sql": {
-    "text": "The kit does not include alerts or a cron job, but it records the data these three checks need: one usage_events row per model call with user, model and cost in micro-USD (lib/billing/metering.ts). The post-deploy checklist in docs/deploy.md also tells you to set a spend limit on your Anthropic workspace, the last safety net this post ends with.",
+    "text": "Agentwright Starter records the data these three alerts read: one usage_events row per model call with user, model and cost in micro-USD (lib/billing/metering.ts). The post-deploy checklist in docs/deploy.md has this post's last safety net too: set a spend limit on your Anthropic workspace. The alerts and the cron route are not included.",
     "files": [
       "lib/billing/metering.ts",
       "lib/db/schema.ts",
@@ -337,7 +362,7 @@
     ]
   },
   "onboarding-emails-ai-saas-resend": {
-    "text": "Agentwright Starter does not send onboarding emails. It does have a small Resend sender with a logging fallback (lib/email/index.ts) and tracks each user's usage against their plan cap, the two hooks these five messages need.",
+    "text": "Agentwright Starter has the two hooks these five messages need: a small Resend sender with a logging fallback (lib/email/index.ts) and each user's usage tracked against their plan cap (lib/billing/metering.ts, lib/billing/usage.ts). The onboarding emails and their jobs table are not included.",
     "files": [
       "lib/email/index.ts",
       "lib/billing/metering.ts",
@@ -345,57 +370,73 @@
     ]
   },
   "postgres-full-text-search-tool-for-agents": {
-    "text": "The kit does not include a search tool or document tables. Its typed tool registry (lib/agent/tools.ts) and Drizzle migrations are where this one plugs in: one defineTool call with a Zod schema and one migration for the tsvector column.",
+    "text": "Agentwright Starter's typed tool registry (lib/agent/tools.ts) is where this tool goes: one defineTool call with a Zod schema, as in step 3, plus one Drizzle migration for the tsvector column (lib/db/schema.ts). The search tool and the document tables are not included.",
     "files": [
       "lib/agent/tools.ts",
       "lib/db/schema.ts",
       "drizzle.config.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Step 3: the tool",
+      "file": "lib/agent/tools.ts",
+      "text": "These defineTool calls have the shape of the kit's tool registry, lib/agent/tools.ts, where the Zod schema becomes the input_schema Claude sees and checks the model's input before run is called; the user id has to be passed to the tool: [find it in the file list on What's inside]."
+    }
   },
   "trace-claude-agent-runs-postgres": {
-    "text": "Agentwright Starter has no trace tables. It records one usage_events row per model call with tokens and cost, and passes every tool call and result through the onToolCall and onToolResult callbacks in lib/agent/loop.ts, the two places to write the run and step rows from this post.",
+    "text": "Agentwright Starter passes every tool call and result through the onToolCall and onToolResult callbacks in lib/agent/loop.ts and records one usage_events row per model call with tokens and cost (lib/billing/metering.ts): the two places to write this post's step rows from. The runs and steps tables are not included.",
     "files": [
       "lib/agent/loop.ts",
       "lib/billing/metering.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Recording a tool step",
+      "file": "lib/agent/loop.ts",
+      "text": "The kit's lib/agent/loop.ts calls onToolCall before each tool and onToolResult with an isError flag after it, two hooks where a step row like this one can be written without changing the loop: [read it in full on What's inside]."
+    }
   },
   "message-batches-claude-background-jobs": {
-    "text": "The kit does not use the Message Batches API, and it has no background job runner. It records one usage row per model call with a price snapshot (lib/billing/metering.ts), which is where a batch flag and the half-price rate from this post would go.",
+    "text": "Agentwright Starter records one usage_events row per model call with a price snapshot (lib/billing/metering.ts, rates in lib/billing/pricing.ts): the row where this post's batch flag and half-price factor go, so batch work shows at its real cost on /usage. The kit does not call the Message Batches API and has no background job runner.",
     "files": [
       "lib/billing/metering.ts",
       "lib/billing/pricing.ts"
     ]
   },
   "pgvector-hybrid-search-agent-tool": {
-    "text": "Agentwright Starter does not include pgvector or a search tool. It runs on plain Postgres with Drizzle migrations and a typed tool registry (lib/agent/tools.ts), so this hybrid search goes in as a new tool and a migration. The kit has no embedding provider, so you add that too.",
+    "text": "Agentwright Starter runs on plain Postgres with Drizzle migrations and a typed tool registry (lib/agent/tools.ts), so this hybrid search goes in as a migration and a search tool. pgvector, a search tool and an embedding provider are not included.",
     "files": [
       "lib/agent/tools.ts",
       "lib/db/schema.ts"
     ]
   },
   "pdf-uploads-claude-agent-files-api": {
-    "text": "The kit does not handle file uploads or the Files API; its chat endpoint accepts text messages only. Document tokens would be metered like any other input, because recordUsage in lib/billing/metering.ts prices whatever usage each response reports.",
+    "text": "To see what documents will cost before you build uploads, the free [Claude API pricing calculator](/tools/claude-api-cost-calculator/) turns token counts into a cost per request, per user and per month for every current Claude model. Agentwright Starter's chat accepts text only and has no upload or Files API code; once you add document blocks, recordUsage in lib/billing/metering.ts meters their tokens per user like any other input.",
     "files": [
       "app/api/agent/route.ts",
       "lib/billing/metering.ts"
     ]
   },
   "idempotent-agent-requests-double-submit": {
-    "text": "Agentwright Starter does not use idempotency keys on its chat endpoint; only license issuing is idempotent, once per order. The SSE route in app/api/agent/route.ts and the usage rows recorded per call are the two places where these keys plug in.",
+    "text": "Agentwright Starter already makes license issuing idempotent, once per order (lib/licensing/index.ts). For the chat endpoint, its SSE route (app/api/agent/route.ts) and the usage rows recorded per call (lib/billing/metering.ts) are the two places these keys plug in; the kit does not use idempotency keys there yet.",
     "files": [
       "app/api/agent/route.ts",
-      "lib/billing/metering.ts"
+      "lib/billing/metering.ts",
+      "lib/licensing/index.ts"
     ]
   },
   "claude-web-search-tool-agent-saas": {
-    "text": "The kit does not turn on the web search server tool, and its loop does not handle pause_turn. It meters every model call per user with a price snapshot (lib/billing/metering.ts), where a search count would fit as one more column.",
+    "text": "Agentwright Starter meters every model call per user with a price snapshot in lib/billing/metering.ts, the recordUsage this post extends with a web_searches column, and its loop (lib/agent/loop.ts) keeps each assistant turn as the API's full content blocks, so search results would go back unchanged. The kit does not turn on the web search tool or handle pause_turn.",
     "files": [
       "lib/agent/loop.ts",
       "lib/billing/metering.ts"
-    ]
+    ],
+    "inline": {
+      "after": "Metering it per user",
+      "file": "lib/billing/metering.ts",
+      "text": "The kit's recordUsage in lib/billing/metering.ts is the function this extends: today it stores token counts, cache reads and writes, cost_micro_usd and price_id per call, with no search column yet: [read it in full on What's inside]."
+    }
   },
   "prepaid-credits-ai-saas-postgres-ledger": {
-    "text": "Agentwright Starter bills with plans and monthly token caps, not credits, and has no ledger. It does include two pieces a credit ledger builds on: verified billing webhooks with an event log (Polar by default in app/api/webhooks/polar/route.ts, and app/api/webhooks/lemonsqueezy/route.ts for an existing Lemon Squeezy store) and per-user usage rows with their cost (lib/billing/metering.ts).",
+    "text": "Agentwright Starter includes two pieces a credit ledger builds on: verified billing webhooks with an event log (Polar by default in app/api/webhooks/polar/route.ts, and app/api/webhooks/lemonsqueezy/route.ts for an existing Lemon Squeezy store) and per-user usage rows with their cost (lib/billing/metering.ts). It bills with plans and monthly token caps; credits and a ledger are not included.",
     "files": [
       "app/api/webhooks/polar/route.ts",
       "app/api/webhooks/lemonsqueezy/route.ts",
@@ -404,13 +445,13 @@
     ]
   },
   "export-delete-user-data-ai-saas": {
-    "text": "The kit has no export or deletion job; deleting a user row removes their conversations, usage, sessions and accounts through cascading foreign keys in lib/db/schema.ts. That schema is the starting point for the data map this post asks you to write.",
+    "text": "Agentwright Starter's schema (lib/db/schema.ts) is a starting point for the step 1 map: conversations, usage_events and the Auth.js accounts and sessions tables each have a user_id with a cascading delete from the users row, as step 2 recommends. The export and deletion jobs are not included, and the kit deletes usage rows with the user instead of anonymizing them as step 4 suggests.",
     "files": [
       "lib/db/schema.ts"
     ]
   },
   "kill-switches-ai-agent-models-tools": {
-    "text": "Agentwright Starter has no runtime config table or kill switches: the model comes from the AGENT_MODEL variable, MCP tools can be limited per server with allowTools, and admin access is an ADMIN_EMAILS list (lib/auth/admin.ts) used by /admin/licenses. Those are the places a switch table from this post plugs into.",
+    "text": "Agentwright Starter has the settings a switch table from this post would take over: the model comes from the AGENT_MODEL variable, MCP tools can be limited per server with allowTools (lib/agent/mcp.ts), and admin access is an ADMIN_EMAILS list (lib/auth/admin.ts) used by /admin/licenses. They live in environment variables today; a runtime config table and kill switches are not included.",
     "files": [
       "lib/agent/loop.ts",
       "lib/agent/mcp.ts",
@@ -430,7 +471,7 @@
     }
   },
   "api-keys-for-your-ai-saas-users": {
-    "text": "Agentwright Starter has no user API keys. Its agent route (app/api/agent/route.ts) signs users in with Auth.js and runs each request through the rate limit (lib/ratelimit/index.ts) and the monthly cap (lib/billing/metering.ts), which is the path an API key from this post should join.",
+    "text": "Agentwright Starter's agent route (app/api/agent/route.ts) is the path an API key from this post joins: it signs users in with Auth.js and runs each request through the rate limit (lib/ratelimit/index.ts) and the monthly cap (lib/billing/metering.ts), the same limits the post wants for API calls. User API keys are not included.",
     "files": [
       "app/api/agent/route.ts",
       "lib/ratelimit/index.ts",
@@ -438,21 +479,21 @@
     ]
   },
   "bring-your-own-anthropic-api-key-byok": {
-    "text": "Agentwright Starter does not include BYOK. It calls Claude with one server-side key from the environment in lib/agent/loop.ts and meters every call per user in lib/billing/metering.ts, the metering a BYOK plan should keep.",
+    "text": "Agentwright Starter meters every call per user in lib/billing/metering.ts, the metering this post says a BYOK plan should keep, and calls Claude from one place, runAgent in lib/agent/loop.ts. It uses one server-side key from the environment; BYOK is not included.",
     "files": [
       "lib/agent/loop.ts",
       "lib/billing/metering.ts"
     ]
   },
   "agent-memory-across-conversations-claude": {
-    "text": "Agentwright Starter has no agent memory. It stores each conversation per user in the conversations table (lib/db/schema.ts) and defines tools with Zod schemas in lib/agent/tools.ts; a memory tool would also need the user id passed to it.",
+    "text": "Agentwright Starter has the two pieces a memory tool builds on: conversations stored per user in the conversations table (lib/db/schema.ts) and tools defined with Zod schemas in lib/agent/tools.ts. Agent memory is not included, and a memory tool would also need the user id passed to it.",
     "files": [
       "lib/db/schema.ts",
       "lib/agent/tools.ts"
     ]
   },
   "image-uploads-claude-vision-agent": {
-    "text": "Agentwright Starter's chat sends text only; it has no image uploads. Its metering in lib/billing/metering.ts records input tokens from every call's usage, which would include image tokens once you add them.",
+    "text": "To see what images will cost before you build uploads, the free [Claude API pricing calculator](/tools/claude-api-cost-calculator/) turns token counts into a cost per request, per user and per month for every current Claude model. Agentwright Starter's chat sends text only and has no image uploads; once you add image blocks, its metering in lib/billing/metering.ts records their tokens with every call's input usage.",
     "files": [
       "lib/billing/metering.ts"
     ]
@@ -479,13 +520,6 @@
       "lib/billing/usage.ts"
     ]
   },
-  "claude-citations-grounded-answers-documents": {
-    "text": "Agentwright Starter does not use document blocks or citations yet. Its agent route streams text to a minimal chat UI (components/chat.tsx), which is where footnotes like these would render.",
-    "files": [
-      "components/chat.tsx",
-      "app/api/agent/route.ts"
-    ]
-  },
   "conversation-titles-summaries-haiku": {
     "text": "Agentwright Starter titles a conversation with the first 80 characters of its first message (app/api/agent/route.ts) and has no summary column. A Haiku title job from this post would replace that line and be metered like any other call.",
     "files": [
@@ -493,7 +527,7 @@
     ]
   },
   "claude-effort-levels-per-route-cost": {
-    "text": "Agentwright Starter does not set an effort level: lib/agent/loop.ts sends the model from AGENT_MODEL (default claude-sonnet-5-5) with that model's default effort, and records input and output tokens per call.",
+    "text": "Agentwright Starter's runAgent in lib/agent/loop.ts takes a model per call and records input and output tokens for every response, so the cost per route this post measures shows up on /usage. It sends each model's default effort (AGENT_MODEL, default claude-sonnet-5-5) and does not set an effort level per route.",
     "files": [
       "lib/agent/loop.ts"
     ]
@@ -513,20 +547,20 @@
     ]
   },
   "subagents-orchestrator-claude-cost": {
-    "text": "Agentwright Starter has no subagent tool. Its runAgent in lib/agent/loop.ts meters every call to the signed-in user and runs a turn's tool calls in parallel, which is what a worker built as a tool would reuse.",
+    "text": "Agentwright Starter's runAgent in lib/agent/loop.ts is what a worker built as a tool would reuse: it meters every call to the signed-in user and runs a turn's tool calls in parallel. A subagent tool is not included.",
     "files": [
       "lib/agent/loop.ts"
     ]
   },
   "redact-personal-data-before-claude": {
-    "text": "Agentwright Starter sends the user's message to Claude as written and stores each conversation per user in Postgres; it has no redaction step. Every Claude call goes through runAgent in lib/agent/loop.ts, the one place such a step would go.",
+    "text": "Every Claude call in Agentwright Starter goes through runAgent in lib/agent/loop.ts, the one place a redaction step from this post would go, and conversations are stored per user in Postgres. The kit has no redaction step: messages go to Claude as written.",
     "files": [
       "lib/agent/loop.ts",
       "app/api/agent/route.ts"
     ]
   },
   "resume-agent-stream-after-disconnect": {
-    "text": "Agentwright Starter streams each run over SSE from POST /api/agent and stops the run when the browser disconnects; the conversation is saved when the run finishes. It has no resumable streams.",
+    "text": "Agentwright Starter streams each run over SSE from POST /api/agent (app/api/agent/route.ts) to a fetch-based client in components/chat.tsx, the two ends this post changes. As shipped, a run stops when the browser disconnects and the conversation is saved when the run finishes; resumable streams are not included.",
     "files": [
       "app/api/agent/route.ts",
       "components/chat.tsx"

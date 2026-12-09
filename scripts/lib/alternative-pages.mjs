@@ -252,7 +252,7 @@ ${faq}
 <h2 id="more">More comparisons</h2>
 <ul>
 ${more}
-<li><a href="/compare/ai-saas-boilerplates/">Nine starter kits side by side</a></li>
+<li><a href="/compare/ai-saas-boilerplates/">Ten starter kits side by side</a></li>
 <li><a href="/claude-agent-saas-boilerplate/">What a Claude agent SaaS boilerplate has to cover</a></li>
 </ul>
 
@@ -283,7 +283,7 @@ ${items}
 </ul>
 <h2>More</h2>
 <ul>
-<li><a href="/compare/ai-saas-boilerplates/">Nine starter kits side by side</a>: price, refund, LLM support, usage metering, billing and teams in one table.</li>
+<li><a href="/compare/ai-saas-boilerplates/">Ten starter kits side by side</a>: price, refund, LLM support, usage metering, billing and teams in one table.</li>
 <li><a href="/claude-agent-saas-boilerplate/">What a Claude agent SaaS boilerplate has to cover</a>: the parts beyond login and payments, with the file in the kit that does each.</li>
 <li><a href="/inside/">What's inside</a>: every file in Agentwright Starter, and three of them in full.</li>
 </ul>

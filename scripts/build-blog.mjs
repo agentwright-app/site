@@ -22,7 +22,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://agentwright.app";
 // Change FAQ_UPDATED whenever content/pages/faq.md changes: it is the visible "Last updated" line,
 // the FAQPage dateModified and the sitemap lastmod.
-const FAQ_UPDATED = "2026-11-21";
+const FAQ_UPDATED = "2026-12-10";
 const KIT_VERSION = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../content/kit/meta.json"), "utf8")).version;
 const POSTS_DIR = join(root, "content/posts");
 // BLOG_OUT builds into another folder (used for side-by-side test builds); the deploy uses dist/.

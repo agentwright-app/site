@@ -6,7 +6,9 @@
 //
 // `checked` is the day the other products' pages were read. `updated` (optional) is a later day on
 // which only our own facts changed, for example after a release of the kit: it moves dateModified
-// and the sitemap's lastmod, and never the "Checked on" line.
+// and the sitemap's lastmod, and never the "Checked on" line. A kit added between two re-checks
+// carries its own `checked` (the day its page was read); the page names that date next to the kit,
+// and the latest of all dates is the page's dateModified and lastmod.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { lastChange, loadAlternatives } from "./alternative-pages.mjs";
@@ -36,6 +38,18 @@ const STYLE = `<style>
 </style>
 `;
 
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+/** The day the page last changed: `checked`, `updated` or a later per-kit `checked`, whichever is latest. */
+function pageChanged(data) {
+  let last = lastChange(data);
+  for (const k of data.kits) {
+    if (k.checked === undefined) continue;
+    if (!DAY.test(k.checked)) throw new Error(`${data.slug}: kit ${k.id}: checked must be YYYY-MM-DD`);
+    if (k.checked > last) last = k.checked;
+  }
+  return last;
+}
+
 function loadPages(root) {
   const dir = join(root, "content/compare");
   if (!existsSync(dir)) return [];
@@ -54,6 +68,10 @@ function kitLink(esc, kit) {
 function renderCompare({ page, esc, SITE, data, alternatives = [] }) {
   const url = `${SITE}/${data.slug}/`;
   const checked = fmtDay(data.checked);
+  // Kits read on another day than the page's `checked`, e.g. one added between two re-checks.
+  const ownDates = data.kits.filter((k) => !k.ours && k.checked && k.checked !== data.checked);
+  const ownDatesText = ownDates.map((k) => `${k.name} on ${fmtDay(k.checked)}`).join(", ");
+  const checkedText = ownDates.length ? `${checked} (${ownDatesText})` : checked;
   const byId = Object.fromEntries(data.kits.map((k) => [k.id, k]));
 
   const head = `<tr><th scope="col">Kit</th>${data.columns.map((c) => `<th scope="col">${esc(c.label)}</th>`).join("")}</tr>`;
@@ -74,7 +92,7 @@ function renderCompare({ page, esc, SITE, data, alternatives = [] }) {
           return `<a href="${esc(s.url)}"${ext ? ' rel="nofollow noopener"' : ""}>${esc(s.url.replace(/^https?:\/\//, ""))}</a> (${esc(s.what)})`;
         })
         .join("; ");
-      const when = k.ours ? `the kit's source, version ${esc(data.kitVersion)}` : `checked ${checked}`;
+      const when = k.ours ? `the kit's source, version ${esc(data.kitVersion)}` : `checked ${fmtDay(k.checked ?? data.checked)}`;
       return `<li><strong>${esc(k.name)}</strong>: ${links}, ${when}.</li>`;
     })
     .join("\n");
@@ -105,7 +123,7 @@ function renderCompare({ page, esc, SITE, data, alternatives = [] }) {
     description: data.description,
     url,
     datePublished: data.published ?? data.checked,
-    dateModified: lastChange(data),
+    dateModified: pageChanged(data),
     inLanguage: "en",
     publisher: { "@type": "Organization", name: "Agentwright", url: SITE },
   };
@@ -115,7 +133,7 @@ function renderCompare({ page, esc, SITE, data, alternatives = [] }) {
 
   const body = `<article>
 <h1>${esc(data.title)}</h1>
-<div class="cmp-note"><p><strong>Disclosure.</strong> We make Agentwright Starter, so read this as a vendor's comparison. Every fact about another product comes from that product's own public page, linked, as checked on ${esc(checked)}. Prices and features change; check the linked page before you decide.</p></div>
+<div class="cmp-note"><p><strong>Disclosure.</strong> We make Agentwright Starter, so read this as a vendor's comparison. Every fact about another product comes from that product's own public page, linked, as checked on ${esc(checkedText)}. Prices and features change; check the linked page before you decide.</p></div>
 <p class="lede">You are building a product where a Claude agent does the work and your customers pay for it. This page puts ${data.kits.length} starter kits side by side on the things that matter for that: what you pay, whether you can get your money back, what the kit does with LLMs, whether it meters usage per user, which billing providers it supports, and whether it has teams.</p>
 <p>The kits: Agentwright Starter, ${esc(others.join(", "))}. Most are Next.js kits. StartKit.AI (Node.js) and Open SaaS (Wasp) are not, but buyers compare them for the same job. There is no ranking and no score: the right kit depends on what you are building.</p>
 <p>${esc(data.howChecked)}</p>
@@ -163,7 +181,7 @@ ${alternatives.map((p) => `<li><a href="/${esc(p.slug)}/">${esc(p.title)}</a></l
 `
     : ""
 }
-<p class="meta">Checked on ${esc(checked)}. We re-check every ${esc(data.recheckEvery)}. If a fact about your product is wrong or out of date, email <a href="mailto:hello@agentwright.app">hello@agentwright.app</a> and we will fix it.</p>
+<p class="meta">Checked on ${esc(checkedText)}. We re-check every ${esc(data.recheckEvery)}. If a fact about your product is wrong or out of date, email <a href="mailto:hello@agentwright.app">hello@agentwright.app</a> and we will fix it.</p>
 <div class="cmp-end"><a class="btn" href="/inside/">Read the code</a><a class="btn alt" href="/#pricing">Price, refund and license</a></div>
 </article>`;
 
@@ -184,5 +202,5 @@ export function buildComparePages({ page, esc, SITE, OUT, root }) {
 
 /** Check date of each compare page, by URL, for the sitemap's lastmod. */
 export function compareLastmod({ SITE, root }) {
-  return Object.fromEntries(loadPages(root).map((d) => [`${SITE}/${d.slug}/`, lastChange(d)]));
+  return Object.fromEntries(loadPages(root).map((d) => [`${SITE}/${d.slug}/`, pageChanged(d)]));
 }
