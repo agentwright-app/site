@@ -99,4 +99,4 @@ It prints `source,from,subject,body` and `true`: the attacker's `"}` and `</emai
 
 ## History
 
-The attack was described publicly in September 2022. Riley Goodside posted examples of model prompts subverted by inputs that told the model to ignore its earlier directions, and on 12 September 2022 Simon Willison proposed the name "prompt injection", by analogy with SQL injection, and observed that good mitigations were surprisingly hard to find.[^3] As models gained tool use and began to browse and read email, attention shifted towards the indirect form, and OWASP placed prompt injection at the top of its 2025 list.[^2]
+The attack was described publicly in September 2022. Riley Goodside posted examples of model prompts subverted by inputs that told the model to ignore its earlier directions, and on 12 September 2022 Simon Willison proposed the name "prompt injection", by analogy with SQL injection; in a follow-up post he wrote that good mitigations were surprisingly hard to find.[^3] As models gained tool use and began to browse and read email, attention shifted towards the indirect form, and OWASP placed prompt injection at the top of its 2025 list.[^2]

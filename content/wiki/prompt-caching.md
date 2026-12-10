@@ -56,7 +56,7 @@ When a request reaches a breakpoint, the API looks for an entry for that exact p
 |---|---|
 | Write, 5-minute lifetime | 1.25 × |
 | Write, 1-hour lifetime | 2 × |
-| Read (hit) | 0.1 × on most models; 0.05 × on Claude Opus 5.5 and Claude Sonnet 5.5 |
+| Read (hit) | 0.1 × on most models; 0.05 × on Claude Opus 5.5 and Claude Sonnet 5.5; 0.025 × on Claude Fable 5.2, Fable 5.1, Mythos 5.2 and Mythos 5.1 |
 
 By the same page, a five-minute write pays for itself after one read and a one-hour write after two. Under the default rate limits, tokens read from the cache do not count toward the input-tokens-per-minute limit, while tokens written to it do.[^3]
 

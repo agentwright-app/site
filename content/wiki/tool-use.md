@@ -55,7 +55,7 @@ Repeating the request, run and return cycle until the model stops asking for too
 
 ## How it works
 
-**Definition.** A user-defined tool has a `name`, a `description` and an `input_schema`. The name must match `^[a-zA-Z0-9_-]{1,128}$`, and the input schema is a [[json-schema|JSON Schema]] object describing the arguments.[^4] The documentation names a detailed description as the single most important factor in how well the model uses a tool.[^4] Optional properties include `input_examples` and `strict`; with `strict: true` the generated arguments are guaranteed to match the schema.[^1]
+**Definition.** A user-defined tool has a `name`, a `description` and an `input_schema`. The name must match `^[a-zA-Z0-9_-]{1,128}$`, and the input schema is a [[json-schema|JSON Schema]] object describing the arguments.[^4] The documentation names a detailed description as the single most important factor in how well the model uses a tool.[^4] Optional properties include `input_examples` and `strict`; with `strict: true` the generated arguments are guaranteed to match the schema.[^4]
 
 **The call.** When the model decides to use a client tool, the response has `stop_reason: "tool_use"` and its `content` holds one or more `tool_use` blocks, each with an `id`, the tool `name` and an `input` object. Text may come before them, and several calls may arrive in one response.[^3]
 

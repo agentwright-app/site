@@ -35,7 +35,7 @@ updated: 2026-12-10
 
 Chat-style model APIs divide a request into parts with different authors. The conversation consists of turns written by the end user and by the model, while the system prompt is written by whoever builds the application and is typically not shown to the end user. It is the usual place for the model's role ("a support assistant for an invoicing product"), the scope of what it should do, rules about tone and format, and descriptions of the environment it runs in.
 
-On the Claude Messages API the system prompt is a top-level `system` parameter, given as a string or as an array of text blocks, which the reference describes as a way of providing context and instructions such as a goal or role.[^1] The `messages` parameter holds the alternating `user` and `assistant` turns.[^1] Anthropic's prompting guide states that setting a role in the system prompt focuses the model's behaviour and tone, and that even one sentence makes a difference.[^2]
+On the Claude Messages API the system prompt is a top-level `system` parameter, given as a string or as an array of text blocks, which the reference describes as a way of providing context and instructions such as a goal or role.[^1] The `messages` parameter holds the alternating `user` and `assistant` turns.[^1] Anthropic's prompting guide states that setting a role in the system prompt focuses the model's behaviour and tone, and that a role of a single sentence already has an effect.[^2]
 
 ## How it works
 
@@ -99,5 +99,5 @@ It prints `true`: the two requests share the same system text. With caching enab
 - **Putting per-request data in the system prompt.** Timestamps, user names or request ids make every request's prefix unique and defeat prompt caching.[^4]
 - **Treating it as secret or as access control.** Anthropic's own example policy tells the model not to reveal the system prompt, which shows that disclosure is a risk to plan for; and the prompt does not stop a tool from doing what the tool's permissions allow, so least privilege belongs in the application.[^5]
 - **Placing third-party content in it.** Documentation on prompt injection advises delivering untrusted content in tool results, never in the system prompt.[^5]
-- **Forcing instructions with alarm words.** Anthropic's guide reports that some recent models (it names Claude Opus 4.5 and Opus 4.6) are more responsive to the system prompt than their predecessors, so emphatic wording such as "CRITICAL: You MUST" written for older models can make them over-trigger; it suggests plainer phrasing.[^2]
+- **Forcing instructions with alarm words.** Anthropic's guide reports that some models (it names Claude Opus 4.5 and Opus 4.6) are more responsive to the system prompt than their predecessors, so emphatic wording such as "CRITICAL: You MUST" written for older models can make them over-trigger; it suggests plainer phrasing.[^2]
 - **Letting it grow without review.** Every token of the system prompt is sent, and counted against the context window, on every request.[^6]
