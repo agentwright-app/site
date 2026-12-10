@@ -21,5 +21,5 @@
   <text class="t t-code" x="24" y="258">tool_result</text>
   <text class="t t-code" x="24" y="274">tool_use_id: toolu_1</text>
   <path class="arrow-accent" d="M200 182 V236"/>
-  <text class="t t-sm" x="208" y="212">same id</text>
+  <text class="t t-sm t-end" x="192" y="212">same id</text>
 </svg>

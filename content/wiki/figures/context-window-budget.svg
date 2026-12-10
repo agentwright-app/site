@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 196">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200">
   <title>One request in the context window, from the bottom up: tools and system prompt, the conversation history, the new message, and the space left for the output, which must fit below the model's limit</title>
   <text class="t t-sm t-end" x="252" y="14">limit</text>
   <path class="line stroke-strong dashed" d="M4 20 H252"/>

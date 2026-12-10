@@ -598,7 +598,7 @@ main.wiki{max-width:880px;padding:8px 0 40px;min-width:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .crumbs{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-top:18px;font-size:14px;color:var(--muted)}
 .crumbs nav{display:block;margin:0}
-.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+.crumbs ol{list-style:none;margin:0;padding:0}.crumbs li{display:inline}
 .crumbs li+li::before{content:"›";margin:0 7px;color:var(--muted)}
 .crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--link)}
 .crumbs .tools{display:flex;gap:14px;font-size:13px}
@@ -804,7 +804,10 @@ export function buildWikiPages({ page, esc = htmlEsc, SITE, OUT, root, today, la
   const homeCrumb = [S.home, `${SITE}/`];
   const wikiCrumb = [S.wiki, abs(base)];
   const missingSpan = (text) => `<span class="missing" title="${S.notWritten}">${esc(text)}</span>`;
-  const missingTitle = (slug) => slug.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
+  // A slug with no entry yet: "json-rpc" -> "JSON-RPC", "http-status-codes" -> "HTTP status codes".
+  const ACRONYMS = { api: "API", hmac: "HMAC", http: "HTTP", json: "JSON", jwt: "JWT", llm: "LLM", mcp: "MCP", oauth: "OAuth", rpc: "RPC", sdk: "SDK", sql: "SQL", url: "URL" };
+  const missingTitle = (slug) =>
+    slug.replace(/\b(json)-(rpc)\b/, "$1\u2011$2").split("-").map((w) => w.split("\u2011").map((p) => ACRONYMS[p] ?? p).join("-")).join(" ").replace(/^./, (c) => c.toUpperCase());
 
   // Entry pages
   for (const e of entries) {

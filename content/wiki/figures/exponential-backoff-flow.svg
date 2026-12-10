@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310">
   <title>Retry decision flow. Send the request. On success, return. On an error, check whether it is retryable; if not, fail. If retries are used up, fail. Otherwise wait the longer of the jittered backoff and the server's retry-after value, then send again.</title>
   <rect class="box" x="110" y="4" width="140" height="36" rx="6"/>
   <text class="t t-b t-mid" x="180" y="27">send request</text>
@@ -28,5 +28,5 @@
   <text class="t t-mid" x="180" y="274">wait max(jittered backoff,</text>
   <text class="t t-code t-mid" x="180" y="294">retry-after)</text>
   <path class="arrow-accent" d="M60 278 H24 V22 H106"/>
-  <text class="t t-sm" x="28" y="330">then send again</text>
+  <text class="t t-sm t-mid" x="18" y="150" transform="rotate(-90 18 150)">then send again</text>
 </svg>

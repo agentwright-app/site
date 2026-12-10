@@ -5,7 +5,7 @@ summary: Webhook signature verification is the check a receiving server performs
 kind: term
 ring: 1
 category: Security
-aliases: [webhook signature, webhook signatures, signed webhooks, Standard Webhooks, webhook verification]
+aliases: [webhook signature, webhook signatures, signed webhooks, webhook verification]
 related: [hmac, idempotency, usage-metering, replay-attack, constant-time-comparison]
 figure: webhook-signature-check.svg
 figure_caption: The receiver recomputes the signature and compares it in constant time.

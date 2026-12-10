@@ -32,6 +32,8 @@ nav a[aria-current]{color:var(--ink);font-weight:500;box-shadow:inset 0 -2px 0 v
 @media (max-width:560px){header{padding:14px 0;row-gap:12px}header nav{order:3;width:100%;margin-left:0}}
 /* Phones: the menu is one row under the logo, spread across the width; if a phone is too narrow for it, the row scrolls sideways instead of wrapping. */
 @media (max-width:560px){header nav{flex-wrap:nowrap;justify-content:space-between;gap:0 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{font-size:14px;padding:2px 0}}
+/* Seven links need about 350 px at 14 px: smaller type and gaps keep them all visible on 360-400 px phones. */
+@media (max-width:400px){header nav{gap:0 6px}header nav a{font-size:13.5px}}@media (max-width:340px){header nav a{font-size:12px}}
 .kitbox{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;padding:18px 20px;background:var(--card);margin:36px 0;max-width:720px}
 .kitbox p{margin:0 0 8px;font-size:16px;line-height:1.55}
 .kitbox p a{color:var(--link)}
