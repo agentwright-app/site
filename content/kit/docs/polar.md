@@ -149,8 +149,9 @@ Three rules protect your users from mistakes:
 4. The customer's email, compared with `users.email` without regard to case.
 
 Steps 3 and 4 exist for subscriptions that did not start on `/pricing`, for example one
-bought through a Checkout Link on your landing page. Once a subscription is matched it
-stays with that user, also when the customer changes their email at Polar.
+bought through a Checkout Link on your landing page, or one that Polar took over from
+Lemon Squeezy (`docs/lemonsqueezy.md`, "Moving a live app to Polar"). Once a subscription
+is matched it stays with that user, also when the customer changes their email at Polar.
 
 If no user matches, the subscription is stored without one and the outcome says
 `ignored: no matching user`. This happens when someone pays before they have an account.
@@ -236,8 +237,11 @@ for `[polar]`.
 - **Seats and metered prices** are not handled. A subscription gives its plan to one user.
 - **Deleting a user** does not cancel their subscription at Polar.
 - **Two providers at once.** Both webhooks work whenever their secrets are set, so you can
-  move from Lemon Squeezy to Polar while old subscriptions keep running
-  (`docs/lemonsqueezy.md`, "Moving a live app to Polar"). While a Polar
+  move from Lemon Squeezy to Polar while old subscriptions keep running, and let Polar's
+  migration tool take them over one by one (`docs/lemonsqueezy.md`, "Moving a live app to
+  Polar"). The kit has no handling of its own for `subscription.migrated`, the event Polar
+  sends when it takes a subscription over: it is treated like every other `subscription.*`
+  event, and the user is found by the customer's email. While a Polar
   subscription gives a user the plan, Polar decides it, and no Lemon Squeezy event changes
   it. A user should not hold a subscription at both, because the kit does not remember the
   Lemon Squeezy plan under the Polar one: when the Polar subscription ends, the user is on
@@ -271,6 +275,10 @@ the events of the purchase arrived out of order, as Polar says they can.
 What has not been done: a payment with real money through this adapter, and a live run of
 a renewal or a failed renewal, which come a month after the purchase. Those two are covered
 by the automated tests with Polar's sample events.
+
+Also not done: a switch of a Lemon Squeezy subscription to Polar with Polar's migration
+tool (`docs/lemonsqueezy.md`, "Moving a live app to Polar"); the tests for it use payloads
+built from Polar's documented format, not a real delivery.
 
 ## Troubleshooting
 

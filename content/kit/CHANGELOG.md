@@ -4,6 +4,24 @@ All notable changes to Agentwright Starter. Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.6.1] — 2026-12-10
+
+Documentation only. No code changed, and an install on 0.6.0 needs no action.
+
+`docs/lemonsqueezy.md` said that a customer has to subscribe again at Polar when an app
+moves from Lemon Squeezy. That is out of date: Polar has a migration tool that imports a
+Lemon Squeezy store and takes over the billing of its subscriptions
+(https://polar.sh/docs/migrate-lemon-squeezy, read on 2026-12-10).
+
+### Docs
+- `docs/lemonsqueezy.md`, "Moving a live app to Polar", is rewritten: what Polar's migration tool moves and what it does not, the order of steps for an app built on this kit, what to watch in `webhook_events.outcome`, and what the kit does with the events of a switch. The notice at the top of the page says that customers do not have to subscribe again.
+- The same section says what the kit does not do. `subscription.migrated` has no handling of its own: it is treated like every other `subscription.*` event, and the user of a switched subscription is found by the customer's email. If no user has that email, or the imported product is not in `POLAR_PRODUCT_*`, the subscription is not connected to the user, and the user is moved to `free` when Lemon Squeezy sends `subscription_expired` although they pay at Polar. The page has the SQL and the steps to find and repair this by hand. No code changed for it in this release.
+- Not tested: the kit has not been run through a real switch from Lemon Squeezy to Polar, in the sandbox or live. `docs/polar.md`, "What is tested", says so in one added sentence and is otherwise unchanged: the sandbox run of 2026-11-13 was done with version 0.5.0, and a real-money payment, a renewal and a failed renewal have still not been run live.
+- `docs/polar.md`: "How an event finds its user" and "Two providers at once" name the switch and point to the section above.
+
+### Tests
+- `tests/polar.db.test.ts`: 5 tests (with `TEST_DATABASE_URL`) record what the unchanged code does at a switch: the match by email and the plan kept through `subscription_cancelled` and `subscription_expired`, the two providers' events in the other order, a customer whose email matches no user, an imported product that is not mapped, and a first renewal that fails. The Polar payloads are built from Polar's documented format for `subscription.migrated`, not taken from a real delivery; `tests/fixtures/polar/README.md` says so.
+
 ## [0.6.0] — 2026-11-20
 
 Polar is now the default billing provider. Lemon Squeezy accepts no new stores and closes on

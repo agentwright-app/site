@@ -94,7 +94,7 @@ h1{font-size:clamp(30px,5vw,42px);line-height:1.12;letter-spacing:-.03em;margin:
 article h2{font-size:24px;letter-spacing:-.02em;margin:44px 0 12px}
 article h3{font-size:19px;margin:32px 0 8px}
 article p,article li{font-size:17px}
-article a{color:var(--link)}
+article a{color:var(--link);overflow-wrap:anywhere}
 code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
 code{font-size:.92em;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
 pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto;font-size:14px;line-height:1.5}
