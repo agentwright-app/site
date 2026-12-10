@@ -129,7 +129,10 @@ Three rules protect your users from mistakes:
   which Polar subscription gives the user the plan. When it is empty (a plan you set by
   hand, or one Lemon Squeezy pays for), no Polar event can move the user to `free`. A Polar
   subscription that starts for such a user does replace that plan, and the earlier plan
-  does not come back when the subscription ends.
+  does not come back when the subscription ends. Since 0.6.2 a subscription that Polar took
+  over from Lemon Squeezy counts as giving the plan the user has, also when its product is
+  not mapped: that plan ends with the subscription (`docs/lemonsqueezy.md`, "What the kit
+  does at a switch").
 - **A product that is not in `POLAR_PRODUCT_*` never takes a plan away.** If a paying
   customer's subscription moves to a product you did not map, the plan stays as it is and
   the outcome in `webhook_events` says which variable to set.
@@ -143,15 +146,29 @@ Three rules protect your users from mistakes:
 
 1. `metadata.user_id`: the checkout that `/pricing` creates puts the signed-in user's id
    there, and Polar copies it to the subscription.
-2. `customer.external_id`: Polar stores the same id on a customer that this checkout
+2. The Lemon Squeezy subscription that this one took over (since 0.6.2, only for
+   `subscription.migrated` with a Lemon Squeezy `provider`): the event's
+   `provider_subscription_id` is compared, as it is, with the Lemon Squeezy subscription
+   ids the kit stored. The user is the one whose `users.ls_subscription_id` it is, or the
+   one that subscription's Lemon Squeezy events were applied to. No match, or more than one
+   user: the next steps decide.
+3. `customer.external_id`: Polar stores the same id on a customer that this checkout
    creates.
-3. Another subscription of the same Polar customer that already belongs to one user.
-4. The customer's email, compared with `users.email` without regard to case.
+4. Another subscription of the same Polar customer that already belongs to one user.
+5. The customer's email, compared with `users.email` without regard to case.
 
-Steps 3 and 4 exist for subscriptions that did not start on `/pricing`, for example one
-bought through a Checkout Link on your landing page, or one that Polar took over from
-Lemon Squeezy (`docs/lemonsqueezy.md`, "Moving a live app to Polar"). Once a subscription
-is matched it stays with that user, also when the customer changes their email at Polar.
+Step 2 exists for a subscription that Polar took over from Lemon Squeezy
+(`docs/lemonsqueezy.md`, "Moving a live app to Polar"). Steps 4 and 5 exist for other
+subscriptions that did not start on `/pricing`, for example one bought through a Checkout
+Link on your landing page; they are also what is left for a switched subscription when
+step 2 finds nobody. For an app that never used Lemon Squeezy, step 2 never applies.
+
+Once a subscription is matched it stays with that user, also when the customer changes
+their email at Polar. There is one exception: when `subscription.migrated` names a Lemon
+Squeezy subscription whose user is known (step 2), carries no valid `metadata.user_id`,
+and the subscription is with another user, it moves to the user of step 2. That user is
+decided inside the event's transaction, so a Lemon Squeezy event that commits at the same
+moment cannot hide them.
 
 If no user matches, the subscription is stored without one and the outcome says
 `ignored: no matching user`. This happens when someone pays before they have an account.
@@ -239,9 +256,13 @@ for `[polar]`.
 - **Two providers at once.** Both webhooks work whenever their secrets are set, so you can
   move from Lemon Squeezy to Polar while old subscriptions keep running, and let Polar's
   migration tool take them over one by one (`docs/lemonsqueezy.md`, "Moving a live app to
-  Polar"). The kit has no handling of its own for `subscription.migrated`, the event Polar
-  sends when it takes a subscription over: it is treated like every other `subscription.*`
-  event, and the user is found by the customer's email. While a Polar
+  Polar"). Since 0.6.2 `subscription.migrated`, the event Polar sends when it takes a
+  subscription over, finds the user by the Lemon Squeezy subscription id it carries and
+  records the take-over; after that no Lemon Squeezy event of the replaced subscription
+  changes that user's plan, whatever the Polar subscription's status. This rests on
+  `provider_subscription_id` being the id that Lemon Squeezy's webhooks sent, which has
+  not been seen in a real delivery. If it is not, the kit falls back to the customer's
+  email and to the manual repair in `docs/lemonsqueezy.md`. While a Polar
   subscription gives a user the plan, Polar decides it, and no Lemon Squeezy event changes
   it. A user should not hold a subscription at both, because the kit does not remember the
   Lemon Squeezy plan under the Polar one: when the Polar subscription ends, the user is on
@@ -277,8 +298,19 @@ a renewal or a failed renewal, which come a month after the purchase. Those two 
 by the automated tests with Polar's sample events.
 
 Also not done: a switch of a Lemon Squeezy subscription to Polar with Polar's migration
-tool (`docs/lemonsqueezy.md`, "Moving a live app to Polar"); the tests for it use payloads
-built from Polar's documented format, not a real delivery.
+tool (`docs/lemonsqueezy.md`, "Moving a live app to Polar"), in the sandbox or live. The
+handling of `subscription.migrated` that 0.6.2 added is covered by automated tests only,
+against a real Postgres and through both webhook routes with signed requests: the match by
+the Lemon Squeezy subscription id, the order of the matching steps, both orders and
+repeats of the two Polar events, Lemon Squeezy's cancellation and expiry before and after
+the switch, a failed first renewal, an unmapped product, and the end of the Polar
+subscription. Those tests use payloads built from Polar's documented format, not a real
+delivery, and they assume that `provider_subscription_id` is the id Lemon Squeezy's own
+webhooks sent. The exact form of that id for Lemon Squeezy has not been seen in a real
+delivery. If it is another form, the kit matches nobody by it (it is compared as it is,
+nothing is guessed), falls back to the customer's email, and logs that the id is not in
+`users.ls_subscription_id`; a customer whose email is not their account's then needs the
+manual repair in `docs/lemonsqueezy.md`, "When a switch does not reach the user".
 
 ## Troubleshooting
 
@@ -292,6 +324,12 @@ built from Polar's documented format, not a real delivery.
   restart the app, and redeliver any event of that subscription from Polar.
   `ignored: no matching user`: see "How an event finds its user". No row at all: the webhook
   did not arrive, so check the endpoint's deliveries in Polar.
+- **The server log says `The table lemonsqueezy_subscriptions does not exist yet`.**
+  Version 0.6.2 added a table, and the app was deployed before `npm run db:migrate` ran.
+  Until it has run, every event of Polar and Lemon Squeezy is applied as 0.6.1 applied it.
+  The outcome of a `subscription.migrated` then ends with `Lemon Squeezy subscription … was
+  not used`, and Lemon Squeezy outcomes end with `(not ordered: …)`. Run the migration,
+  then redeliver those `subscription.migrated` events from Polar.
 - **"The checkout could not be opened."** The server log has the reason on a line that
   starts with `[polar]`. A 401 means the token is wrong, expired, or belongs to the other
   server (a sandbox token needs `POLAR_SERVER=sandbox`). A 403 means the token lacks a scope.

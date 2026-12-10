@@ -22,7 +22,7 @@ lib/billing/usage.ts                usage_events aggregation for /usage
 lib/billing/checkout.ts             BILLING_PROVIDER switch (default polar); Lemon Squeezy checkout URLs with user id as custom data
 lib/billing/polar.ts                Polar: configuration, webhook verify, payload schemas, checkout and portal API calls
 lib/billing/polar-events.ts         Polar: subscription events → plan, orders → license keys
-lib/billing/lemonsqueezy.ts         Lemon Squeezy (existing stores): webhook verify + event → plan mapping / license orders
+lib/billing/lemonsqueezy.ts         Lemon Squeezy (existing stores): webhook verify + event → plan mapping / license orders; steps aside once Polar took a subscription over
 lib/licensing/index.ts              license keys, delivery (GitHub invite + email), signed download tokens
 lib/ratelimit/index.ts              DB-backed sliding-window rate limit, per-plan requests/minute
 lib/email/index.ts                  Resend sender with logging fallback
