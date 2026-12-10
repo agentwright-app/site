@@ -4,6 +4,57 @@ All notable changes to Agentwright Starter. Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.6.2] — 2026-12-10
+
+Fixes the two defects that 0.6.1 documented for an app that moves from Lemon Squeezy to
+Polar with Polar's migration tool: a paying customer could be moved to `free`, and a plan
+nobody paid for could come back. One new table, no new dependency, no new environment
+variable. A subscription that started at the kit's own Polar checkout gets the same plan
+changes and the same outcomes in `webhook_events` as before; each `subscription.*` event
+now does one more indexed read, on the new table.
+
+**Existing installs:** run `npm run db:migrate`. It adds the table
+`lemonsqueezy_subscriptions` (migration `0004_lemonsqueezy_subscriptions`), with a foreign
+key to `users` (adding it locks `users` against writes for a moment). No existing column
+or row is changed. If the new code runs before the migration, every event of both webhooks
+is applied as 0.6.1 applied it, and the server log says `The table
+lemonsqueezy_subscriptions does not exist yet`. The outcome of a `subscription.migrated`
+then ends with `Lemon Squeezy subscription … was not used`; redeliver those events after
+the migration. An app that never used Lemon Squeezy has nothing else to do: its events are
+handled as before, and a failure of the added read is logged and cannot fail an event. An
+app with Lemon Squeezy subscribers gets the changes below. If Polar already switched
+subscriptions while the app ran 0.6.1 or older, redeliver their `subscription.migrated`
+events from Polar after the upgrade (`docs/lemonsqueezy.md`, "When a switch does not reach
+the user").
+
+**Not tested against a real switch.** The kit has still not been run through a switch from
+Lemon Squeezy to Polar, in the sandbox or live. The tests use payloads built from Polar's
+documented format. The exact form of `provider_subscription_id` for a Lemon Squeezy
+subscription has not been seen in a real delivery: the kit expects the id that Lemon
+Squeezy's webhooks sent, compares it as it is and guesses nothing. If Polar sends another
+form, the kit matches nobody by it, falls back to the customer's email as in 0.6.1, and
+says so in `webhook_events.outcome`. Switch a few subscriptions first and read the outcomes.
+
+### Fixed
+- **A customer who pays at Polar is no longer moved to `free` when their Lemon Squeezy subscription expires.** `subscription.migrated` carries `provider` and `provider_subscription_id`; the kit ignored them, found the user only by `metadata.user_id`, `customer.external_id` or the customer's email, and so did not find a customer who had paid Lemon Squeezy with another email than the one of their account. Now the Lemon Squeezy subscription id finds the user who holds that subscription. The order is: `metadata.user_id`, the replaced Lemon Squeezy subscription, `customer.external_id`, another subscription of the same Polar customer, the email. An id that is missing, empty, of another provider, or that is not the id of exactly one user's subscription matches nobody, and the later steps decide as before.
+- **A late Lemon Squeezy event no longer gives back a plan that Polar took away.** After a switched subscription's first renewal failed at Polar (`past_due`, user on `free`), a late or repeated Lemon Squeezy `subscription_updated` that still said `cancelled` set the plan again, and nothing took it away. Now the take-over is recorded, and every Lemon Squeezy event of the replaced subscription is ignored for the user of the Polar subscription (`ignored: Polar subscription … took over Lemon Squeezy subscription …`): it neither takes the plan away nor gives it back, in any order, however late, and whatever the Polar subscription's status is. A new Lemon Squeezy subscription of the same user has another id and works as before.
+- **An imported product that is not in `POLAR_PRODUCT_*` no longer ends in a silent downgrade at Lemon Squeezy's expiry.** The kit still cannot set that product's plan, and still says which variable to set. But the switched subscription is now connected to the user and takes over the plan the user has when `subscription.migrated` is applied: that plan stays through Lemon Squeezy's expiry and ends when the Polar subscription ends. Mapping the product and redelivering an event (or the subscription's next event) sets the product's plan. Limits: a user who is already on `free` when `subscription.migrated` is applied (for example because Lemon Squeezy's expiry was applied first) stays on `free` until the product is mapped, and so does a user whose payment failed and recovered meanwhile.
+- **The switched subscription ends with the same user in both orders of Polar's two switch events, and when a Lemon Squeezy event commits at the same moment.** `subscription.updated` does not carry the Lemon Squeezy id. If it was applied first and matched another account (by the Polar customer or the email), `subscription.migrated` moves the subscription to the user who held the Lemon Squeezy subscription and logs `moved from <user id>`. That user is decided inside the transaction, with the Lemon Squeezy subscription's row locked, on every delivery; so a redelivered `subscription.migrated` also repairs a wrong link. If the moved subscription had become the one that gives the other account its plan, that account goes back to a switched subscription of its own that is `active` or `trialing`, else to the events of its own Lemon Squeezy subscription (one that was not itself taken over), else to `free`. A plan it had by hand before is not restored, and an account whose own switched subscription is active with an unmapped product keeps the plan value the moved subscription had set until that subscription ends or the product is mapped; so that account's plan can depend on the order.
+- **Lemon Squeezy events are applied in order.** The handler had no protection against late deliveries. Now an event whose `updated_at` is older than the last one applied to the same subscription changes nothing (`ignored: … is older than the last event applied to Lemon Squeezy subscription …`), so a `subscription_updated` that arrives after `subscription_expired` no longer gives the plan back. This also applies to an app that stays on Lemon Squeezy. Not ordered: events with the same `updated_at` (applied again, same result), events without a readable `updated_at`, and order and invoice events.
+
+### Added
+- Table `lemonsqueezy_subscriptions`: one row for each Lemon Squeezy subscription the kit has seen, with the user, the last status, the `updated_at` of the last event applied, the Polar subscription that took it over, and when the user's plan was handed to Polar. The kit fills it from the next event of each subscription; existing rows in `users` need no backfill, because `subscription.migrated` is also matched against `users.ls_subscription_id`.
+
+### Docs
+- `docs/lemonsqueezy.md`: "What each event does" describes the order of events and what is not ordered. "What the kit does at a switch" and "When a switch does not reach the user" say what the kit now does by itself and since which version, the new outcomes in `webhook_events`, and what is left to repair by hand; the manual repairs stay as the fallback.
+- `docs/polar.md`: "How an event finds its user" has five steps, "Limits" and "What is tested" say what the handling of `subscription.migrated` rests on and that no real switch has been run, and "Troubleshooting" has the missing-table message.
+- `AGENTS.md`, rule 7: both handlers lock a Lemon Squeezy subscription's row before a user's row.
+
+### Tests
+- `tests/polar.db.test.ts` (with `TEST_DATABASE_URL`): the 5 tests that recorded the behaviour of 0.6.1 at a switch now assert the fixed behaviour, each with a note on what changed, and go through both webhook routes with signed requests. 11 new tests. Six hold locks from a second connection, follow a moved subscription or check one thing: a Lemon Squeezy expiry that commits between the two reads of `subscription.migrated` (with an email of nobody and of another account), an account that a subscription is moved away from (with its own switched subscription, and with a new Lemon Squeezy subscription after an ended one), a moved subscription of an unmapped product ending with its new owner, the SQL for a move by hand in `docs/lemonsqueezy.md`, the lock order of both webhooks, and that only Postgres error 42P01 counts as a missing table. The other five: the order of the matching steps, a `provider_subscription_id` that is missing, of another provider or in another form, both orders and repeats of the two Polar events and deliveries at the same moment from both providers, the end of the Polar subscription followed by late Lemon Squeezy events and by a new Lemon Squeezy subscription, and the order of Lemon Squeezy's events for an app without Polar.
+- `tests/migration.db.test.ts` (new, with `TEST_DATABASE_URL`): a database with the migrations and data of 0.6.1 handles events with the new code before the migration (also a `subscription.migrated`), is migrated with `drizzle-kit migrate` (what `npm run db:migrate` runs), keeps its data, and then matches a `subscription.migrated` to a 0.6.1 subscriber.
+- 86 tests in all (74 before). The Polar payloads of a switch are still built from Polar's documented format, not taken from a real delivery.
+
 ## [0.6.1] — 2026-12-10
 
 Documentation only. No code changed, and an install on 0.6.0 needs no action.

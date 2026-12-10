@@ -574,7 +574,7 @@
     ]
   },
   "migrate-nextjs-saas-lemon-squeezy-to-polar": {
-    "text": "Agentwright Starter has billing adapters for Polar (the default) and Lemon Squeezy, and both webhooks work at the same time, so new sales can go to Polar while existing Lemon Squeezy subscriptions keep setting plans until Polar's migration tool takes them over. A Lemon Squeezy event never changes a plan that a Polar subscription pays for. Its Lemon Squeezy guide has the steps for an app built on the kit: what Polar's migration tool moves, what the kit does with the events of a switch, what to watch in the webhook log, and how to repair a switched subscription that did not find its user. License keys sold through either provider live in your own licenses table. The kit has no special handling for Polar's subscription.migrated event (it finds the user by the customer's email) and has not been run through a real Lemon Squeezy switch.",
+    "text": "Agentwright Starter has billing adapters for Polar (the default) and Lemon Squeezy, and both webhooks work at the same time, so new sales can go to Polar while existing Lemon Squeezy subscriptions keep setting plans until Polar's migration tool takes them over. Since version 0.6.2 the kit matches a switched subscription to its user by the Lemon Squeezy subscription id that Polar's subscription.migrated event carries, records the take-over, ignores the replaced subscription's Lemon Squeezy events from then on, and applies Lemon Squeezy events in the order of their updated_at. Its Lemon Squeezy guide has the steps for an app built on the kit: what Polar's migration tool moves, what the kit does with the events of a switch, what to watch in the webhook log, and the repair by hand for a switched subscription that still did not find its user. License keys sold through either provider live in your own licenses table. The kit has still not been run through a real Lemon Squeezy switch: its tests use payloads built from Polar's documented format, and the exact form of that id has not been seen in a real delivery.",
     "files": [
       "lib/billing/polar-events.ts",
       "lib/billing/lemonsqueezy.ts",
@@ -585,7 +585,7 @@
     "inline": {
       "after": "The Polar route",
       "file": "lib/billing/polar-events.ts",
-      "text": "The kit's lib/billing/polar-events.ts is a Polar handler of this kind, with its own polar_subscriptions table and event-time ordering; it tracks Lemon Squeezy subscriptions in columns on users rather than in the same table, and does not treat subscription.migrated specially: [see it on What's inside]."
+      "text": "The kit's lib/billing/polar-events.ts is a Polar handler of this kind, with its own polar_subscriptions table and event-time ordering; since version 0.6.2 it keeps Lemon Squeezy subscriptions in a table of their own (lemonsqueezy_subscriptions) and uses the Lemon Squeezy subscription id in subscription.migrated to find the user and record the take-over, which has not been run through a real switch: [see it on What's inside]."
     }
   }
 }

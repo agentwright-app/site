@@ -323,7 +323,7 @@ I did not run Polar's Lemon Squeezy migration, and I did not point this code at 
 
 <!-- site-only -->
 
-Our kit's billing adapter, a separate implementation, was run in Polar's sandbox on 2026-11-13. A real-money payment, a renewal and a failed renewal were not run live, and it has not been through a Lemon Squeezy switch.
+Our kit's billing adapter, a separate implementation, was run in Polar's sandbox on 2026-11-13. A real-money payment, a renewal and a failed renewal were not run live, and it has not been through a Lemon Squeezy switch. Since version 0.6.2 it finds the user of a switched subscription by the Lemon Squeezy subscription id that `subscription.migrated` carries, records the take-over and ignores the replaced subscription's Lemon Squeezy events; that is covered by tests with payloads built from Polar's documented format, and the exact form of that id has not been seen in a real delivery.
 
 <!-- /site-only -->
 

@@ -1,10 +1,10 @@
-> agentwright-starter@0.6.1 eval
+> agentwright-starter@0.6.2 eval
 > tsx evals/run.ts --model claude-haiku-5-5
 
 Running 3 case(s) on claude-haiku-5-5
 
-PASS  tool-use-time          turns=2 tools=[get_time] $0.0001 2161ms
-PASS  no-tool-arithmetic     turns=1 tools=[] $0.0000 707ms
-PASS  honest-limits          turns=1 tools=[] $0.0001 1101ms
+PASS  tool-use-time          turns=2 tools=[get_time] $0.0001 1378ms
+PASS  no-tool-arithmetic     turns=1 tools=[] $0.0000 518ms
+PASS  honest-limits          turns=1 tools=[] $0.0001 1297ms
 
-3/3 passed · 2041 tokens · $0.0003 total
+3/3 passed · 2035 tokens · $0.0003 total
