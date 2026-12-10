@@ -2,6 +2,7 @@
 title: "Lemon Squeezy webhooks in Next.js: verify the signature, log the event, survive retries"
 description: "A production-shaped Lemon Squeezy webhook handler for the Next.js App Router: HMAC-SHA256 over the raw body, a timing-safe compare, an event log you can replay, idempotent processing and the status codes that make retries work."
 date: 2026-11-05
+updated: 2026-12-11
 slug: verify-lemon-squeezy-webhooks-nextjs
 tags: [lemonsqueezy, nextjs, billing, typescript]
 ---
@@ -9,6 +10,8 @@ tags: [lemonsqueezy, nextjs, billing, typescript]
 <p class="lede">The webhook handler is the most important 50 lines in a paid SaaS. If it is wrong, people pay and get nothing, or cancel and keep their plan. This post builds one for Lemon Squeezy in the Next.js App Router, step by step, with the failure modes each step prevents.</p>
 
 *Update, 2026-11-20: Lemon Squeezy accepts no new stores and closes on 2027-03-31. The steps in this post (verify the signature on the raw body, log the event, process it once, and return the status codes that make retries work) carry over to any provider that signs its webhooks.*
+
+*Update, 2026-12-11: moving off Lemon Squeezy? [Moving a Next.js SaaS off Lemon Squeezy before March 31, 2027](/blog/migrate-nextjs-saas-lemon-squeezy-to-polar/) covers what Polar's migration moves and the webhook code for running both providers side by side.*
 
 Everything here is plain TypeScript on Node.js: `node:crypto`, zod for the payload, Drizzle for the two tables. The same structure works for Stripe or Paddle; only the signature scheme changes.
 
