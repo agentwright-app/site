@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 124">
+  <title>An MCP host application contains a client; the client exchanges JSON-RPC messages with a server, and the server reaches a data source or service</title>
+  <rect class="box" x="2" y="14" width="96" height="96" rx="8"/>
+  <text class="t t-b t-mid" x="50" y="34">Host</text>
+  <rect class="box-accent" x="12" y="48" width="76" height="34" rx="6"/>
+  <text class="t t-b t-mid" x="50" y="70">Client</text>
+  <rect class="box" x="160" y="48" width="64" height="34" rx="6"/>
+  <text class="t t-b t-mid" x="192" y="70">Server</text>
+  <path class="arrow-both" d="M92 65 H156"/>
+  <text class="t t-sm t-mid" x="136" y="100">JSON-RPC</text>
+  <path class="arrow" d="M224 65 H238 V96"/>
+  <text class="t t-sm t-end" x="254" y="114">data</text>
+</svg>

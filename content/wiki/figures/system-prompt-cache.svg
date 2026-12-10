@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 214">
+  <title>Two ways to add an instruction to a running conversation. Editing the top-level system prompt changes the start of the prompt, so the cached prefix after it no longer matches. Appending a system message at the end keeps the earlier prefix unchanged, so it can still be read from the cache.</title>
+  <rect class="box-accent" x="4" y="4" width="14" height="14" rx="3"/>
+  <text class="t t-sm" x="24" y="16">cache still matches</text>
+  <rect class="fill-soft stroke-strong dashed" x="170" y="4" width="14" height="14" rx="3"/>
+  <text class="t t-sm" x="190" y="16">processed again</text>
+  <text class="t t-b" x="4" y="50">Edit the system prompt</text>
+  <rect class="box-accent" x="4" y="60" width="56" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="32" y="79">tools</text>
+  <rect class="fill-soft stroke-strong dashed" x="64" y="60" width="72" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="100" y="79">system*</text>
+  <rect class="fill-soft stroke-strong dashed" x="140" y="60" width="216" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="248" y="79">messages</text>
+  <text class="t t-b" x="4" y="134">Append a system message</text>
+  <rect class="box-accent" x="4" y="144" width="56" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="32" y="163">tools</text>
+  <rect class="box-accent" x="64" y="144" width="72" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="100" y="163">system</text>
+  <rect class="box-accent" x="140" y="144" width="140" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="210" y="163">messages</text>
+  <rect class="fill-soft stroke-strong dashed" x="284" y="144" width="72" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="320" y="163">+ system</text>
+  <text class="t t-sm" x="4" y="206">* changed text; tools stay cached</text>
+</svg>

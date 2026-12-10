@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 168">
+  <title>The receiver computes an HMAC over the message id, timestamp and raw body with the shared secret, and compares the result with the signature header in constant time; a match is accepted, anything else rejected</title>
+  <rect class="box" x="2" y="2" width="160" height="34" rx="6"/>
+  <text class="t t-code t-mid" x="82" y="24">id.timestamp.body</text>
+  <rect class="box" x="174" y="2" width="80" height="34" rx="6"/>
+  <text class="t t-code t-mid" x="214" y="24">secret</text>
+  <path class="arrow" d="M82 36 V54"/>
+  <path class="arrow" d="M214 36 V46 H150 V54"/>
+  <rect class="box-accent" x="40" y="58" width="176" height="34" rx="6"/>
+  <text class="t t-b t-mid" x="128" y="80">HMAC-SHA256</text>
+  <path class="arrow" d="M128 92 V110"/>
+  <rect class="box" x="2" y="114" width="252" height="34" rx="6"/>
+  <text class="t t-mid" x="128" y="136">equal to header? (constant time)</text>
+  <text class="t t-sm" x="2" y="164">yes: accept</text>
+  <text class="t t-sm t-end" x="254" y="164">no: reject</text>
+</svg>

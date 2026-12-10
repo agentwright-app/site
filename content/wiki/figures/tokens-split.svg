@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 150">
+  <title>The word slowest is split by a small byte-pair vocabulary into three tokens: s, lowe and st</title>
+  <rect class="box" x="58" y="4" width="140" height="34" rx="6"/>
+  <text class="t t-code t-mid" x="128" y="26">"slowest"</text>
+  <path class="arrow" d="M128 38 V58"/>
+  <text class="t t-sm" x="136" y="52">tokenizer</text>
+  <rect class="box-accent" x="22" y="62" width="44" height="34" rx="6"/>
+  <rect class="box-accent" x="72" y="62" width="88" height="34" rx="6"/>
+  <rect class="box-accent" x="166" y="62" width="68" height="34" rx="6"/>
+  <text class="t t-code t-mid" x="44" y="84">s</text>
+  <text class="t t-code t-mid" x="116" y="84">lowe</text>
+  <text class="t t-code t-mid" x="200" y="84">st</text>
+  <text class="t t-mid" x="128" y="124">3 tokens</text>
+  <text class="t t-sm t-mid" x="128" y="142">(toy vocabulary, not Claude's)</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520">
+  <title>Flow of an agent loop: send the history; append the assistant turn unchanged; if the stop reason is not tool_use, return; otherwise run each requested tool, append one user message with all results, check the turn limit, and send again</title>
+  <rect class="box" x="60" y="2" width="240" height="44" rx="8"/>
+  <text class="t t-b t-mid" x="180" y="22">Send messages + tools</text>
+  <text class="t t-sm t-mid" x="180" y="38">one Messages API request</text>
+  <path class="arrow" d="M180 46 V72"/>
+  <rect class="box" x="60" y="76" width="240" height="44" rx="8"/>
+  <text class="t t-b t-mid" x="180" y="96">Append assistant turn</text>
+  <text class="t t-sm t-mid" x="180" y="112">content kept unchanged</text>
+  <path class="arrow" d="M180 120 V146"/>
+  <polygon class="box-accent" points="180,150 290,190 180,230 70,190"/>
+  <text class="t t-code t-mid" x="180" y="186">stop_reason</text>
+  <text class="t t-code t-mid" x="180" y="203">= tool_use?</text>
+  <path class="arrow" d="M290 190 H330 V448 H304"/>
+  <text class="t t-sm" x="296" y="182">no</text>
+  <path class="arrow" d="M180 230 V256"/>
+  <text class="t t-sm" x="188" y="248">yes</text>
+  <rect class="box" x="60" y="260" width="240" height="44" rx="8"/>
+  <text class="t t-b t-mid" x="180" y="280">Run each tool_use block</text>
+  <text class="t t-sm t-mid" x="180" y="296">errors become is_error results</text>
+  <path class="arrow" d="M180 304 V330"/>
+  <rect class="box" x="60" y="334" width="240" height="44" rx="8"/>
+  <text class="t t-b t-mid" x="180" y="354">Append one user message</text>
+  <text class="t t-sm t-mid" x="180" y="370">a tool_result per call, first</text>
+  <path class="arrow" d="M60 356 H24 V24 H56"/>
+  <text class="t t-sm t-mid" x="44" y="196" transform="rotate(-90 44 196)">next turn</text>
+  <path class="arrow" d="M180 378 V424"/>
+  <text class="t t-sm" x="188" y="404">turn limit reached</text>
+  <rect class="box-accent" x="60" y="428" width="240" height="44" rx="8"/>
+  <text class="t t-b t-mid" x="180" y="448">Return</text>
+  <text class="t t-sm t-mid" x="180" y="464">final answer or reason to stop</text>
+  <text class="t t-sm t-mid" x="180" y="510">The application, not the model, owns this loop.</text>
+</svg>

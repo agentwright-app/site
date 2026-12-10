@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 150">
+  <title>The usage figures of each API response are priced and written as a row tagged with the user's id; the rows are summed per user</title>
+  <rect class="box" x="4" y="4" width="112" height="40" rx="6"/>
+  <text class="t t-code t-mid" x="60" y="29">usage</text>
+  <rect class="box" x="140" y="4" width="112" height="40" rx="6"/>
+  <text class="t t-mid" x="196" y="29">× price</text>
+  <path class="arrow" d="M116 24 H136"/>
+  <path class="arrow" d="M196 44 V62"/>
+  <rect class="box-accent" x="4" y="66" width="248" height="34" rx="6"/>
+  <text class="t t-mid" x="128" y="88">row: user, model, tokens, cost</text>
+  <path class="arrow" d="M128 100 V114"/>
+  <rect class="box" x="60" y="118" width="136" height="30" rx="6"/>
+  <text class="t t-b t-mid" x="128" y="138">sum per user</text>
+</svg>

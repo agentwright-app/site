@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380">
+  <title>Sequence of one client tool call: the application sends a request with tools; the API answers with stop_reason tool_use; the application runs its own function; it sends a second request containing the tool result; the API answers with text and stop_reason end_turn</title>
+  <rect class="box" x="2" y="1" width="88" height="34" rx="6"/>
+  <rect class="box" x="166" y="1" width="96" height="34" rx="6"/>
+  <rect class="box" x="276" y="1" width="82" height="34" rx="6"/>
+  <text class="t t-b t-mid" x="46" y="23">App</text>
+  <text class="t t-b t-mid" x="214" y="23">Claude API</text>
+  <text class="t t-b t-mid" x="317" y="23">Tool code</text>
+  <path class="line dashed" d="M46 35 V330 M214 35 V330 M317 35 V330"/>
+  <text class="t t-sm" x="52" y="62">1. tools + question</text>
+  <path class="arrow" d="M46 70 H210"/>
+  <text class="t t-sm" x="52" y="100">2. tool_use block</text>
+  <path class="arrow-accent dashed" d="M214 108 H50"/>
+  <text class="t t-sm t-end" x="208" y="124">stop_reason: tool_use</text>
+  <text class="t t-sm" x="52" y="160">3. call with input</text>
+  <path class="arrow" d="M46 168 H313"/>
+  <text class="t t-sm t-end" x="311" y="198">4. output</text>
+  <path class="arrow dashed" d="M317 206 H50"/>
+  <text class="t t-sm" x="52" y="242">5. history + tool_result</text>
+  <path class="arrow" d="M46 250 H210"/>
+  <text class="t t-sm" x="52" y="284">6. final answer</text>
+  <path class="arrow dashed" d="M214 292 H50"/>
+  <text class="t t-sm t-end" x="208" y="308">stop_reason: end_turn</text>
+  <text class="t t-sm" x="2" y="356">Steps 2 to 5 repeat while the stop reason</text>
+  <text class="t t-sm" x="2" y="372">is tool_use.</text>
+</svg>
