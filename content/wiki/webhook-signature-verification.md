@@ -58,7 +58,7 @@ At Stripe a retried delivery carries a fresh timestamp and signature, and during
 
 **Timestamps and replay.** A captured genuine request stays validly signed forever unless the signature covers a time. Schemes that sign a timestamp let the receiver reject deliveries outside a tolerance window. The Standard Webhooks specification leaves the window to the implementation;[^1] Stripe's libraries default to five minutes,[^3] and Polar's SDK rejects timestamps more than five minutes away from the current time.[^2]
 
-**Duplicates and order.** Verification proves origin, not uniqueness. Providers retry failed deliveries, so the same event can arrive more than once, and Polar states that order is not guaranteed.[^2] The Standard Webhooks specification recommends using `webhook-id` as an [[idempotency]] key.[^1] Polar retries a failed delivery with exponential backoff, for at most 10 attempts in total, counts only a 2xx answer within 10 seconds as success, and does not follow redirects.[^2]
+**Duplicates and order.** Verification proves origin, not uniqueness. Providers retry failed deliveries, so the same event can arrive more than once, and Polar states that order is not guaranteed.[^2] The Standard Webhooks specification recommends using `webhook-id` as an [[idempotency|idempotency]] key.[^1] Polar retries a failed delivery with exponential backoff, for at most 10 attempts in total, counts only a 2xx answer within 10 seconds as success, and does not follow redirects.[^2]
 
 ![Flowchart: raw body, timestamp check, signature check, duplicate check, then processing and a 2xx answer; failed checks lead to a 4xx rejection](figure:webhook-verify-flow.svg "Checks run before parsing, and duplicates are acknowledged without being processed again.")
 

@@ -99,7 +99,7 @@ Rounding happens once per request, and the totals are integers, so sums over tho
 - **Summing streaming deltas.** The `message_delta` usage is already cumulative.[^2]
 - **Metering one call per user request.** An agent loop makes several model calls per request; every one is billed.
 - **Recording after the fact only.** A row written only when a run ends is lost if the run crashes or the user disconnects halfway; recording per model call keeps partial runs counted.
-- **Writing the same usage twice.** A retried job or a duplicated request can record the same response twice unless rows carry a unique key, such as the response's message id, and inserts ignore duplicates; see [[idempotency]].
+- **Writing the same usage twice.** A retried job or a duplicated request can record the same response twice unless rows carry a unique key, such as the response's message id, and inserts ignore duplicates; see [[idempotency|idempotency]].
 - **Using floating-point dollars.** Repeated addition of fractional amounts accumulates rounding error; integer minor units avoid it.
 - **Hard-coding today's price.** Without a stored or dated price, a price change silently rewrites past costs.
 - **Trusting the provider dashboard for per-user numbers.** Provider reports show the account's totals, delayed; they cannot replace per-user records.[^5]

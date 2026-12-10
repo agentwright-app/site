@@ -111,7 +111,7 @@ Saved as an ES module (`.mjs`) and run, it prints `200 250 500 3000` and then `4
 
 ## Common mistakes
 
-- **Retrying non-idempotent operations blindly.** RFC 9110 says a client should not automatically retry a request with a non-idempotent method unless it knows the request is in fact idempotent or was never applied.[^3] An [[idempotency]] key makes such retries safe.
+- **Retrying non-idempotent operations blindly.** RFC 9110 says a client should not automatically retry a request with a non-idempotent method unless it knows the request is in fact idempotent or was never applied.[^3] An [[idempotency|idempotency]] key makes such retries safe.
 - **No jitter.** Synchronised clients turn one failure into repeated spikes.[^5]
 - **No cap and no limit.** Waits must stop growing, and the number of attempts must be bounded; otherwise a permanent failure becomes an endless loop.[^6]
 - **Retrying at every layer.** When each of several stacked services retries independently, attempts multiply; the Builders' Library article's example of a five-deep call stack with three retries at each layer ends with database load increased 243-fold, and the article recommends retrying at a single point in the stack.[^6]
