@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 190">
+  <title>A Messages API request: the system prompt is a top-level field, separate from the messages list of alternating user and assistant turns</title>
+  <rect class="no-fill stroke-strong" x="2" y="2" width="252" height="186" rx="8"/>
+  <text class="t t-sm" x="14" y="22">request</text>
+  <rect class="box-accent" x="14" y="30" width="228" height="34" rx="6"/>
+  <text class="t t-code" x="24" y="52">system</text>
+  <text class="t t-sm t-end" x="232" y="52">role, rules</text>
+  <text class="t t-code" x="14" y="86">messages</text>
+  <rect class="box" x="30" y="94" width="212" height="26" rx="4"/>
+  <text class="t t-sm" x="40" y="111">user</text>
+  <rect class="box" x="30" y="124" width="212" height="26" rx="4"/>
+  <text class="t t-sm" x="40" y="141">assistant</text>
+  <rect class="box" x="30" y="154" width="212" height="26" rx="4"/>
+  <text class="t t-sm" x="40" y="171">user</text>
+</svg>

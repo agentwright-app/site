@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300">
+  <title>The messages array of the follow-up request: the original user message, the assistant message returned unchanged with a text block and a tool_use block whose id is toolu_1, and a new user message whose first block is a tool_result with tool_use_id toolu_1</title>
+  <!-- message 1 -->
+  <text class="t t-code" x="4" y="16">user</text>
+  <rect class="box" x="4" y="24" width="352" height="34" rx="6"/>
+  <text class="t" x="16" y="46">"What's the weather in Oslo?"</text>
+  <!-- message 2 -->
+  <text class="t t-code" x="4" y="88">assistant</text>
+  <text class="t t-sm t-end" x="356" y="88">returned unchanged</text>
+  <rect class="box" x="4" y="96" width="352" height="96" rx="6"/>
+  <rect class="box" x="14" y="106" width="332" height="28" rx="4"/>
+  <text class="t t-code" x="24" y="125">text: "I'll check."</text>
+  <rect class="box-accent" x="14" y="142" width="332" height="40" rx="4"/>
+  <text class="t t-code" x="24" y="159">tool_use  id: toolu_1</text>
+  <text class="t t-code" x="24" y="175">name: get_weather</text>
+  <!-- message 3 -->
+  <text class="t t-code" x="4" y="222">user</text>
+  <text class="t t-sm t-end" x="356" y="222">results come first</text>
+  <rect class="box" x="4" y="230" width="352" height="62" rx="6"/>
+  <rect class="box-accent" x="14" y="240" width="332" height="42" rx="4"/>
+  <text class="t t-code" x="24" y="258">tool_result</text>
+  <text class="t t-code" x="24" y="274">tool_use_id: toolu_1</text>
+  <path class="arrow-accent" d="M200 182 V236"/>
+  <text class="t t-sm" x="208" y="212">same id</text>
+</svg>

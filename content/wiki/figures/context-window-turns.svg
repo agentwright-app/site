@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 236">
+  <title>Three turns of a conversation. Each turn's input contains all earlier messages plus the new one, so the bars grow. The third turn's output runs past the context window limit and is cut off.</title>
+  <path class="line stroke-accent dashed" d="M300 22 V218"/>
+  <text class="t t-sm t-end" x="296" y="16">window limit</text>
+  <rect class="box" x="4" y="196" width="14" height="14" rx="3"/>
+  <text class="t t-sm" x="24" y="208">input</text>
+  <rect class="fill-soft stroke-strong dashed" x="84" y="196" width="14" height="14" rx="3"/>
+  <text class="t t-sm" x="104" y="208">output</text>
+  <text class="t t-b" x="4" y="44">Turn 1</text>
+  <rect class="box" x="64" y="30" width="50" height="22" rx="4"/>
+  <rect class="fill-soft stroke-strong dashed" x="116" y="30" width="44" height="22" rx="4"/>
+  <text class="t t-b" x="4" y="98">Turn 2</text>
+  <rect class="box" x="64" y="84" width="130" height="22" rx="4"/>
+  <rect class="fill-soft stroke-strong dashed" x="196" y="84" width="44" height="22" rx="4"/>
+  <text class="t t-b" x="4" y="152">Turn 3</text>
+  <rect class="box" x="64" y="138" width="210" height="22" rx="4"/>
+  <rect class="fill-soft stroke-strong dashed" x="276" y="138" width="24" height="22" rx="4"/>
+  <path class="line stroke-strong" d="M300 132 L318 166"/>
+  <text class="t t-sm" x="306" y="182">cut off</text>
+</svg>

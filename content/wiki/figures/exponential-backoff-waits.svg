@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 196">
+  <title>Wait ceilings for five retries doubling from 0.5 to 8 seconds. With full jitter each actual wait, marked by a dot, is a random point between zero and that retry's ceiling.</title>
+  <text class="t t-sm" x="4" y="14">retry</text>
+  <text class="t t-sm t-end" x="252" y="14">ceiling</text>
+  <text class="t t-sm" x="8" y="42">1</text>
+  <rect class="fill-soft stroke-strong dashed" x="28" y="28" width="12" height="20" rx="3"/>
+  <circle class="accent" cx="33" cy="38" r="4"/>
+  <text class="t t-sm t-end" x="252" y="42">0.5 s</text>
+  <text class="t t-sm" x="8" y="74">2</text>
+  <rect class="fill-soft stroke-strong dashed" x="28" y="60" width="24" height="20" rx="3"/>
+  <circle class="accent" cx="44" cy="70" r="4"/>
+  <text class="t t-sm t-end" x="252" y="74">1 s</text>
+  <text class="t t-sm" x="8" y="106">3</text>
+  <rect class="fill-soft stroke-strong dashed" x="28" y="92" width="48" height="20" rx="3"/>
+  <circle class="accent" cx="38" cy="102" r="4"/>
+  <text class="t t-sm t-end" x="252" y="106">2 s</text>
+  <text class="t t-sm" x="8" y="138">4</text>
+  <rect class="fill-soft stroke-strong dashed" x="28" y="124" width="96" height="20" rx="3"/>
+  <circle class="accent" cx="88" cy="134" r="4"/>
+  <text class="t t-sm t-end" x="252" y="138">4 s</text>
+  <text class="t t-sm" x="8" y="170">5</text>
+  <rect class="fill-soft stroke-strong dashed" x="28" y="156" width="192" height="20" rx="3"/>
+  <circle class="accent" cx="120" cy="166" r="4"/>
+  <text class="t t-sm t-end" x="252" y="170">8 s</text>
+  <text class="t t-sm" x="28" y="192">dot = random wait in range</text>
+</svg>

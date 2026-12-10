@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 166">
+  <title>A cycle of four steps: call the model, check whether the stop reason is tool_use, run the requested tools, append the results, then call the model again; any other stop reason leaves the cycle with the answer</title>
+  <text class="t t-sm t-end" x="190" y="14">no: return answer</text>
+  <path class="arrow-accent" d="M198 36 V6"/>
+  <rect class="box" x="4" y="38" width="108" height="36" rx="7"/>
+  <text class="t t-b t-mid" x="58" y="61">call model</text>
+  <rect class="box-accent" x="144" y="38" width="108" height="36" rx="7"/>
+  <text class="t t-code t-mid" x="198" y="61">tool_use?</text>
+  <rect class="box" x="144" y="126" width="108" height="36" rx="7"/>
+  <text class="t t-b t-mid" x="198" y="149">run tools</text>
+  <rect class="box" x="4" y="126" width="108" height="36" rx="7"/>
+  <text class="t t-b t-mid" x="58" y="149">add results</text>
+  <path class="arrow" d="M112 56 H140"/>
+  <path class="arrow" d="M198 74 V122"/>
+  <text class="t t-sm" x="204" y="103">yes</text>
+  <path class="arrow" d="M144 144 H116"/>
+  <path class="arrow" d="M58 126 V78"/>
+</svg>

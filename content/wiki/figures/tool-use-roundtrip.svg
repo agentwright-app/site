@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 112">
+  <title>The model sends a tool_use block naming a tool and its input; the application runs the tool and returns a tool_result block with the same id</title>
+  <rect class="box" x="2" y="30" width="80" height="50" rx="8"/>
+  <text class="t t-b t-mid" x="42" y="60">Model</text>
+  <rect class="box" x="174" y="30" width="80" height="50" rx="8"/>
+  <text class="t t-b t-mid" x="214" y="52">App</text>
+  <text class="t t-sm t-mid" x="214" y="68">runs tool</text>
+  <path class="arrow-accent" d="M82 42 H170"/>
+  <text class="t t-code t-mid" x="128" y="22">tool_use</text>
+  <path class="arrow" d="M174 68 H86"/>
+  <text class="t t-code t-mid" x="128" y="100">tool_result</text>
+</svg>

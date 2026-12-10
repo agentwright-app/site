@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 476">
+  <title>Order of checks in a webhook handler: read the raw body; reject if the timestamp is outside the tolerance; reject if no signature matches; acknowledge without reprocessing if the event id was already handled; otherwise parse and process the event, then answer 2xx</title>
+  <rect class="box" x="40" y="2" width="220" height="40" rx="8"/>
+  <text class="t t-b t-mid" x="150" y="27">Read the raw body</text>
+  <path class="arrow" d="M150 42 V62"/>
+  <rect class="box-accent" x="40" y="66" width="220" height="40" rx="8"/>
+  <text class="t t-mid" x="150" y="91">Timestamp within tolerance?</text>
+  <path class="arrow" d="M150 106 V126"/>
+  <rect class="box-accent" x="40" y="130" width="220" height="40" rx="8"/>
+  <text class="t t-mid" x="150" y="155">A signature matches?</text>
+  <path class="arrow" d="M150 170 V190"/>
+  <rect class="box-accent" x="40" y="194" width="220" height="40" rx="8"/>
+  <text class="t t-mid" x="150" y="219">Event id already handled?</text>
+  <path class="arrow" d="M150 234 V254"/>
+  <text class="t t-sm" x="156" y="249">no</text>
+  <rect class="box" x="40" y="258" width="220" height="40" rx="8"/>
+  <text class="t t-b t-mid" x="150" y="283">Parse JSON, process event</text>
+  <path class="arrow" d="M150 298 V318"/>
+  <rect class="box" x="40" y="322" width="220" height="40" rx="8"/>
+  <text class="t t-b t-mid" x="150" y="347">Answer 2xx</text>
+  <!-- reject branches -->
+  <path class="arrow" d="M260 86 H300 V384"/>
+  <path class="arrow" d="M260 150 H300"/>
+  <text class="t t-sm" x="266" y="80">no</text>
+  <text class="t t-sm" x="266" y="144">no</text>
+  <rect class="box" x="230" y="388" width="128" height="40" rx="8"/>
+  <text class="t t-b t-mid" x="294" y="413">Reject, 4xx</text>
+  <!-- duplicate branch -->
+  <path class="arrow" d="M40 214 H16 V342 H36"/>
+  <text class="t t-sm" x="4" y="206">yes</text>
+  <text class="t t-sm" x="40" y="452">Nothing is parsed or acted on until the</text>
+  <text class="t t-sm" x="40" y="468">signature has been checked.</text>
+</svg>

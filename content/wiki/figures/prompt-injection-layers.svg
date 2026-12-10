@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330">
+  <title>Layered defences against prompt injection, in order along the path of untrusted content: screen inputs and tool outputs; deliver third-party content only as labelled, JSON-encoded tool results; state in the system prompt that such content is data; give the agent least privilege; ask a person to confirm high-risk actions; monitor outputs. Each layer catches some of what passes the one before.</title>
+  <rect class="box" x="4" y="4" width="352" height="38" rx="6"/>
+  <text class="t t-mid" x="180" y="28">untrusted text arrives</text>
+  <path class="arrow" d="M180 42 V54"/>
+  <rect class="box-accent" x="4" y="58" width="352" height="38" rx="6"/>
+  <text class="t t-mid" x="180" y="82">screen input and tool output</text>
+  <path class="arrow" d="M180 96 V108"/>
+  <rect class="box-accent" x="4" y="112" width="352" height="38" rx="6"/>
+  <text class="t t-mid" x="180" y="136">labelled, JSON-encoded tool_result</text>
+  <path class="arrow" d="M180 150 V162"/>
+  <rect class="box-accent" x="4" y="166" width="352" height="38" rx="6"/>
+  <text class="t t-mid" x="180" y="190">system prompt: content is data</text>
+  <path class="arrow" d="M180 204 V216"/>
+  <rect class="box-accent" x="4" y="220" width="352" height="38" rx="6"/>
+  <text class="t t-mid" x="180" y="244">least privilege, sandboxed tools</text>
+  <path class="arrow" d="M180 258 V270"/>
+  <rect class="box-accent" x="4" y="274" width="352" height="38" rx="6"/>
+  <text class="t t-mid" x="180" y="298">human confirms risky actions</text>
+  <text class="t t-sm t-mid" x="180" y="326">and monitor outputs afterwards</text>
+</svg>

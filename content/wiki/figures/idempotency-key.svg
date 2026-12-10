@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 196">
+  <title>The same request is sent twice with the same idempotency key. The server performs the operation once and answers the second request with the saved result of the first.</title>
+  <rect class="box" x="4" y="4" width="248" height="34" rx="6"/>
+  <text class="t t-code t-mid" x="128" y="26">POST, key K, $5</text>
+  <rect class="box" x="4" y="44" width="248" height="34" rx="6"/>
+  <text class="t t-code t-mid" x="128" y="66">POST, key K, $5</text>
+  <path class="arrow" d="M128 78 V98"/>
+  <rect class="box-accent" x="40" y="102" width="176" height="40" rx="6"/>
+  <text class="t t-b t-mid" x="128" y="127">seen K before?</text>
+  <path class="arrow" d="M128 142 V160"/>
+  <rect class="box" x="4" y="164" width="248" height="30" rx="6"/>
+  <text class="t t-mid" x="128" y="184">one charge; reply replayed</text>
+</svg>
