@@ -14,6 +14,7 @@ import { buildComparePages, compareLastmod } from "./lib/compare-page.mjs";
 import { buildAlternativePages, alternativeLastmod } from "./lib/alternative-pages.mjs";
 import { buildGuidePages, guideLastmod } from "./lib/guide-pages.mjs";
 import { BUY_URL, kitBox, KIT_ONE_LINE, NAVBUY, KITBOX_CSS, withNavBuy } from "./lib/kit-box.mjs";
+import { buildWikiPages } from "./lib/wiki.mjs";
 
 // Code blocks are highlighted at build time (spans only, no script on the page).
 marked.use(markedHighlight);
@@ -148,13 +149,21 @@ ${KITBOX_CSS}`;
 
 // Canonical header nav and footer for every page built here (static pages in tools/ and
 // thanks.html carry the same markup by hand). No GitHub link: the kit is not a public repo.
-const NAV = `<nav><a href="/inside/">What's inside</a><a href="/#pricing">Pricing</a><a href="/docs/">Docs</a><a href="/tools/">Tools</a><a href="/blog/">Blog</a><a href="/faq/">FAQ</a></nav>`;
-const FOOTER = `<footer>© 2026 Agentwright · <a href="/inside/">What's inside</a> · <a href="/docs/">Docs</a> · <a href="/changelog/">Changelog</a> · <a href="/compare/ai-saas-boilerplates/">Compare kits</a> · <a href="/alternatives/">Alternatives</a> · <a href="/claude-agent-saas-boilerplate/">Claude agent boilerplate</a> · <a href="/tools/">Tools</a> · <a href="/blog/">Blog</a> · <a href="/feed.xml">RSS</a> · <a href="/faq/">FAQ</a> · <a href="/legal/">Refunds &amp; license</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@agentwright.app">hello@agentwright.app</a></footer>`;
+// The link of the section a page belongs to gets aria-current (underlined in the accent colour).
+const NAV_LINKS = [["/inside/", "What's inside"], ["/#pricing", "Pricing"], ["/docs/", "Docs"], ["/tools/", "Tools"], ["/wiki/", "Wiki"], ["/blog/", "Blog"], ["/faq/", "FAQ"]];
+const navFor = (url) => {
+  const path = String(url).startsWith(SITE) ? String(url).slice(SITE.length) : "";
+  const cur = NAV_LINKS.find(([href]) => href.endsWith("/") && href !== "/" && (path === href || path.startsWith(href) || path.startsWith("/ko" + href)));
+  return `<nav>${NAV_LINKS.map(([href, label]) => `<a href="${href}"${cur?.[0] === href ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>`;
+};
+const footerFor = (note) => FOOTER.replace("© 2026 Agentwright · ", `${note ?? "© 2026 Agentwright"} · `);
+const FOOTER = `<footer>© 2026 Agentwright · <a href="/inside/">What's inside</a> · <a href="/docs/">Docs</a> · <a href="/changelog/">Changelog</a> · <a href="/compare/ai-saas-boilerplates/">Compare kits</a> · <a href="/alternatives/">Alternatives</a> · <a href="/claude-agent-saas-boilerplate/">Claude agent boilerplate</a> · <a href="/tools/">Tools</a> · <a href="/wiki/">Wiki</a> · <a href="/blog/">Blog</a> · <a href="/feed.xml">RSS</a> · <a href="/faq/">FAQ</a> · <a href="/legal/">Refunds &amp; license</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@agentwright.app">hello@agentwright.app</a></footer>`;
 // The checkout link (BUY_URL) lives in scripts/lib/kit-box.mjs; the visit beacon counts clicks on buy.polar.sh as buy_click.
 
-function page({ title, description, url, body, meta = "", type = "website", canonical = true }) {
+// lang, mainClass and footerNote are used by the wiki (scripts/lib/wiki.mjs); every other page keeps the defaults.
+function page({ title, description, url, body, meta = "", type = "website", canonical = true, lang = "en", mainClass = "", footerNote }) {
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -185,11 +194,11 @@ ${meta}<link rel="preconnect" href="https://fonts.googleapis.com">
 </head>
 <body>
 <div class="wrap">
-<header><a class="logo" href="/">agentwright</a>${NAV}${NAVBUY}</header>
-<main>
+<header><a class="logo" href="/">agentwright</a>${navFor(url)}${NAVBUY}</header>
+<main${mainClass ? ` class="${mainClass}"` : ""}>
 ${body}
 </main>
-${FOOTER}
+${footerFor(footerNote)}
 </div>
 </body>
 </html>
@@ -465,6 +474,7 @@ for (const t of tools) {
   } catch {}
   // Shared header with the Buy button, and the tool's kit box in the one shared format.
   html = withNavBuy(html, `tools/${t.slug}`);
+  html = html.replace('<nav><a href="/inside/">What\'s inside</a><a href="/#pricing">Pricing</a><a href="/docs/">Docs</a><a href="/tools/">Tools</a>', '<nav><a href="/inside/">What\'s inside</a><a href="/#pricing">Pricing</a><a href="/docs/">Docs</a><a href="/tools/" aria-current="page">Tools</a>');
   const ctaRe = /<div class="cta"><p>([\s\S]*?)<\/p><a class="btn" href="\/inside\/">Read the code<\/a><\/div>/;
   if (!ctaRe.test(html)) throw new Error(`tools/${t.slug}: kit box markup not found (<div class="cta"><p>…</p><a class="btn" href="/inside/">Read the code</a></div>)`);
   html = html.replace(ctaRe, (_, text) => kitBox(text));
@@ -511,6 +521,10 @@ const guideUrls = buildGuidePages({
 });
 const guideUpdated = guideLastmod({ SITE, root });
 
+// The wiki (/wiki/), from content/wiki/*.md (WIKI_DIR=<folder> builds it from another folder). Separate from
+// the blog: no entry reaches feed.xml, the dev.to copy or the social queues.
+const wiki = buildWikiPages({ page, esc, SITE, OUT, root, today: TODAY });
+
 // Sitemap (today + one snapshot per future publish date)
 function writeSitemap(base, posts) {
 const urls = [
@@ -524,6 +538,7 @@ const urls = [
   ...compareUrls.map((loc) => ({ loc, lastmod: compareChecked[loc], priority: "0.8" })),
   ...altUrls.map((loc) => ({ loc, lastmod: altChecked[loc], priority: loc.endsWith("/alternatives/") ? "0.6" : "0.8" })),
   ...guideUrls.map((loc) => ({ loc, lastmod: guideUpdated[loc], priority: "0.8" })),
+  ...wiki.urls.map((u) => ({ loc: u.loc, lastmod: u.lastmod, priority: "0.6" })),
   { loc: `${SITE}/faq/`, lastmod: FAQ_UPDATED, priority: "0.6" },
   { loc: `${SITE}/legal/`, lastmod: "2026-11-03", priority: "0.3" },
   { loc: `${SITE}/terms/`, lastmod: "2026-11-21", priority: "0.3" },
@@ -666,4 +681,4 @@ writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/
 }
 
 console.log(`today ${TODAY}${PREVIEW ? " (PREVIEW: future posts included)" : ""}; queued: ${queued.map((p) => `${p.date} ${p.slug}`).join(", ") || "none"}`);
-console.log(`dist/ ready — ${posts.length} post(s): ${posts.map((p) => p.slug).join(", ")}; ${tools.length} tool(s): ${tools.map((t) => t.slug).join(", ")}`);
+console.log(`dist/ ready — ${posts.length} post(s): ${posts.map((p) => p.slug).join(", ")}; ${tools.length} tool(s): ${tools.map((t) => t.slug).join(", ")}; ${wiki.entries.length} wiki entr${wiki.entries.length === 1 ? "y" : "ies"}`);
