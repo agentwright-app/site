@@ -28,7 +28,12 @@ export const NAVBUY = `<a class="navbuy" href="${BUY_URL}">Buy — $99</a>`;
 // Self-contained (only the colour variables every page defines), so the static tool pages can take it too.
 export const KITBOX_CSS = `a.navbuy{color:var(--bg);background:var(--primary);padding:7px 13px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
 header nav{margin-left:auto}
-@media (max-width:560px){header{padding:14px 0}header nav{order:3;width:100%;margin-left:0}}
+nav a[aria-current]{color:var(--ink);font-weight:500;box-shadow:inset 0 -2px 0 var(--accent)}
+@media (max-width:560px){header{padding:14px 0;row-gap:12px}header nav{order:3;width:100%;margin-left:0}}
+/* Phones: the menu is one row under the logo, spread across the width; if a phone is too narrow for it, the row scrolls sideways instead of wrapping. */
+@media (max-width:560px){header nav{flex-wrap:nowrap;justify-content:space-between;gap:0 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav a{font-size:14px;padding:2px 0}}
+/* Seven links need about 350 px at 14 px: smaller type and gaps keep them all visible on 360-400 px phones. */
+@media (max-width:400px){header nav{gap:0 6px}header nav a{font-size:13.5px}}@media (max-width:340px){header nav a{font-size:12px}}
 .kitbox{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;padding:18px 20px;background:var(--card);margin:36px 0;max-width:720px}
 .kitbox p{margin:0 0 8px;font-size:16px;line-height:1.55}
 .kitbox p a{color:var(--link)}

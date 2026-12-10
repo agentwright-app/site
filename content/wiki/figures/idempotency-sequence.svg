@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300">
+  <title>Sequence: the client sends a request with idempotency key K. The server performs the operation and stores the response under K, but the reply is lost on the way back. The client times out and retries with the same key K. The server finds K and returns the stored response without performing the operation again.</title>
+  <rect class="box" x="4" y="4" width="110" height="34" rx="6"/>
+  <text class="t t-b t-mid" x="59" y="26">Client</text>
+  <rect class="box" x="246" y="4" width="110" height="34" rx="6"/>
+  <text class="t t-b t-mid" x="301" y="26">Server</text>
+  <path class="line dashed" d="M59 38 V296"/>
+  <path class="line dashed" d="M301 38 V296"/>
+  <path class="arrow" d="M59 70 H297"/>
+  <text class="t t-code" x="70" y="62">POST key=K</text>
+  <rect class="box-accent" x="128" y="82" width="166" height="44" rx="6"/>
+  <text class="t t-sm t-mid" x="211" y="100">perform once,</text>
+  <text class="t t-sm t-mid" x="211" y="117">store reply under K</text>
+  <path class="line stroke-strong dashed" d="M301 146 H160"/>
+  <path class="line stroke-strong" d="M150 138 L166 154 M166 138 L150 154"/>
+  <text class="t t-sm" x="176" y="166">reply lost</text>
+  <text class="t t-sm" x="66" y="186">timeout</text>
+  <path class="arrow" d="M59 214 H297"/>
+  <text class="t t-code" x="70" y="206">POST key=K (retry)</text>
+  <path class="arrow-accent" d="M301 256 H63"/>
+  <text class="t t-sm" x="70" y="248">stored reply, no second run</text>
+</svg>

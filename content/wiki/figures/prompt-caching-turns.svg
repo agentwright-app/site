@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 262">
+  <title>Three consecutive requests of a conversation. The first writes its whole prefix to the cache. The second reads the first request's prefix from the cache and writes only the new turn. The third reads everything up to the second request's breakpoint and writes its own new turn.</title>
+  <!-- legend -->
+  <rect class="box-accent" x="4" y="4" width="14" height="14" rx="3"/>
+  <text class="t t-sm" x="24" y="16">read from cache</text>
+  <rect class="fill-soft stroke-strong dashed" x="140" y="4" width="14" height="14" rx="3"/>
+  <text class="t t-sm" x="160" y="16">written to cache</text>
+  <!-- request 1 -->
+  <text class="t t-b" x="4" y="54">Request 1</text>
+  <rect class="fill-soft stroke-strong dashed" x="4" y="62" width="180" height="26" rx="4"/>
+  <text class="t t-mid" x="94" y="80">tools + system + turn 1</text>
+  <!-- request 2 -->
+  <text class="t t-b" x="4" y="124">Request 2</text>
+  <rect class="box-accent" x="4" y="132" width="180" height="26" rx="4"/>
+  <rect class="fill-soft stroke-strong dashed" x="187" y="132" width="86" height="26" rx="4"/>
+  <text class="t t-mid" x="94" y="150">same prefix</text>
+  <text class="t t-mid" x="230" y="150">turn 2</text>
+  <!-- request 3 -->
+  <text class="t t-b" x="4" y="194">Request 3</text>
+  <rect class="box-accent" x="4" y="202" width="269" height="26" rx="4"/>
+  <rect class="fill-soft stroke-strong dashed" x="276" y="202" width="80" height="26" rx="4"/>
+  <text class="t t-mid" x="138" y="220">same prefix</text>
+  <text class="t t-mid" x="316" y="220">turn 3</text>
+  <text class="t t-sm" x="4" y="256">Breakpoint moves to the end of each new request.</text>
+</svg>

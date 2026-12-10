@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330">
+  <title>Sequence between the model, the MCP client and an MCP server: the client lists the server's tools, passes them to the model, the model picks a tool, the client sends tools/call, the server returns a result, and the client passes the result to the model</title>
+  <rect class="box" x="2" y="1" width="84" height="34" rx="6"/>
+  <rect class="box" x="138" y="1" width="84" height="34" rx="6"/>
+  <rect class="box" x="274" y="1" width="84" height="34" rx="6"/>
+  <text class="t t-b t-mid" x="44" y="23">Model</text>
+  <text class="t t-b t-mid" x="180" y="23">Client</text>
+  <text class="t t-b t-mid" x="316" y="23">Server</text>
+  <path class="line dashed" d="M44 35 V300 M180 35 V300 M316 35 V300"/>
+  <text class="t t-code" x="186" y="62">tools/list</text>
+  <path class="arrow" d="M180 70 H312"/>
+  <text class="t t-sm t-end" x="310" y="100">tool definitions</text>
+  <path class="arrow dashed" d="M316 108 H184"/>
+  <text class="t t-sm t-end" x="174" y="138">offered as tools</text>
+  <path class="arrow" d="M180 146 H48"/>
+  <text class="t t-sm" x="50" y="176">picks a tool</text>
+  <path class="arrow-accent dashed" d="M44 184 H176"/>
+  <text class="t t-code" x="186" y="214">tools/call</text>
+  <path class="arrow-accent" d="M180 222 H312"/>
+  <text class="t t-sm t-end" x="310" y="252">result (isError)</text>
+  <path class="arrow dashed" d="M316 260 H184"/>
+  <text class="t t-sm t-end" x="174" y="282">result</text>
+  <path class="arrow" d="M180 290 H48"/>
+  <text class="t t-sm" x="2" y="324">Every request carries version and capabilities in _meta.</text>
+</svg>

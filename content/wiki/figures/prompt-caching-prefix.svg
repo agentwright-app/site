@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 96">
+  <title>A request laid out as tools, system and messages; a bracket marks the part from the start up to the cache breakpoint as the cached prefix</title>
+  <path class="line stroke-accent" d="M4 26 V16 H190 V26"/>
+  <text class="t t-sm t-mid" x="97" y="11">cached prefix</text>
+  <rect class="box-accent" x="4" y="32" width="58" height="30" rx="5"/>
+  <rect class="box-accent" x="68" y="32" width="58" height="30" rx="5"/>
+  <rect class="box-accent" x="132" y="32" width="58" height="30" rx="5"/>
+  <rect class="box" x="196" y="32" width="56" height="30" rx="5"/>
+  <text class="t t-code t-mid" x="33" y="52">tools</text>
+  <text class="t t-code t-mid" x="97" y="52">system</text>
+  <text class="t t-code t-mid" x="161" y="52">msgs</text>
+  <text class="t t-code t-mid" x="224" y="52">new</text>
+  <path class="line stroke-accent dashed" d="M193 26 V74"/>
+  <text class="t t-sm t-mid" x="193" y="89">breakpoint</text>
+</svg>

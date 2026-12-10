@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250">
+  <title>Byte-pair merges applied to the word lowest. Start: l o w e s t. After merging w and e: l o we s t. After merging l and o: lo we s t. After merging s and t: lo we st. After merging lo and we: lowe st.</title>
+  <text class="t t-sm" x="4" y="16">merge learned</text>
+  <text class="t t-sm" x="132" y="16">sequence after the merge</text>
+  <!-- row 0 -->
+  <text class="t t-sm" x="4" y="48">start</text>
+  <g>
+    <rect class="box" x="132" y="30" width="30" height="28" rx="4"/><text class="t t-code t-mid" x="147" y="49">l</text>
+    <rect class="box" x="166" y="30" width="30" height="28" rx="4"/><text class="t t-code t-mid" x="181" y="49">o</text>
+    <rect class="box" x="200" y="30" width="30" height="28" rx="4"/><text class="t t-code t-mid" x="215" y="49">w</text>
+    <rect class="box" x="234" y="30" width="30" height="28" rx="4"/><text class="t t-code t-mid" x="249" y="49">e</text>
+    <rect class="box" x="268" y="30" width="30" height="28" rx="4"/><text class="t t-code t-mid" x="283" y="49">s</text>
+    <rect class="box" x="302" y="30" width="30" height="28" rx="4"/><text class="t t-code t-mid" x="317" y="49">t</text>
+  </g>
+  <!-- row 1 -->
+  <text class="t t-code" x="4" y="97">w+e</text>
+  <rect class="box" x="132" y="78" width="30" height="28" rx="4"/><text class="t t-code t-mid" x="147" y="97">l</text>
+  <rect class="box" x="166" y="78" width="30" height="28" rx="4"/><text class="t t-code t-mid" x="181" y="97">o</text>
+  <rect class="box-accent" x="200" y="78" width="64" height="28" rx="4"/><text class="t t-code t-mid" x="232" y="97">we</text>
+  <rect class="box" x="268" y="78" width="30" height="28" rx="4"/><text class="t t-code t-mid" x="283" y="97">s</text>
+  <rect class="box" x="302" y="78" width="30" height="28" rx="4"/><text class="t t-code t-mid" x="317" y="97">t</text>
+  <!-- row 2 -->
+  <text class="t t-code" x="4" y="145">l+o</text>
+  <rect class="box-accent" x="132" y="126" width="64" height="28" rx="4"/><text class="t t-code t-mid" x="164" y="145">lo</text>
+  <rect class="box" x="200" y="126" width="64" height="28" rx="4"/><text class="t t-code t-mid" x="232" y="145">we</text>
+  <rect class="box" x="268" y="126" width="30" height="28" rx="4"/><text class="t t-code t-mid" x="283" y="145">s</text>
+  <rect class="box" x="302" y="126" width="30" height="28" rx="4"/><text class="t t-code t-mid" x="317" y="145">t</text>
+  <!-- row 3 -->
+  <text class="t t-code" x="4" y="193">s+t</text>
+  <rect class="box" x="132" y="174" width="64" height="28" rx="4"/><text class="t t-code t-mid" x="164" y="193">lo</text>
+  <rect class="box" x="200" y="174" width="64" height="28" rx="4"/><text class="t t-code t-mid" x="232" y="193">we</text>
+  <rect class="box-accent" x="268" y="174" width="64" height="28" rx="4"/><text class="t t-code t-mid" x="300" y="193">st</text>
+  <!-- row 4 -->
+  <text class="t t-code" x="4" y="241">lo+we</text>
+  <rect class="box-accent" x="132" y="222" width="132" height="28" rx="4"/><text class="t t-code t-mid" x="198" y="241">lowe</text>
+  <rect class="box" x="268" y="222" width="64" height="28" rx="4"/><text class="t t-code t-mid" x="300" y="241">st</text>
+</svg>

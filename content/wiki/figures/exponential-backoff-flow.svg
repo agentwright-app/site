@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310">
+  <title>Retry decision flow. Send the request. On success, return. On an error, check whether it is retryable; if not, fail. If retries are used up, fail. Otherwise wait the longer of the jittered backoff and the server's retry-after value, then send again.</title>
+  <rect class="box" x="110" y="4" width="140" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="180" y="27">send request</text>
+  <path class="arrow" d="M180 40 V62"/>
+  <rect class="box" x="90" y="66" width="180" height="36" rx="6"/>
+  <text class="t t-mid" x="180" y="89">success (2xx)?</text>
+  <path class="arrow" d="M270 84 H304"/>
+  <text class="t t-sm" x="276" y="76">yes</text>
+  <text class="t t-b" x="308" y="89">done</text>
+  <path class="arrow" d="M180 102 V124"/>
+  <text class="t t-sm" x="186" y="118">no</text>
+  <rect class="box" x="90" y="128" width="180" height="36" rx="6"/>
+  <text class="t t-mid" x="180" y="151">retryable error?</text>
+  <path class="arrow" d="M270 146 H304"/>
+  <text class="t t-sm" x="276" y="138">no</text>
+  <text class="t t-b" x="308" y="151">fail</text>
+  <path class="arrow" d="M180 164 V186"/>
+  <text class="t t-sm" x="186" y="180">yes</text>
+  <rect class="box" x="90" y="190" width="180" height="36" rx="6"/>
+  <text class="t t-mid" x="180" y="213">retries left?</text>
+  <path class="arrow" d="M270 208 H304"/>
+  <text class="t t-sm" x="276" y="200">no</text>
+  <text class="t t-b" x="308" y="213">fail</text>
+  <path class="arrow" d="M180 226 V248"/>
+  <text class="t t-sm" x="186" y="242">yes</text>
+  <rect class="box-accent" x="60" y="252" width="240" height="52" rx="6"/>
+  <text class="t t-mid" x="180" y="274">wait max(jittered backoff,</text>
+  <text class="t t-code t-mid" x="180" y="294">retry-after)</text>
+  <path class="arrow-accent" d="M60 278 H24 V22 H106"/>
+  <text class="t t-sm t-mid" x="18" y="150" transform="rotate(-90 18 150)">then send again</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280">
+  <title>DESCRIBE THE EXCHANGE IN ONE SENTENCE</title>
+  <!-- participants -->
+  <rect class="box" x="20" y="1" width="120" height="36" rx="6"/>
+  <rect class="box" x="220" y="1" width="120" height="36" rx="6"/>
+  <rect class="box" x="420" y="1" width="120" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="80" y="24">Client</text>
+  <text class="t t-b t-mid" x="280" y="24">Server</text>
+  <text class="t t-b t-mid" x="480" y="24">Tool</text>
+  <!-- lifelines -->
+  <path class="line dashed" d="M80 37 V275 M280 37 V275 M480 37 V275"/>
+  <!-- messages: label above the arrow; replies use a dashed arrow -->
+  <text class="t t-sm t-mid" x="180" y="72">1. request</text>
+  <path class="arrow" d="M80 80 H276"/>
+  <text class="t t-sm t-mid" x="380" y="122">2. call</text>
+  <path class="arrow-accent" d="M280 130 H476"/>
+  <text class="t t-sm t-mid" x="380" y="172">3. result</text>
+  <path class="arrow dashed" d="M480 180 H284"/>
+  <text class="t t-sm t-mid" x="180" y="222">4. response</text>
+  <path class="arrow dashed" d="M280 230 H84"/>
+  <!-- an activation bar on the server -->
+  <rect class="fill-accent" x="275" y="80" width="10" height="150"/>
+</svg>

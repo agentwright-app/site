@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330">
+  <title>One host application, such as an IDE or chat app, holds a model and two MCP clients. One client starts a local server as a subprocess and talks to it over stdio; the server reads local files. The other client talks to a remote server over Streamable HTTP; that server calls a web API.</title>
+  <rect class="box" x="2" y="2" width="356" height="132" rx="10"/>
+  <text class="t t-b" x="14" y="24">Host application</text>
+  <text class="t t-sm" x="14" y="40">IDE, chat app, agent</text>
+  <rect class="box" x="230" y="12" width="118" height="34" rx="6"/>
+  <text class="t t-mid" x="289" y="34">model</text>
+  <rect class="box-accent" x="24" y="76" width="130" height="40" rx="6"/>
+  <text class="t t-b t-mid" x="89" y="101">Client A</text>
+  <rect class="box-accent" x="206" y="76" width="130" height="40" rx="6"/>
+  <text class="t t-b t-mid" x="271" y="101">Client B</text>
+  <path class="arrow-both" d="M89 120 V190"/>
+  <text class="t t-code" x="96" y="160">stdio</text>
+  <path class="arrow-both" d="M271 120 V190"/>
+  <text class="t t-code t-end" x="264" y="152">Streamable</text>
+  <text class="t t-code t-end" x="264" y="168">HTTP</text>
+  <rect class="box" x="24" y="194" width="130" height="50" rx="6"/>
+  <text class="t t-b t-mid" x="89" y="216">Local server</text>
+  <text class="t t-sm t-mid" x="89" y="233">subprocess</text>
+  <rect class="box" x="206" y="194" width="130" height="50" rx="6"/>
+  <text class="t t-b t-mid" x="271" y="216">Remote server</text>
+  <text class="t t-sm t-mid" x="271" y="233">HTTPS endpoint</text>
+  <path class="arrow" d="M89 244 V278"/>
+  <path class="arrow" d="M271 244 V278"/>
+  <rect class="box" x="24" y="282" width="130" height="40" rx="6"/>
+  <text class="t t-mid" x="89" y="307">local files</text>
+  <rect class="box" x="206" y="282" width="130" height="40" rx="6"/>
+  <text class="t t-mid" x="271" y="307">web API</text>
+</svg>

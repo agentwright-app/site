@@ -149,6 +149,21 @@ npm run dev            # local preview with an in-memory WAITLIST KV
 npm run deploy         # build:blog + wrangler pages deploy dist (needs CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID)
 ```
 
+### Wiki (`/wiki/`)
+A neutral encyclopedia of coding terms, one Markdown file per entry in `content/wiki/<slug>.md`, figures
+as SVG in `content/wiki/figures/`. The writer's guide, the front matter contract and the figure palette are
+in [`content/wiki/README.md`](content/wiki/README.md). `scripts/lib/wiki.mjs` builds `/wiki/` (search,
+categories, A–Z, recently changed), `/wiki/<slug>/`, `/wiki/category/<slug>/` and `/wiki/search.json`;
+`build:blog` runs it. Entries never enter the feed, the dev.to copy or the social queues. Only `ring: 1`
+entries get one muted line pointing to `/inside/` (counted as a kit-box click); there is no sales copy
+in an article.
+
+- `node scripts/wiki-wanted.mjs`: terms that entries link to (`[[slug]]`, `related`) but nobody has
+  written yet, most wanted first. Not published.
+- `WIKI_DIR=tests/fixtures/wiki BLOG_OUT=/tmp/wiki-preview npm run build:blog`: build with the test
+  fixtures (or any folder) instead of `content/wiki/`.
+- With no entries, `/wiki/` still exists for the menu link, with `noindex` and outside the sitemap.
+
 ### Blog
 Posts are Markdown files in `content/posts/*.md` (frontmatter: title, description, date, slug, tags).
 `npm run build:blog` writes the deployable site to `dist/` (gitignored): `index.html`, `blog/<slug>/index.html`,

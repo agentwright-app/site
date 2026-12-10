@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 84">
+  <title>Request order: tools, then system, then messages; the cache covers everything up to the breakpoint</title>
+  <rect class="box" x="1" y="28" width="62" height="28" rx="5"/>
+  <rect class="box" x="67" y="28" width="72" height="28" rx="5"/>
+  <rect class="box" x="143" y="28" width="112" height="28" rx="5"/>
+  <text class="t t-code t-mid" x="32" y="46">tools</text>
+  <text class="t t-code t-mid" x="103" y="46">system</text>
+  <text class="t t-code t-mid" x="199" y="46">messages</text>
+  <path class="stroke-accent no-fill" d="M1 22 V17 H236 V22"/>
+  <path class="stroke-accent dashed" d="M236 20 V64"/>
+  <text class="t-sm t-mid" x="118" y="11">cached prefix</text>
+  <text class="t-sm t-end" x="254" y="80">breakpoint</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200">
+  <title>One request in the context window, from the bottom up: tools and system prompt, the conversation history, the new message, and the space left for the output, which must fit below the model's limit</title>
+  <text class="t t-sm t-end" x="252" y="14">limit</text>
+  <path class="line stroke-strong dashed" d="M4 20 H252"/>
+  <rect class="fill-soft stroke-strong dashed" x="4" y="26" width="248" height="34" rx="4"/>
+  <text class="t t-mid" x="128" y="48">output (incl. thinking)</text>
+  <rect class="box-accent" x="4" y="66" width="248" height="28" rx="4"/>
+  <text class="t t-mid" x="128" y="85">new user message</text>
+  <rect class="box" x="4" y="100" width="248" height="46" rx="4"/>
+  <text class="t t-mid" x="128" y="128">history, tool results</text>
+  <rect class="box" x="4" y="152" width="248" height="28" rx="4"/>
+  <text class="t t-mid" x="128" y="171">tools + system prompt</text>
+  <text class="t t-sm" x="4" y="194">0 tokens</text>
+</svg>

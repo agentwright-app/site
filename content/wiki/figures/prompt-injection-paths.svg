@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 206">
+  <title>Two paths for injected instructions. In direct injection the user types them. In indirect injection they arrive inside content the model reads, such as a web page, email or tool result. Either path can steer the model into a tool call the application did not intend.</title>
+  <rect class="box" x="4" y="4" width="112" height="44" rx="6"/>
+  <text class="t t-b t-mid" x="60" y="24">User</text>
+  <text class="t t-sm t-mid" x="60" y="40">direct</text>
+  <rect class="box" x="140" y="4" width="112" height="44" rx="6"/>
+  <text class="t t-b t-mid" x="196" y="24">Content</text>
+  <text class="t t-sm t-mid" x="196" y="40">indirect</text>
+  <path class="arrow" d="M60 48 L118 82"/>
+  <path class="arrow" d="M196 48 L138 82"/>
+  <rect class="box-accent" x="64" y="86" width="128" height="40" rx="6"/>
+  <text class="t t-b t-mid" x="128" y="111">Model</text>
+  <path class="arrow-accent" d="M128 126 V152"/>
+  <rect class="fill-soft stroke-strong dashed" x="34" y="156" width="188" height="44" rx="6"/>
+  <text class="t t-mid" x="128" y="176">unintended action</text>
+  <text class="t t-sm t-mid" x="128" y="192">tool call, leaked data</text>
+</svg>
