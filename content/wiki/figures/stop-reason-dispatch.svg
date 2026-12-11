@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 438">
+  <title>A decision chart. Read stop_reason. end_turn or stop_sequence: use the answer. tool_use: run the client tools, send the results and call again. pause_turn: send the assistant content back unchanged and call again. max_tokens: if the last block is a tool_use block, retry with a higher limit, otherwise continue or mark the answer as truncated. model_context_window_exceeded: mark as truncated. refusal: read stop_details and fall back or report. Any other value: log it and stop.</title>
+  <rect class="box-accent" x="1" y="1" width="180" height="40" rx="8"/>
+  <text class="t t-code t-mid" x="91" y="26">read stop_reason</text>
+  <path class="line" d="M28 41 V414"/>
+  <path class="arrow" d="M28 74 H62"/>
+  <path class="arrow" d="M28 130 H62"/>
+  <path class="arrow" d="M28 186 H62"/>
+  <path class="arrow" d="M28 250 H62"/>
+  <path class="arrow" d="M28 314 H62"/>
+  <path class="arrow" d="M28 370 H62"/>
+  <path class="arrow" d="M28 414 H62"/>
+  <rect class="box" x="66" y="52" width="292" height="44" rx="6"/>
+  <text class="t t-code" x="78" y="70">end_turn, stop_sequence</text>
+  <text class="t t-sm" x="78" y="87">use the answer</text>
+  <rect class="box-accent" x="66" y="108" width="292" height="44" rx="6"/>
+  <text class="t t-code" x="78" y="126">tool_use</text>
+  <text class="t t-sm" x="78" y="143">run tools, send results, call again</text>
+  <rect class="box-accent" x="66" y="164" width="292" height="44" rx="6"/>
+  <text class="t t-code" x="78" y="182">pause_turn</text>
+  <text class="t t-sm" x="78" y="199">send the content back unchanged, call again</text>
+  <rect class="box" x="66" y="220" width="292" height="60" rx="6"/>
+  <text class="t t-code" x="78" y="238">max_tokens</text>
+  <text class="t t-sm" x="78" y="255">last block is tool_use: retry, higher limit</text>
+  <text class="t t-sm" x="78" y="271">otherwise: continue, or mark truncated</text>
+  <rect class="box" x="66" y="292" width="292" height="44" rx="6"/>
+  <text class="t t-code" x="78" y="310">model_context_window_exceeded</text>
+  <text class="t t-sm" x="78" y="327">mark as truncated</text>
+  <rect class="box" x="66" y="348" width="292" height="44" rx="6"/>
+  <text class="t t-code" x="78" y="366">refusal</text>
+  <text class="t t-sm" x="78" y="383">read stop_details; fall back or report</text>
+  <rect class="box" x="66" y="400" width="292" height="36" rx="6"/>
+  <text class="t t-sm" x="78" y="423">any other value: log it and stop</text>
+  <text class="t t-sm t-end" x="358" y="26">highlighted: call the API again</text>
+</svg>

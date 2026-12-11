@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 334">
+  <title>The generation loop as a flow chart. The prompt's tokens form the input. The model computes a probability for every token of its vocabulary. One token is chosen, either the most likely or by sampling. If it is the end marker, the turn ends naturally. Otherwise, if the output limit is reached, the output is cut off. Otherwise the token is appended to the input and the loop repeats.</title>
+  <rect class="box" x="30" y="1" width="280" height="40" rx="8"/>
+  <text class="t t-mid" x="170" y="26">input: prompt + output so far</text>
+  <path class="arrow" d="M170 41 V62"/>
+  <rect class="box-accent" x="30" y="66" width="280" height="40" rx="8"/>
+  <text class="t t-mid" x="170" y="91">a probability for every token</text>
+  <path class="arrow" d="M170 106 V126"/>
+  <rect class="box" x="30" y="130" width="280" height="40" rx="8"/>
+  <text class="t t-mid" x="170" y="155">choose one token</text>
+  <path class="arrow" d="M100 170 V192"/>
+  <polygon class="box-accent" points="100,196 170,228 100,260 30,228"/>
+  <text class="t t-sm t-mid" x="100" y="226">end</text>
+  <text class="t t-sm t-mid" x="100" y="240">marker?</text>
+  <path class="arrow" d="M170 228 H186"/>
+  <text class="t t-sm t-mid" x="178" y="220">no</text>
+  <polygon class="box" points="260,196 330,228 260,260 190,228"/>
+  <text class="t t-sm t-mid" x="260" y="226">limit</text>
+  <text class="t t-sm t-mid" x="260" y="240">reached?</text>
+  <path class="arrow" d="M330 228 H350 V21 H314"/>
+  <text class="t t-sm t-end" x="346" y="190">no:</text>
+  <text class="t t-sm t-end" x="346" y="206">append</text>
+  <path class="arrow" d="M100 260 V290"/>
+  <text class="t t-sm" x="106" y="280">yes</text>
+  <path class="arrow" d="M260 260 V290"/>
+  <text class="t t-sm" x="266" y="280">yes</text>
+  <rect class="box" x="30" y="294" width="140" height="38" rx="8"/>
+  <text class="t t-code t-mid" x="100" y="318">end_turn</text>
+  <rect class="box" x="190" y="294" width="140" height="38" rx="8"/>
+  <text class="t t-code t-mid" x="260" y="318">max_tokens</text>
+</svg>

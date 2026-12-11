@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 250">
+  <title>One generation step. The text so far, "The order", goes into the model. The model outputs a probability for each possible next token: shipped 0.8, is 0.2. One token, shipped, is picked and appended, giving "The order shipped", which is the input for the next step.</title>
+  <rect class="box" x="1" y="1" width="254" height="34" rx="6"/>
+  <text class="t t-sm" x="12" y="22">text so far:</text>
+  <text class="t t-code" x="96" y="23">The order</text>
+  <path class="arrow" d="M128 35 V52"/>
+  <rect class="box-accent" x="64" y="56" width="128" height="34" rx="6"/>
+  <text class="t t-b t-mid" x="128" y="78">model</text>
+  <path class="arrow" d="M128 90 V106"/>
+  <text class="t t-code" x="12" y="126">shipped</text>
+  <rect class="fill-accent stroke-accent" x="90" y="115" width="128" height="14" rx="2"/>
+  <text class="t t-sm t-end" x="252" y="126">0.8</text>
+  <text class="t t-code" x="12" y="150">is</text>
+  <rect class="fill-accent" x="90" y="139" width="32" height="14" rx="2"/>
+  <text class="t t-sm t-end" x="252" y="150">0.2</text>
+  <path class="arrow" d="M128 160 V178"/>
+  <text class="t t-sm" x="136" y="174">pick one</text>
+  <rect class="box" x="1" y="182" width="254" height="34" rx="6"/>
+  <text class="t t-code" x="12" y="204">The order <tspan class="accent">shipped</tspan></text>
+  <text class="t t-sm" x="2" y="240">…becomes the input of the next step</text>
+</svg>

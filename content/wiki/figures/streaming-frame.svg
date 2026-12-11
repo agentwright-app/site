@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 214">
+  <title>One server-sent event as it appears on the wire: a line event: content_block_delta naming the event type, a line data: followed by a JSON object, and a blank line that ends the event and dispatches it. The stream's MIME type is text/event-stream.</title>
+  <text class="t t-code" x="2" y="14">text/event-stream</text>
+  <rect class="box" x="1" y="24" width="254" height="104" rx="6"/>
+  <text class="t t-code" x="12" y="48"><tspan class="accent">event:</tspan> content_block_delta</text>
+  <text class="t t-code" x="12" y="74"><tspan class="accent">data:</tspan> {"type":</text>
+  <text class="t t-code" x="12" y="92">  "content_block_delta",</text>
+  <text class="t t-code" x="12" y="110">  "index":0,"delta":{…}}</text>
+  <rect class="box-accent dashed" x="1" y="132" width="254" height="22" rx="4"/>
+  <text class="t t-sm" x="12" y="148">(blank line)</text>
+  <text class="t t-sm" x="2" y="176">event: the type name</text>
+  <text class="t t-sm" x="2" y="192">data: the payload, here JSON</text>
+  <text class="t t-sm" x="2" y="208">blank line: dispatch the event</text>
+</svg>
