@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250">
+  <title>Two timelines from 50 to 70 seconds with a window boundary at 60 seconds. A client sends a full minute's quota of 60,000 tokens at 59 seconds and again at 61 seconds. Fixed window: the first burst counts in the window ending at 60 and the second in the new window, so both are admitted, 120,000 tokens within two seconds. Token bucket: the first burst empties the bucket, which has refilled only 2,000 tokens by 61 seconds, so the second burst is refused.</title>
+  <text class="t t-b" x="2" y="18">Fixed window, limit 60,000 per minute</text>
+  <path class="line" d="M20 70 H420"/>
+  <path class="line dashed" d="M220 30 V84"/>
+  <text class="t t-sm t-mid" x="220" y="98">window boundary, 60 s</text>
+  <rect class="box-accent" x="186" y="38" width="26" height="32"/>
+  <rect class="box-accent" x="228" y="38" width="26" height="32"/>
+  <text class="t t-sm t-end" x="180" y="52">59 s: admitted</text>
+  <text class="t t-sm" x="260" y="52">61 s: admitted</text>
+  <text class="t t-sm" x="260" y="66">120,000 in 2 s</text>
+  <text class="t t-b" x="2" y="134">Token bucket, 60,000, refill 1,000/s</text>
+  <path class="line" d="M20 186 H420"/>
+  <path class="line dashed" d="M220 146 V200"/>
+  <rect class="box-accent" x="186" y="154" width="26" height="32"/>
+  <rect class="box dashed" x="228" y="154" width="26" height="32"/>
+  <text class="t t-sm t-end" x="180" y="168">59 s: admitted</text>
+  <text class="t t-sm" x="260" y="168">61 s: refused (429)</text>
+  <text class="t t-sm" x="260" y="182">only 2,000 refilled</text>
+  <text class="t t-sm" x="20" y="218">50 s</text>
+  <text class="t t-sm t-end" x="420" y="218">70 s</text>
+  <text class="t t-sm" x="2" y="244">each block: one request costing 60,000 tokens</text>
+</svg>

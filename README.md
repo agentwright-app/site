@@ -54,8 +54,8 @@ A complete, working Cloudflare Pages site that sells a digital product:
 - [`functions/api/hit.ts`](functions/api/hit.ts) and [`lib/stats.ts`](lib/stats.ts): a cookie-free
   visit counter in one KV document per day, with a daily write cap for the free plan.
 - [`workers/cron/`](workers/cron/): a Worker on a schedule that posts queued updates and pings IndexNow.
-- [`scripts/build-blog.mjs`](scripts/build-blog.mjs): Markdown blog with posts that go live on their
-  date without a new deploy (`functions/_middleware.ts`).
+- [`scripts/build-blog.mjs`](scripts/build-blog.mjs): Markdown blog and wiki with posts and entries that
+  go live on their date without a new deploy (`functions/_middleware.ts`).
 
 ## Agentwright Starter (the paid kit)
 
@@ -158,8 +158,14 @@ categories, A–Z, recently changed), `/wiki/<slug>/`, `/wiki/category/<slug>/` 
 entries get one muted line pointing to `/inside/` (counted as a kit-box click); there is no sales copy
 in an article.
 
+- Dated release: an entry with `publish: YYYY-MM-DD` opens on that day (Korea time) without a deploy,
+  the same way as scheduled posts (below). The build writes today's wiki to `dist/wiki/` and the whole
+  wiki as of each future `publish` date to `dist/_asof/<date>/wiki/`; `functions/_middleware.ts` serves
+  `/wiki/…` from the newest of those snapshots dated on or before today and returns 404 for an entry
+  that is not open yet. Until its day an entry is on no page, list, search result or sitemap.
 - `node scripts/wiki-wanted.mjs`: terms that entries link to (`[[slug]]`, `related`) but nobody has
-  written yet, most wanted first. Not published.
+  written yet, most wanted first (entries scheduled with `publish` count as written). Not published.
+  `--schedule` lists the entries that are not open yet, by publish date.
 - `WIKI_DIR=tests/fixtures/wiki BLOG_OUT=/tmp/wiki-preview npm run build:blog`: build with the test
   fixtures (or any folder) instead of `content/wiki/`.
 - With no entries, `/wiki/` still exists for the menu link, with `noindex` and outside the sitemap.
@@ -183,8 +189,9 @@ box, the sentence is page-only: the RSS feed and the dev.to copy are built witho
 #### Scheduled posts
 A post goes live on its frontmatter `date` (Korea time) **without a new deploy**. The build renders every
 non-draft post, plus `dist/_schedule.json` and one snapshot of `/blog/`, `feed.xml` and `sitemap.xml` per
-future publish date under `dist/_asof/<date>/`. `functions/_middleware.ts` then returns 404 for posts dated
-after today and serves the snapshot for today. So queue posts by committing them with a future date and
+future publish date (of a post or a wiki entry) under `dist/_asof/<date>/`. `functions/_middleware.ts` then
+returns 404 for posts dated after today and serves the snapshot for today. Wiki entries use the same
+mechanism (see "Wiki"). So queue posts by committing them with a future date and
 running `npm run deploy` once. `draft: true` posts are never built.
 `BLOG_PREVIEW=1 npm run build:blog` treats every post as live (local preview only, never deploy with it).
 

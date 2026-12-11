@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 262">
+  <title>A tool call requested by the model reaches a gate with three outcomes. Allow: the tool runs at once, for example a read. Ask: the call is held until a person approves or rejects it, for example sending an email. Deny: the tool does not run and the model receives an error result, for example deleting a customer.</title>
+  <rect class="box" x="38" y="1" width="180" height="36" rx="6"/>
+  <text class="t t-code t-mid" x="128" y="24">tool_use from model</text>
+  <path class="arrow" d="M128 37 V56"/>
+  <polygon class="box-accent" points="128,60 200,92 128,124 56,92"/>
+  <text class="t t-b t-mid" x="128" y="97">policy</text>
+  <path class="arrow" d="M76 115 L40 148"/>
+  <path class="arrow" d="M128 124 V148"/>
+  <path class="arrow" d="M180 115 L216 148"/>
+  <rect class="box" x="1" y="152" width="80" height="60" rx="6"/>
+  <text class="t t-b t-mid" x="41" y="174">allow</text>
+  <text class="t t-sm t-mid" x="41" y="194">run now</text>
+  <rect class="box-accent" x="88" y="152" width="80" height="60" rx="6"/>
+  <text class="t t-b t-mid" x="128" y="174">ask</text>
+  <text class="t t-sm t-mid" x="128" y="190">hold for</text>
+  <text class="t t-sm t-mid" x="128" y="204">a person</text>
+  <rect class="box" x="175" y="152" width="80" height="60" rx="6"/>
+  <text class="t t-b t-mid" x="215" y="174">deny</text>
+  <text class="t t-sm t-mid" x="215" y="194">error result</text>
+  <text class="t t-code t-mid" x="41" y="234">read</text>
+  <text class="t t-code t-mid" x="128" y="234">send</text>
+  <text class="t t-code t-mid" x="215" y="234">delete</text>
+  <text class="t t-sm t-mid" x="128" y="254">examples of each</text>
+</svg>

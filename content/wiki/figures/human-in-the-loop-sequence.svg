@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 370">
+  <title>Sequence between the model API, the application and a person. 1: the model's response asks for send_email with stop_reason tool_use. 2: the application's gate holds the call and saves the conversation and the pending call. 3: the application shows the person the tool and its exact arguments. Time passes. 4: the person approves. 5: the application checks that the arguments are unchanged and runs the tool. 6: it sends the tool_result in the next request, and the model continues.</title>
+  <rect class="box" x="5" y="1" width="110" height="36" rx="6"/>
+  <rect class="box-accent" x="165" y="1" width="110" height="36" rx="6"/>
+  <rect class="box" x="325" y="1" width="110" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="60" y="24">Model API</text>
+  <text class="t t-b t-mid" x="220" y="24">Application</text>
+  <text class="t t-b t-mid" x="380" y="24">Person</text>
+  <path class="line dashed" d="M60 37 V366 M220 37 V366 M380 37 V366"/>
+  <text class="t t-sm t-mid" x="140" y="64">1. tool_use: send_email</text>
+  <path class="arrow dashed" d="M60 72 H216"/>
+  <rect class="fill-accent" x="215" y="80" width="10" height="34"/>
+  <text class="t t-sm" x="232" y="94">2. hold the call,</text>
+  <text class="t t-sm" x="232" y="108">save the history</text>
+  <text class="t t-sm t-mid" x="300" y="136">3. tool + exact arguments</text>
+  <path class="arrow" d="M220 144 H376"/>
+  <path class="line" d="M200 170 H240 M200 176 H240"/>
+  <text class="t t-sm" x="248" y="178">minutes or hours</text>
+  <text class="t t-sm t-mid" x="300" y="208">4. approve</text>
+  <path class="arrow-accent" d="M380 216 H224"/>
+  <rect class="fill-accent" x="215" y="224" width="10" height="34"/>
+  <text class="t t-sm" x="232" y="238">5. same arguments?</text>
+  <text class="t t-sm" x="232" y="252">run the tool</text>
+  <text class="t t-sm t-mid" x="140" y="282">6. tool_result</text>
+  <path class="arrow" d="M220 290 H64"/>
+  <text class="t t-sm t-mid" x="140" y="322">model continues</text>
+  <path class="arrow dashed" d="M60 330 H216"/>
+</svg>
