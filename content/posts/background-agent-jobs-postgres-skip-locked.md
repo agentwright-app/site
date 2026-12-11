@@ -2,6 +2,7 @@
 title: "Run long Claude agent jobs in the background with a Postgres queue (FOR UPDATE SKIP LOCKED)"
 description: "When an agent task is too long for a request, move it to a job table: a Postgres queue with SKIP LOCKED, leases that recover from crashed workers, retries that do not repeat tool calls, progress the UI can poll, and when the Batch API's half price is the better fit."
 date: 2026-11-17
+updated: 2026-12-11
 slug: background-agent-jobs-postgres-skip-locked
 tags: [postgres, agents, typescript, architecture]
 ---
@@ -111,7 +112,7 @@ while (!shuttingDown) {
 }
 ```
 
-The `onTurn` callback here receives the history so far; adapt it to your loop. The rule is the same as in a request: **append to history only after a turn completes, and never re-run a tool call inside a retry.** Our post on [Claude API errors in an agent loop](/blog/claude-api-errors-retries-agent-loop/) explains why, and why the `tool_use` id makes a good idempotency key for tools that write somewhere.
+The `onTurn` callback here receives the history so far; adapt it to your loop. The rule is the same as in a request: **append to history only after a turn completes, and never re-run a tool call inside a retry.** Our post on [Claude API 429, 529 and 500 errors in an agent loop](/blog/claude-api-errors-retries-agent-loop/) explains why, and why the `tool_use` id makes a good idempotency key for tools that write somewhere.
 
 ## Retries with backoff, and errors you should not retry
 
