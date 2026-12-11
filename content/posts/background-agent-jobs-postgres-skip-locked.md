@@ -11,6 +11,8 @@ tags: [postgres, agents, typescript, architecture]
 
 The SQL is plain Postgres (`FOR UPDATE SKIP LOCKED` has been available since 9.5). The worker is TypeScript.
 
+*Updated 2026-12-11: the worker's writes are now fenced by the claimed attempt count, so a worker whose lease expired cannot overwrite or re-queue a job another worker has taken over. Thanks to the DEV reader who reproduced the problem on PostgreSQL 17.*
+
 ## When to move a task out of the request
 
 Move it to a job when any of these is true:
@@ -70,6 +72,8 @@ RETURNING *;
 
 The `locked_until` lease is the part tutorials often skip. If a worker crashes or is killed by a deploy, its job stays `running` forever without it. With a lease, the job becomes claimable again once the lease expires, and the next worker picks it up from the last checkpoint. A worker that is still alive extends its lease after each turn.
 
+A lease has a second edge, though: the old worker may not be dead, only slow. If one turn outlives the lease, another worker claims the job while the first one is still running, and the first one does not know. So the claim's `RETURNING` matters: every claim increments `attempts`, which makes the `attempts` value a worker got back a **fencing token**. Every later write by that worker includes `AND attempts = <claimed value> AND status = 'running'` in its `WHERE`. Once someone else has claimed the job, that write matches no row, and zero updated rows is the worker's signal to stop.
+
 Jobs whose attempts ran out need a final status. A small periodic statement handles it:
 
 ```sql
@@ -81,6 +85,14 @@ WHERE status = 'running' AND locked_until < now() AND attempts >= max_attempts;
 ## The worker
 
 ```ts
+class LeaseLostError extends Error {}
+
+// Every write after the claim is fenced by the attempts value the claim returned.
+// If another worker has claimed the job since (or it was cancelled), no row matches.
+function fenced(job: Job) {
+  return sql`id = ${job.id} AND attempts = ${job.attempts} AND status = 'running'`;
+}
+
 async function workOnce(): Promise<boolean> {
   const job = await claimJob();               // the UPDATE ... RETURNING above
   if (!job) return false;
@@ -91,19 +103,30 @@ async function workOnce(): Promise<boolean> {
       system: SYSTEM_PROMPTS[job.kind],
       messages,
       onTurn: async (_msg, history) => {
-        // Checkpoint + extend the lease after every completed turn.
-        await db.execute(sql`
+        // Checkpoint + extend the lease after every completed turn, only if we still own the job.
+        const res = await db.execute(sql`
           UPDATE agent_jobs SET messages = ${JSON.stringify(history)}::jsonb,
             locked_until = now() + interval '10 minutes',
             progress = ${describeProgress(history)}
-          WHERE id = ${job.id}`);
+          WHERE ${fenced(job)}`);
+        if (res.rowCount === 0) throw new LeaseLostError();  // stop the loop now
       },
     });
-    await markDone(job.id, extractResult(finalMessages));
+    await markDone(job, extractResult(finalMessages));
   } catch (e) {
+    // Lost the job: another worker owns it now. Write nothing, retry nothing.
+    if (e instanceof LeaseLostError) return true;
     await scheduleRetry(job, e);
   }
   return true;
+}
+
+async function markDone(job: Job, result: unknown) {
+  await db.execute(sql`
+    UPDATE agent_jobs SET status = 'done', result = ${JSON.stringify(result)}::jsonb,
+      locked_until = NULL, finished_at = now()
+    WHERE ${fenced(job)}`);
+  // rowCount 0 here means another worker took over during the last turn; its result wins.
 }
 
 // Poll with a short sleep when the queue is empty.
@@ -111,6 +134,14 @@ while (!shuttingDown) {
   if (!(await workOnce())) await sleep(2000);
 }
 ```
+
+`rowCount` is what node-postgres returns; postgres.js calls it `count`. Use whichever your driver gives you, but check it: an `UPDATE` that matched nothing is not an error, so without the check a stale worker carries on and overwrites the checkpoint of the worker that now owns the job.
+
+Three things follow from the fence:
+
+- **Keep the lease clearly longer than your slowest turn**, including the SDK's own retries and long tool calls. The fence makes a short lease safe, but a lease that keeps expiring mid-turn wastes work.
+- **A write tool can still run twice.** Worker A may be in the middle of a tool call when B takes over. The fence stops A at its next checkpoint, not mid-tool, which is one more reason for the idempotency key below.
+- Extending an *expired* lease is fine as long as nobody has claimed the job yet: `attempts` has not changed, so the fenced update still matches.
 
 The `onTurn` callback here receives the history so far; adapt it to your loop. The rule is the same as in a request: **append to history only after a turn completes, and never re-run a tool call inside a retry.** Our post on [Claude API 429, 529 and 500 errors in an agent loop](/blog/claude-api-errors-retries-agent-loop/) explains why, and why the `tool_use` id makes a good idempotency key for tools that write somewhere.
 
@@ -130,9 +161,11 @@ async function scheduleRetry(job: Job, e: unknown) {
       locked_until = NULL,
       error = ${String((e as Error).message ?? e).slice(0, 1000)},
       finished_at = ${permanent ? sql`now()` : null}
-    WHERE id = ${job.id}`);
+    WHERE ${fenced(job)}`);
 }
 ```
+
+The fence matters most here. Without it, a stale worker that hits a 529 would put the job back to `queued` while another worker is still running it, and a third worker could claim it.
 
 A 400 or a budget limit will fail the same way every time, so retrying it only wastes a slot. Rate limits and overloads are worth waiting for, which is what the exponential backoff is for.
 
@@ -146,7 +179,7 @@ For fairness between users, order by `run_after` but skip users who already have
 
 Write a short `progress` string at every checkpoint and let the UI poll `GET /api/jobs/:id` every few seconds. Polling is boring and reliable; you can switch to server-sent events or a notification later. When the job finishes, send an email or an in-app notification. Long jobs are fire-and-forget for the user, so the end is the moment they come back.
 
-Cancellation is a status: set `status = 'cancelled'`, and have the worker check it at each checkpoint and stop.
+Cancellation is a status: set `status = 'cancelled'`. Because the fenced checkpoint requires `status = 'running'`, the worker's next checkpoint updates no row and the worker stops, with no separate check.
 
 ## When the Batch API is the better fit
 
@@ -162,6 +195,7 @@ The Batch API does not run your tools between turns, so it suits single-shot req
 
 - Move long, unattended agent work to a job table; keep chat in the request.
 - Claim jobs with `FOR UPDATE SKIP LOCKED` and a `locked_until` lease so crashed workers do not strand jobs.
+- Fence every write after the claim with the claimed `attempts` value; zero updated rows means another worker owns the job, so stop.
 - Checkpoint the conversation after every turn; retries continue, they do not restart.
 - Do not retry 400s and budget errors; back off on 429 and 5xx.
 - Limit queued jobs per user, show progress, and use the Batch API for large sets of independent requests.
