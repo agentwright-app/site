@@ -466,10 +466,22 @@
       "text": "Our site has a new post every day, and search sends us only a handful of visitors. New domain, slow indexing.\n\nSo in the first weeks, readers come from places where people already are: X Communities, DEV Community, newsletters.\n\nSEO is the long game. Communities are this month."
     },
     {
+      "id": "t-20261212-1",
+      "at": "2026-12-12T02:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "A \"look it up again to be sure\" rule is an extra model turn, every time.\n\nOpus 5.5, 30k-token cached context:\nre-read 30k x $0.20/M = $0.006\nnew result 1k x $4/M = $0.004\n150 out x $20/M = $0.003\n= $0.013 per check\n\n10 per task: $0.13. Keep it only if evals show it helps."
+    },
+    {
       "id": "h-20261212-b",
       "at": "2026-12-12T23:00:00+09:00",
       "community_id": "1670204079619055616",
       "text": "Don't edit earlier turns of an agent conversation.\n\nIt breaks the prompt cache from that point on, and with thinking blocks current models can return 400s.\n\nStore the conversation as content blocks and only append."
+    },
+    {
+      "id": "t-20261213-1",
+      "at": "2026-12-13T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Claude Opus 4.5 retires Jan 22. After that, every request naming it gets a 404 not_found_error.\n\nBefore then:\n- search code and config for the id\n- keep model ids in one table\n- alert on model-not-found errors, not only 5xx\n- run your evals on the replacement"
     },
     {
       "id": "h-20261213-b",
@@ -482,6 +494,12 @@
       "at": "2026-12-14T01:00:00+09:00",
       "community_id": "1670204079619055616",
       "text": "Kill switches worth having before the first incident:\n\n- turn off one tool\n- move a route to another model\n- pause one user\n\nA config table with a short cache changes them in seconds, without a deploy.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "t-20261214-1",
+      "at": "2026-12-14T02:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Five weeks posting on X from a new account: 8 followers, about 80 posts.\n\nOur last 20 posts averaged 41 views, all in communities. Timeline-only posts had been getting 0.\n\nBest of the 20, 110 views: treat a local MCP server like a dependency. One rule plus its reason gets read."
     },
     {
       "id": "h-20261214-b",
