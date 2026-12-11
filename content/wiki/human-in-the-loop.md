@@ -59,7 +59,7 @@ OWASP's own example is an email assistant that could be tricked by an indirect [
 
 ### An implementation: the Claude Agent SDK
 
-The Claude Agent SDK evaluates each tool request in a fixed order: hooks, deny rules, ask rules, the permission mode, allow rules, and finally a `canUseTool` callback supplied by the application. A deny rule wins even in the mode that otherwise bypasses permissions.[^5] The callback receives the tool name and its input and returns either allow, optionally with changed input, or deny with a message that the model sees.[^4] The documentation notes that the callback can stay pending indefinitely, and recommends deferring the call through a hook, so that the process can exit and resume later from the saved session, when a person may take longer to answer than a process can wait.[^4]
+As documented on 11 December 2026, the Claude Agent SDK evaluates each tool request in a fixed order: hooks, deny rules, ask rules, the permission mode, allow rules, and finally a `canUseTool` callback supplied by the application. A deny rule wins even in the mode that otherwise bypasses permissions.[^5] The callback receives the tool name and its input and returns either allow, optionally with changed input, or deny with a message that the model sees.[^4] The documentation notes that the callback can stay pending indefinitely, and recommends deferring the call through a hook, so that the process can exit and resume later from the saved session, when a person may take longer to answer than a process can wait.[^4]
 
 ## Example
 
@@ -103,7 +103,7 @@ gate(email);
 console.log(decide("toolu_1", false, email).result.content);
 ```
 
-It printed, line by line: `{ run: true }` for the read-only tool; `This tool is not available to the agent.` for the denied one; `{ waitFor: 'toolu_1' }` when the email was held; `{ run: true }` once approved; `no such approval (already used or expired)` when the same approval was used a second time; `arguments changed after approval` when the recipient was swapped after the person had approved; and `The user declined this action.` for a rejection, which goes back to the model as an `is_error` result.
+It printed, line by line: `{ run: true }` for the read-only tool; `This tool is not available to the agent.` for the denied one; `{ waitFor: 'toolu_1' }` when the email was held; `{ run: true }` once approved; `{ error: 'no such approval (already used or expired)' }` when the same approval was used a second time; `{ error: 'arguments changed after approval' }` when the recipient was swapped after the person had approved; and `The user declined this action.` for a rejection, which goes back to the model as an `is_error` result.
 
 ## Common mistakes
 

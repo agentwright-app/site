@@ -63,7 +63,7 @@ The API reference listed seven values on 11 December 2026.[^2] The handling colu
 
 **Tool calls and pauses.** `tool_use` is the signal on which an agent loop turns. A response can also stop with `tool_use` while a server tool in the same group of parallel calls is still waiting; the follow-up request then carries results only for the client tools and the same `tools` array.[^1] `pause_turn` appears only for server tools such as web search; when the model stops to call a tool the application runs, the stop reason is `tool_use`, never `pause_turn`.[^1]
 
-**Refusals.** On a refusal, `stop_details.category` names the policy area. The categories listed on 11 December 2026 were `cyber`, `cryptanalysis`, `bio`, `frontier_llm`, `reasoning_extraction` and `general_harms`, and the category may also be `null`.[^3] A refusal before any output was billed only for the `bio`, `frontier_llm` and `reasoning_extraction` categories, but counted against rate limits either way.[^3] The documentation advises branching on `stop_reason` itself rather than on the inner fields, which can be `null`.[^3]
+**Refusals.** On a refusal, `stop_details.category` names the policy area. The categories listed on 11 December 2026 were `cyber`, `cryptanalysis`, `bio`, `frontier_llm`, `reasoning_extraction` and `general_harms`, and the category may also be `null`.[^3] At that date, a refusal before any output was billed only for the `bio`, `frontier_llm` and `reasoning_extraction` categories, but counted against rate limits either way.[^3] The documentation advises branching on `stop_reason` itself rather than on the inner fields, which can be `null`.[^3]
 
 **Streaming.** In a streamed response `stop_reason` is `null` in the opening `message_start` event and arrives in the `message_delta` event near the end; in a non-streamed response it is never `null`.[^2][^4]
 
@@ -122,5 +122,5 @@ The two `max_tokens` samples show why the last block matters: the same stop reas
 - **Treating a refusal as an error.** It arrives with status 200, so error handling never sees it.[^1]
 - **Running a truncated tool call.** A `tool_use` block cut off by `max_tokens` has incomplete input.[^1]
 - **Adding a user message after `pause_turn`.** The paused turn is continued by sending the assistant content back with nothing after it.[^1]
-- **Text after tool results.** The guide traces empty `end_turn` responses, of two or three tokens with no content, to histories in which text follows the `tool_result` blocks.[^1]
+- **Text after tool results.** The guide names text placed right after the `tool_result` blocks as one common cause of empty `end_turn` responses, of two or three tokens with no content.[^1]
 - **Reading `stop_reason` from `message_start`.** When streaming, the value there is always `null`.[^4]

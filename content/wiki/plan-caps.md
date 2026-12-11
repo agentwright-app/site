@@ -36,7 +36,7 @@ publish: 2026-12-14
 
 An application built on a model API pays its provider per token, while many of its customers pay a flat monthly price, so a single heavy user can cost more than the subscription brings in. A plan cap ties consumption to the plan: a free plan might allow a few cents of model cost per month and a paid plan a few dollars, with requests beyond the allowance refused, slowed or moved to a cheaper model.
 
-Providers enforce limits of their own, but at a different level. On the Claude API, each of the Start, Build and Scale usage tiers carries a monthly spend cap for the whole organization, and an organization can set a lower limit itself, also for individual workspaces.[^1] These limits know nothing about the application's end users; when they are reached, all of them are cut off together. A plan cap sits inside the application and relies on [[usage-metering|usage metering]] to know what each user has spent.
+Providers enforce limits of their own, but at a different level. On the Claude API, as documented on 11 December 2026, each of the Start, Build and Scale usage tiers carries a monthly spend cap for the whole organization, and an organization can set a lower limit itself, also for individual workspaces.[^1] These limits know nothing about the application's end users; when they are reached, all of them are cut off together. A plan cap sits inside the application and relies on [[usage-metering|usage metering]] to know what each user has spent.
 
 ## How it works
 
@@ -56,7 +56,7 @@ A plan cap combines an allowance stored with the plan (in money, tokens or runs)
 
 A [[rate-limiting|rate limit]] smooths bursts over seconds or minutes; a plan cap bounds the total for a period. The Claude API itself applies both kinds at the organization level.[^1]
 
-The last row is easily confused with a plan cap. Polar's `cap_amount` limits what a customer pays for a meter in a period, whatever their usage,[^6] and Polar states that it does not block usage when a prepaid credit balance runs out: the application has to check the balance and stop serving.[^5]
+The last row is easily confused with a plan cap. Polar's `cap_amount` limits what a customer pays for a meter in a period, whatever their usage,[^6] and Polar states that it does not block usage when a credit balance runs out: the application has to check the balance and stop serving.[^5]
 
 ### Checking before the call
 

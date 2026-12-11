@@ -47,13 +47,13 @@ Applications built on model APIs meet rate limiting from both sides: the provide
 | Algorithm | State per client | Bursts | Notes |
 |---|---|---|---|
 | Fixed window | one counter per window | up to twice the limit across a window boundary | simplest; counter resets at fixed times[^5] |
-| Sliding window log | a timestamp per request | none beyond the limit | exact, but memory grows with traffic |
+| Sliding window log | a timestamp per request | none beyond the limit | counts the last period exactly; memory and processing grow with traffic[^5] |
 | Sliding window counter | two counters | small | weights the previous window by its overlap with the last full window[^5] |
-| Token bucket | level and last update time | up to the bucket's capacity | refills continuously; requests may cost different amounts[^4] |
+| Token bucket | level and last update time | up to the bucket's capacity | refills continuously; requests may cost different amounts[^3][^4] |
 
 The **fixed window** resets its counter at regular intervals. Cloudflare's 2017 description of its rate limiter calls this the most naive implementation, because the resets let regular traffic spikes through.[^5] Its **sliding window** approximation estimates the rate from the current window's count plus the previous window's count scaled by how much of it still falls inside the last minute: with a limit of 50 per minute, 42 requests in the previous minute and 18 in the first 15 seconds of this one, the estimate is 42 × 45/60 + 18 = 49.5. In Cloudflare's analysis of 400 million requests from 270,000 sources, 0.003 % were wrongly allowed or limited.[^5]
 
-The **token bucket** holds up to a fixed number of tokens and is refilled at a constant rate; a request is admitted if the bucket holds at least its cost, which is then removed. RFC 2697 (September 1999), a traffic meter for networks, specifies buckets that are refilled a fixed number of times per second up to a maximum size, and from which each arriving packet removes as many tokens as it has bytes.[^4] Costs of more than one unit suit model APIs, where work is measured in [[tokens|tokens]].
+The **token bucket** holds up to a fixed number of tokens and is refilled at a constant rate; a request is admitted if the bucket holds at least its cost, which is then removed. RFC 2697 (September 1999), a traffic meter for networks, specifies buckets that are refilled a fixed number of times per second up to a maximum size, and from which an arriving packet that fits removes as many tokens as it has bytes; a packet that does not fit removes none.[^4] Costs of more than one unit suit model APIs, where work is measured in [[tokens|tokens]].
 
 ![Two timelines of one client sending a full minute's quota just before and just after a minute boundary. With a fixed window both bursts are admitted, twice the limit within two seconds. With a token bucket the second burst is refused because the bucket refills gradually.](figure:rate-limiting-boundary.svg "A fixed window can admit twice its limit across a boundary; a token bucket cannot.")
 
