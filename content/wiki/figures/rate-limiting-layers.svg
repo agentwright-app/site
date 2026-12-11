@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 316">
+  <title>Two layers of limits. Users A, B and C each send requests to the application, where each has a bucket of their own keyed by user id; a user over their bucket gets a 429 from the application. Admitted requests from all users then share the organization's provider limits: requests per minute, input tokens per minute and output tokens per minute.</title>
+  <rect class="box" x="1" y="1" width="100" height="34" rx="6"/>
+  <rect class="box" x="130" y="1" width="100" height="34" rx="6"/>
+  <rect class="box" x="259" y="1" width="100" height="34" rx="6"/>
+  <text class="t t-mid" x="51" y="23">user A</text>
+  <text class="t t-mid" x="180" y="23">user B</text>
+  <text class="t t-mid" x="309" y="23">user C</text>
+  <path class="arrow" d="M51 35 V80"/>
+  <path class="arrow" d="M180 35 V80"/>
+  <path class="arrow" d="M309 35 V80"/>
+  <rect class="line dashed" x="1" y="48" width="358" height="94" rx="8"/>
+  <text class="t t-sm" x="60" y="66">application</text>
+  <text class="t t-sm" x="189" y="66">bucket per user</text>
+  <rect class="box-accent" x="11" y="84" width="80" height="40" rx="6"/>
+  <rect class="box-accent" x="140" y="84" width="80" height="40" rx="6"/>
+  <rect class="box-accent" x="269" y="84" width="80" height="40" rx="6"/>
+  <text class="t t-mid" x="51" y="109">bucket A</text>
+  <text class="t t-mid" x="180" y="109">bucket B</text>
+  <text class="t t-mid" x="309" y="109">bucket C</text>
+  <path class="line" d="M51 124 V156 H309 V124 M180 124 V156"/>
+  <path class="arrow" d="M180 156 V180"/>
+  <text class="t t-sm" x="188" y="174">admitted requests</text>
+  <rect class="line dashed" x="1" y="184" width="358" height="100" rx="8"/>
+  <text class="t t-sm" x="10" y="200">provider: shared by the whole organization</text>
+  <rect class="box" x="11" y="210" width="106" height="62" rx="6"/>
+  <rect class="box" x="127" y="210" width="106" height="62" rx="6"/>
+  <rect class="box" x="243" y="210" width="106" height="62" rx="6"/>
+  <text class="t t-b t-mid" x="64" y="236">RPM</text>
+  <text class="t t-b t-mid" x="180" y="236">ITPM</text>
+  <text class="t t-b t-mid" x="296" y="236">OTPM</text>
+  <text class="t t-sm t-mid" x="64" y="256">requests</text>
+  <text class="t t-sm t-mid" x="180" y="256">input tokens</text>
+  <text class="t t-sm t-mid" x="296" y="256">output tokens</text>
+  <text class="t t-sm" x="2" y="310">over a user's bucket: 429 from the application</text>
+</svg>

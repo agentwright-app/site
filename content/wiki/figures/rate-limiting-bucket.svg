@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 262">
+  <title>A token bucket. Tokens drip in at a steady refill rate, for example 1,000 per second, up to the bucket's capacity, for example 60,000. A request with a cost of 20,000 is admitted if the bucket holds at least that many tokens, and the cost is removed. If not, it is refused with 429 and a Retry-After equal to the time the refill needs to cover the shortfall.</title>
+  <text class="t t-sm t-mid" x="96" y="14">refill: 1,000 / s</text>
+  <path class="arrow" d="M96 20 V44"/>
+  <path class="line" d="M36 48 V188 H156 V48"/>
+  <path class="line dashed" d="M30 60 H162"/>
+  <text class="t t-sm" x="168" y="64">capacity</text>
+  <text class="t t-sm" x="168" y="78">60,000</text>
+  <rect class="fill-accent" x="37" y="128" width="118" height="59"/>
+  <path class="stroke-accent" d="M37 128 H155"/>
+  <text class="t t-b t-mid" x="96" y="162">level</text>
+  <path class="arrow-accent" d="M156 150 H200"/>
+  <text class="t t-sm" x="168" y="140">cost</text>
+  <text class="t t-code" x="204" y="155">take</text>
+  <text class="t t-sm" x="2" y="214">level ≥ cost: admit, subtract</text>
+  <text class="t t-sm" x="2" y="232">level &lt; cost: 429, Retry-After =</text>
+  <text class="t t-sm" x="2" y="250">(cost − level) ÷ refill rate</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 232">
+  <title>A bar shows one user's allowance for the period, split into spent, held by calls in flight, and free, up to the cap. A new call's worst-case cost is compared with the free part: if it fits it is held and the call runs; if it would cross the cap the call is refused. After the response, the hold is replaced by the actual, smaller cost.</title>
+  <text class="t t-sm" x="2" y="14">allowance for the period</text>
+  <text class="t t-sm t-mid" x="230" y="14">cap</text>
+  <rect class="fill-ink" x="2" y="22" width="108" height="26"/>
+  <rect class="box-accent" x="110" y="22" width="50" height="26"/>
+  <rect class="box" x="160" y="22" width="70" height="26"/>
+  <text class="t t-sm" x="2" y="66">spent</text>
+  <text class="t t-sm" x="112" y="66">held</text>
+  <text class="t t-sm" x="164" y="66">free</text>
+  <text class="t t-b" x="2" y="94">new call, worst case</text>
+  <rect class="box-accent dashed" x="160" y="104" width="50" height="20"/>
+  <text class="t t-sm" x="2" y="119">fits: hold it, call</text>
+  <rect class="box-accent dashed" x="160" y="134" width="92" height="20"/>
+  <text class="t t-sm" x="2" y="149">crosses cap: refuse</text>
+  <path class="line" d="M230 18 V160"/>
+  <text class="t t-b" x="2" y="186">after the response</text>
+  <rect class="fill-ink" x="2" y="196" width="108" height="20"/>
+  <rect class="box-accent" x="110" y="196" width="22" height="20"/>
+  <text class="t t-sm" x="140" y="211">hold → actual</text>
+</svg>

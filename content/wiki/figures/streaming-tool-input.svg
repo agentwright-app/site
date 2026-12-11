@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300">
+  <title>Three input_json_delta fragments arrive: an opening brace and key, a quoted value start, and the rest of the value with the closing brace. Joined, they form one string. Only after content_block_stop is the string parsed with JSON.parse into the tool_use input object with location San Francisco, CA.</title>
+  <text class="t t-sm" x="2" y="14">partial_json fragments, in order</text>
+  <rect class="box" x="1" y="24" width="116" height="34" rx="5"/>
+  <rect class="box" x="122" y="24" width="116" height="34" rx="5"/>
+  <rect class="box" x="243" y="24" width="116" height="34" rx="5"/>
+  <text class="t t-code t-mid" x="59" y="46">{"location":</text>
+  <text class="t t-code t-mid" x="180" y="46"> "San Fra</text>
+  <text class="t t-code t-mid" x="301" y="46">ncisco, CA"}</text>
+  <path class="arrow" d="M59 58 V82 H176 V96"/>
+  <path class="line" d="M180 58 V82"/>
+  <path class="line" d="M301 58 V82 H180"/>
+  <rect class="box" x="1" y="100" width="358" height="40" rx="6"/>
+  <text class="t t-code t-mid" x="180" y="125">{"location": "San Francisco, CA"}</text>
+  <text class="t t-sm" x="2" y="158">a string; not valid JSON until the last fragment</text>
+  <path class="arrow-accent" d="M180 166 V200"/>
+  <text class="t t-code" x="190" y="188">content_block_stop</text>
+  <rect class="box-accent" x="1" y="204" width="358" height="56" rx="6"/>
+  <text class="t t-sm" x="14" y="224">JSON.parse → tool_use.input (an object)</text>
+  <text class="t t-code" x="14" y="248">{ location: "San Francisco, CA" }</text>
+  <text class="t t-sm" x="2" y="290">only now can the tool call be run</text>
+</svg>

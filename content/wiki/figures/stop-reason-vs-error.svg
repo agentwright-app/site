@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 228">
+  <title>One request leads to one of two kinds of answer. An HTTP 200 response carries content and a stop_reason, which can be end_turn, tool_use, max_tokens, refusal and others. An HTTP 4xx or 5xx response carries an error object with a type such as rate_limit_error or overloaded_error, and has no stop_reason.</title>
+  <rect class="box" x="140" y="1" width="160" height="40" rx="8"/>
+  <text class="t t-code t-mid" x="220" y="26">POST /v1/messages</text>
+  <path class="arrow" d="M180 41 L112 76"/>
+  <path class="arrow" d="M260 41 L328 76"/>
+  <text class="t t-sm t-end" x="138" y="58">succeeded</text>
+  <text class="t t-sm" x="302" y="58">failed</text>
+  <rect class="box-accent" x="1" y="80" width="212" height="146" rx="8"/>
+  <text class="t t-b" x="14" y="104">HTTP 200</text>
+  <text class="t t-sm" x="14" y="124">body: content + stop_reason</text>
+  <text class="t t-code" x="14" y="150">end_turn  tool_use</text>
+  <text class="t t-code" x="14" y="170">max_tokens  pause_turn</text>
+  <text class="t t-code" x="14" y="190">refusal  stop_sequence</text>
+  <text class="t t-sm" x="14" y="214">a refusal is a success here</text>
+  <rect class="box" x="227" y="80" width="212" height="146" rx="8"/>
+  <text class="t t-b" x="240" y="104">HTTP 4xx / 5xx</text>
+  <text class="t t-sm" x="240" y="124">body: error object, no content</text>
+  <text class="t t-code" x="240" y="150">invalid_request_error</text>
+  <text class="t t-code" x="240" y="170">rate_limit_error</text>
+  <text class="t t-code" x="240" y="190">overloaded_error</text>
+  <text class="t t-sm" x="240" y="214">no stop_reason at all</text>
+</svg>

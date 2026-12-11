@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 264">
+  <title>The end of a Messages API response holds three fields: stop_reason says why generation stopped and is the one to branch on; stop_sequence holds the custom stop string that fired, or null; stop_details explains a refusal and is null for every other stop reason</title>
+  <rect class="box" x="1" y="1" width="254" height="34" rx="6"/>
+  <text class="t t-sm" x="12" y="23">response: id, model, content, usage …</text>
+  <path class="arrow" d="M128 35 V50"/>
+  <rect class="box-accent" x="1" y="54" width="254" height="64" rx="6"/>
+  <text class="t t-code t-b" x="12" y="76">stop_reason</text>
+  <text class="t t-sm" x="12" y="96">why it stopped; branch on this</text>
+  <text class="t t-sm" x="12" y="111">e.g. "end_turn", "tool_use"</text>
+  <rect class="box" x="1" y="126" width="254" height="64" rx="6"/>
+  <text class="t t-code t-b" x="12" y="149">stop_sequence</text>
+  <text class="t t-sm" x="12" y="168">the custom stop string that fired</text>
+  <text class="t t-sm" x="12" y="183">otherwise null</text>
+  <rect class="box" x="1" y="198" width="254" height="64" rx="6"/>
+  <text class="t t-code t-b" x="12" y="221">stop_details</text>
+  <text class="t t-sm" x="12" y="240">refusal only: type, category</text>
+  <text class="t t-sm" x="12" y="255">null for every other stop reason</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330">
+  <title>Sequence between the application, its usage ledger and the model API. 1: the application estimates the worst-case cost from the counted input and max_tokens. 2: it asks the ledger to reserve that amount; the ledger checks spent plus held plus the estimate against the cap in one step. 3a: if it does not fit, the request is refused before any model call. 3b: if it fits, the application calls the model API. 4: the response returns with usage. 5: the application settles, replacing the hold with the actual cost.</title>
+  <rect class="box" x="5" y="1" width="110" height="36" rx="6"/>
+  <rect class="box-accent" x="165" y="1" width="110" height="36" rx="6"/>
+  <rect class="box" x="325" y="1" width="110" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="60" y="24">Application</text>
+  <text class="t t-b t-mid" x="220" y="24">Usage ledger</text>
+  <text class="t t-b t-mid" x="380" y="24">Model API</text>
+  <path class="line dashed" d="M60 37 V326 M220 37 V326 M380 37 V326"/>
+  <rect class="fill-accent" x="55" y="56" width="10" height="22"/>
+  <text class="t t-sm" x="72" y="64">1. estimate the</text>
+  <text class="t t-sm" x="72" y="78">worst case</text>
+  <text class="t t-sm t-mid" x="140" y="106">2. reserve</text>
+  <path class="arrow" d="M60 114 H216"/>
+  <rect class="fill-accent" x="215" y="114" width="10" height="36"/>
+  <text class="t t-sm" x="232" y="129">spent + held + new</text>
+  <text class="t t-sm" x="232" y="144">≤ cap? then hold</text>
+  <text class="t t-sm t-mid" x="140" y="172">3a. no: refuse</text>
+  <path class="arrow dashed" d="M220 180 H64"/>
+  <text class="t t-sm t-mid" x="300" y="210">3b. yes: call</text>
+  <path class="arrow-accent" d="M60 218 H376"/>
+  <text class="t t-sm t-mid" x="300" y="248">4. usage</text>
+  <path class="arrow dashed" d="M380 256 H64"/>
+  <text class="t t-sm t-mid" x="140" y="286">5. settle</text>
+  <path class="arrow" d="M60 294 H216"/>
+  <text class="t t-sm" x="232" y="298">hold → actual</text>
+</svg>

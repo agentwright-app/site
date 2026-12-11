@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 452">
+  <title>Timeline of one streamed response from top to bottom. message_start with empty content and stop_reason null. Block 0, a text block: content_block_start, text_delta "Checking", text_delta " the weather.", content_block_stop. Block 1, a tool_use block: content_block_start, several input_json_delta fragments, content_block_stop. Then message_delta with stop_reason tool_use and cumulative usage, then message_stop. A ping event can appear anywhere.</title>
+  <path class="line" d="M20 10 V444"/>
+  <circle class="fill-ink" cx="20" cy="22" r="5"/>
+  <text class="t t-code" x="36" y="26">message_start</text>
+  <text class="t t-sm" x="36" y="42">content: [ ], stop_reason: null</text>
+  <rect class="box" x="30" y="58" width="328" height="134" rx="6"/>
+  <text class="t t-sm t-b" x="42" y="78">block 0 (text)</text>
+  <text class="t t-code" x="42" y="100">content_block_start</text>
+  <text class="t t-code" x="42" y="122">text_delta "Checking"</text>
+  <text class="t t-code" x="42" y="144">text_delta " the weather."</text>
+  <text class="t t-code" x="42" y="166">content_block_stop</text>
+  <text class="t t-sm" x="42" y="184">all with index 0</text>
+  <rect class="box" x="30" y="204" width="328" height="112" rx="6"/>
+  <text class="t t-sm t-b" x="42" y="224">block 1 (tool_use)</text>
+  <text class="t t-code" x="42" y="246">content_block_start</text>
+  <text class="t t-code" x="42" y="268">input_json_delta × n</text>
+  <text class="t t-code" x="42" y="290">content_block_stop</text>
+  <text class="t t-sm" x="42" y="308">all with index 1</text>
+  <circle class="accent" cx="20" cy="340" r="5"/>
+  <text class="t t-code" x="36" y="344">message_delta</text>
+  <text class="t t-sm" x="36" y="360">stop_reason: "tool_use"</text>
+  <text class="t t-sm" x="36" y="376">usage: cumulative output_tokens</text>
+  <circle class="fill-ink" cx="20" cy="404" r="5"/>
+  <text class="t t-code" x="36" y="408">message_stop</text>
+  <text class="t t-sm" x="36" y="440">ping events may come at any point</text>
+</svg>

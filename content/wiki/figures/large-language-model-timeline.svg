@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300">
+  <title>A vertical timeline of five papers. June 2017: the Transformer architecture. January 2020: scaling laws relating loss to model size, data and compute. May 2020: GPT-3 with 175 billion parameters. March 2022: InstructGPT, instruction following through human feedback. April 2022: Anthropic's RLHF paper on helpful and harmless assistants.</title>
+  <path class="line" d="M70 14 V286"/>
+  <text class="t t-sm t-end" x="58" y="24">Jun 2017</text>
+  <circle class="fill-ink" cx="70" cy="20" r="5"/>
+  <text class="t t-b" x="86" y="24">Transformer</text>
+  <text class="t t-sm" x="86" y="41">attention instead of recurrence</text>
+  <text class="t t-sm t-end" x="58" y="84">Jan 2020</text>
+  <circle class="fill-ink" cx="70" cy="80" r="5"/>
+  <text class="t t-b" x="86" y="84">Scaling laws</text>
+  <text class="t t-sm" x="86" y="101">loss falls as a power law of scale</text>
+  <text class="t t-sm t-end" x="58" y="144">May 2020</text>
+  <circle class="fill-ink" cx="70" cy="140" r="5"/>
+  <text class="t t-b" x="86" y="144">GPT-3</text>
+  <text class="t t-sm" x="86" y="161">175 billion parameters</text>
+  <text class="t t-sm t-end" x="58" y="204">Mar 2022</text>
+  <circle class="accent" cx="70" cy="200" r="5"/>
+  <text class="t t-b" x="86" y="204">InstructGPT</text>
+  <text class="t t-sm" x="86" y="221">demonstrations + RLHF</text>
+  <text class="t t-sm t-end" x="58" y="264">Apr 2022</text>
+  <circle class="accent" cx="70" cy="260" r="5"/>
+  <text class="t t-b" x="86" y="264">RLHF assistant (Anthropic)</text>
+  <text class="t t-sm" x="86" y="281">helpful and harmless</text>
+</svg>
