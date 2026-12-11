@@ -49,7 +49,7 @@ export function resolve(path: string, s: Schedule, today: string): { notFound: t
   const day = path.startsWith("/wiki/") ? (s.wikiAsof ?? []).filter((d) => d <= today).pop() : undefined;
   if (day) {
     if (path.endsWith("/") || path === "/wiki/search.json") return { rewrite: `/_asof/${day}${path}`, wiki: true };
-    const dir = path.replace(/\/index\.html$/, "/");
+    const dir = path.replace(/\/index(?:\.html)?$/, "/");
     if (dir !== path) return { redirect: dir };
     if (!/\.[a-z0-9]+$/i.test(path)) return { redirect: `${path}/` };
   }
@@ -64,7 +64,16 @@ export const onRequest: PagesFunction<{ ASSETS: Fetcher }> = async ({ request, e
     url.hostname = "agentwright.app";
     return Response.redirect(url.toString(), 301);
   }
-  const path = url.pathname;
+  // Match on the path the way Pages finds the file: it decodes %XX once (%5F is "_", %2F is "/") and
+  // ignores repeated slashes, so /%5Fasof/…, //_asof/… and /blog/%61…/ must be the same path here.
+  // A dot segment that only appears after decoding (..%2F) has no file to serve: 404.
+  let path: string;
+  try {
+    path = decodeURIComponent(url.pathname).replace(/\/{2,}/g, "/");
+  } catch {
+    return notFound(env, url);
+  }
+  if (/(^|\/)\.\.?(\/|$)|\\/.test(path)) return notFound(env, url);
   if (path.startsWith("/_asof/") || path === "/_schedule.json") return notFound(env, url);
   if (!(path in LISTINGS) && !path.startsWith("/blog/") && !path.startsWith("/wiki/")) return next();
 
@@ -84,9 +93,11 @@ export const onRequest: PagesFunction<{ ASSETS: Fetcher }> = async ({ request, e
     url.pathname = r.redirect;
     return new Response(null, { status: 308, headers: { location: url.pathname + url.search, "cache-control": "public, max-age=300" } });
   }
-  const res = await env.ASSETS.fetch(new URL(r.rewrite, url));
+  // The decoded path goes back into a URL: keep a decoded ?, # or % in the path.
+  const res = await env.ASSETS.fetch(new URL(r.rewrite.replace(/[?#%]/g, encodeURIComponent), url));
   // A wiki page the snapshot does not have (a typo, an entry that was removed) is a plain 404.
-  if ("wiki" in r && r.wiki && res.status === 404) return notFound(env, url);
+  // Anything else that is not a page (a redirect would name the internal /_asof/ path) is a 404 too.
+  if ("wiki" in r && r.wiki && !res.ok) return notFound(env, url);
   const headers = new Headers(res.headers);
   // The answer changes at midnight Korea time, so keep shared caches short.
   headers.set("cache-control", "public, max-age=300");

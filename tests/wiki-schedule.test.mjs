@@ -259,6 +259,30 @@ test("served by the middleware: the entry opens on D without a new deploy, and n
   assert.equal((await serve(before, "/inside/", TODAY)).status, 200);
 });
 
+test("served by the middleware: encoded or doubled slashes do not reach internal files or unopened entries", async () => {
+  // Pages decodes %XX once and ignores repeated slashes when it looks up a file, so each of these is
+  // the internal or unopened path in disguise.
+  const hidden = [
+    "/%5Fschedule.json", "/%5fschedule.json", "//_schedule.json", "/wiki/..%2F_schedule.json",
+    `/%5Fasof/${D}/wiki/${QUILL.slug}/`, `//_asof/${D}/wiki/${QUILL.slug}/`, `/wiki/..%2F_asof/${D}/wiki/${QUILL.slug}/`,
+    `/wiki/%2E%2E%2F_asof/${D}/wiki/${QUILL.slug}/`, `/%77iki/${QUILL.slug}/`, `//wiki/${QUILL.slug}/`,
+    `/wiki/quillwort%2Dqueue/`, `/wiki/${QUILL.slug}%2F`, "/%E0%A4%A",
+  ];
+  for (const p of hidden) {
+    const r = await serve(before, p, TODAY);
+    assert.equal(r.status, 404, p);
+    assert.doesNotMatch(r.text, /quillwort|builtOn/i, p);
+  }
+  // A future post the same way.
+  const posts = JSON.parse(read(before, "_schedule.json")).posts;
+  const future = Object.keys(posts).find((s) => posts[s] > TODAY);
+  if (future) for (const p of [`/blog/%${future.charCodeAt(0).toString(16)}${future.slice(1)}/`, `//blog/${future}/`, `/blog/${future}%2F`]) assert.equal((await serve(before, p, TODAY)).status, 404, p);
+  // Ordinary pages are unaffected; on D the opened entry is reachable the same ways.
+  assert.equal((await serve(before, "/wiki/tokens/", TODAY)).status, 200);
+  assert.equal((await serve(before, `//wiki/${QUILL.slug}/`, D)).status, 200);
+  assert.deepEqual(Object.values(await serve(before, "/wiki/tokens/index", D)).slice(0, 2), [308, "/wiki/tokens/"]);
+});
+
 test("resolve: wiki paths use the newest wiki snapshot on or before today; unopened entries are 404", () => {
   const s = { builtOn: "2026-12-11", posts: {}, asof: ["2026-12-12", "2026-12-14"], wikiAsof: ["2026-12-12", "2026-12-14"], wiki: { a: "2026-12-12", b: "2026-12-14" } };
   assert.equal(mw.resolve("/wiki/", s, "2026-12-11"), null);
