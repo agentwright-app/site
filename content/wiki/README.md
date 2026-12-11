@@ -29,6 +29,7 @@ sources:
     url: https://...
     read: 2026-12-10
 updated: 2026-12-10
+publish: 2026-12-17   # optional: the entry opens on this day (Korea time); see "Dated release"
 ---
 ```
 
@@ -37,14 +38,43 @@ The build fails (with every problem named) when:
 - `title`, `slug`, `summary`, `kind`, `ring`, `category` or `updated` is missing;
 - `slug` is not lowercase letters, digits and single hyphens, or differs from the file name;
 - `kind` is not `term`/`code`, or `ring` is not `1`/`2`/`3`;
-- `updated` or a source's `read` is not `YYYY-MM-DD`, or is after today (Korea time);
+- `publish`, `updated` or a source's `read` is not `YYYY-MM-DD`;
+- `updated` or a source's `read` is after today (Korea time), or, for an entry that is not open yet,
+  after its `publish` date;
 - a source has no `title` or no `http(s)://` `url`;
 - a citation `[^n]` has no n-th source;
 - two entries share a slug, or one title/alias belongs to two entries;
 - `figure` is set without `figure_caption`, or a figure is broken (see "Figures").
 
 Values may be quoted (`"..."`) when they contain `: ` or ` #`. `summary` is plain text: it is the
-lead paragraph, the meta description and the text on "Related entries" cards.
+lead paragraph, the description in the structured data and the text on "Related entries" cards. The
+meta description is the summary cut to at most 155 characters (at the end of a sentence when one ends
+late enough, otherwise at a word, with "…"), so put the definition in the first 155 characters.
+
+## Dated release (`publish`)
+
+Entries are written ahead and open one per day without a deploy, exactly like blog posts:
+
+- Give the entry `publish: YYYY-MM-DD` (Korea time, the same day rule as a post's `date`) and set
+  `updated` to the same day. Commit it; the weekly `npm run deploy` uploads it.
+- Until that day the entry does not exist for the site: no page (404), not on the wiki home, the
+  category pages, A–Z, "Recently changed" or the entry count, not in `/wiki/search.json` or the
+  sitemap, not an auto-link target and not in anyone's "What links here". `[[slug]]` and `related`
+  pointing at it show "not written yet". A category whose entries are all unopened does not exist.
+- On its day it appears everywhere at once, and the pages that link to it change with it.
+- How: the build writes today's wiki to `dist/wiki/` and the whole wiki as it will look on each future
+  `publish` date to `dist/_asof/<date>/wiki/` (with the sitemap of that day); `functions/_middleware.ts`
+  serves `/wiki/…` from the newest snapshot dated on or before today and answers 404 for an entry whose
+  day has not come. There is no limit on how far ahead; each scheduled day adds one copy of the wiki
+  (about 1 MB and one file per page) to the upload.
+- Entries without `publish` are open as soon as they are deployed. An edit to an open entry goes live
+  with the next deploy, not on a date.
+- The sitemap date of an entry is the later of `updated` and `publish`; so is "Last updated" on the
+  page and "Recently changed".
+- `node scripts/wiki-wanted.mjs --schedule` lists the entries that are not open yet, by date.
+  `node scripts/wiki-wanted.mjs` counts them as written, so it does not propose them again.
+- `BLOG_PREVIEW=1 npm run build:blog` opens every entry (local preview only, never deploy with it);
+  `BLOG_TODAY=YYYY-MM-DD` builds the site as of another day.
 
 `ring: 1` entries get one muted line at the very bottom pointing to the kit; ring 2 and 3 entries
 get nothing. Write the body the same way for every ring.
@@ -61,8 +91,8 @@ Do not add "Related entries", "What links here" or "Sources" sections: the build
 ### Links between entries
 
 - `[[slug]]` links to an entry and shows its title; `[[slug|shown text]]` shows your text.
-- A `[[slug]]` whose entry does not exist yet is shown as plain text with a dotted underline
-  ("not written yet") and is counted by `node scripts/wiki-wanted.mjs`.
+- A `[[slug]]` whose entry does not exist yet (or is not open yet) is shown as plain text with a
+  dotted underline ("not written yet"); a missing one is counted by `node scripts/wiki-wanted.mjs`.
 - Auto-links: the first time another entry's title or one of its aliases appears in body prose,
   it becomes a link (case-insensitive, whole words, the longest name wins). Never inside code,
   headings, links or figures, never to the page itself, and never twice to the same entry. So you

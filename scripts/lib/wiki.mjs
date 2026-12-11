@@ -9,6 +9,10 @@
 // and /wiki/search.json for the search box. Nothing here enters the blog feed, the dev.to copy or the
 // social queues: those are built from content/posts only.
 //
+// Dated release: an entry with `publish: YYYY-MM-DD` after `today` is left out of everything built here
+// (isOpen). build-blog.mjs builds the wiki once for today and once per future publish date into
+// dist/_asof/<date>/, and functions/_middleware.ts serves the snapshot for the current day (Korea time).
+//
 // WIKI_DIR=<folder> builds the English wiki from another folder (tests and local previews use
 // tests/fixtures/wiki). Figures are read from <folder>/figures/.
 //
@@ -164,6 +168,7 @@ export function parseWikiEntry(src, file = "entry.md", { today } = {}) {
     figureCaption: meta.figure_caption ? String(meta.figure_caption) : "",
     sources: list("sources"),
     updated: String(meta.updated ?? ""),
+    publish: meta.publish === undefined || meta.publish === "" ? "" : String(meta.publish),
     body: m[2],
     file,
   };
@@ -172,8 +177,14 @@ export function parseWikiEntry(src, file = "entry.md", { today } = {}) {
   if (e.slug && base !== e.slug) errs.push(`slug "${e.slug}" does not match the file name ${base}.md`);
   if (meta.kind !== undefined && !KINDS.has(e.kind)) errs.push(`kind must be term or code, not "${e.kind}"`);
   if (meta.ring !== undefined && !RINGS.has(e.ring)) errs.push(`ring must be 1, 2 or 3, not "${meta.ring}"`);
+  // Optional `publish: YYYY-MM-DD`: the entry opens on that day (Korea time), like a post's `date`. Until then
+  // `updated` and the sources' `read` dates may be as late as `publish`; once it is open, never after today.
+  if (Array.isArray(meta.publish) || (e.publish && !DATE_RE.test(e.publish))) errs.push(`publish must be YYYY-MM-DD, not "${e.publish}"`);
+  const waiting = today && DATE_RE.test(e.publish) && e.publish > today;
+  const limit = waiting ? e.publish : today;
+  const after = () => (waiting ? `is after publish (${e.publish})` : `is after today (${today})`);
   if (e.updated && !DATE_RE.test(e.updated)) errs.push(`updated must be YYYY-MM-DD, not "${e.updated}"`);
-  else if (e.updated && today && e.updated > today) errs.push(`updated ${e.updated} is after today (${today})`);
+  else if (e.updated && limit && e.updated > limit) errs.push(`updated ${e.updated} ${after()}`);
   for (const r of e.related) if (!SLUG_RE.test(r)) errs.push(`related "${r}" is not a slug`);
   if (e.figure && !/^[a-z0-9][a-z0-9-]*\.svg$/.test(e.figure)) errs.push(`figure "${e.figure}" must be a file name like name.svg`);
   if (e.figure && !e.figureCaption) errs.push("figure needs figure_caption");
@@ -185,12 +196,39 @@ export function parseWikiEntry(src, file = "entry.md", { today } = {}) {
     }
     if (!/^https?:\/\/[^\s/]+/.test(s.url)) errs.push(`source ${n} url must start with http(s)://`);
     if (s.read !== undefined && !DATE_RE.test(String(s.read))) errs.push(`source ${n} read must be YYYY-MM-DD`);
-    else if (s.read && today && s.read > today) errs.push(`source ${n} read ${s.read} is after today (${today})`);
+    else if (s.read && limit && s.read > limit) errs.push(`source ${n} read ${s.read} ${after()}`);
     return { title: String(s.title), url: String(s.url), read: s.read ? String(s.read) : "" };
   });
   if (/^\[\^\d+\]:/m.test(e.body)) errs.push("write no footnote definitions ([^1]: ...): [^n] refers to the n-th item of sources");
   if (errs.length) throw new Error(`${file}: ${errs.join("; ")}`);
   return e;
+}
+
+/** True when the entry is open on `day` (no `publish`, or `publish` on or before that day). */
+export const isOpen = (e, day) => !e.publish || !day || e.publish <= day;
+/** The day the entry last changed for a reader: `updated`, or the opening day when that is later. */
+export const changedOn = (e) => (e.publish > e.updated ? e.publish : e.updated);
+/** Entries not open yet on `day`, by publish date then slug: [{ slug, title, publish, category }]. */
+export function upcoming(entries, day) {
+  return entries
+    .filter((e) => !isOpen(e, day))
+    .sort((a, b) => (a.publish === b.publish ? (a.slug < b.slug ? -1 : 1) : a.publish < b.publish ? -1 : 1));
+}
+
+/**
+ * The meta description: the summary cut to at most `max` characters, at the end of a sentence when one ends
+ * late enough, otherwise at a word boundary with "…". The full summary stays on the page and in JSON-LD.
+ */
+export function metaDescription(summary, max = 155) {
+  const s = String(summary).replace(/\s+/g, " ").trim();
+  if (s.length <= max) return s;
+  const head = s.slice(0, max + 1);
+  let cut = -1;
+  for (const m of head.matchAll(/[.!?](?=\s)/g)) if (m.index + 1 <= max) cut = m.index + 1;
+  if (cut >= Math.min(60, max / 2)) return s.slice(0, cut);
+  const words = s.slice(0, max).match(/^([\s\S]*\S)\s/);
+  const w = words ? words[1].replace(/[\s,;:–—-]+$/, "") : s.slice(0, max - 1);
+  return (w.length > max - 1 ? w.slice(0, max - 1) : w) + "…";
 }
 
 /** The folder of one language's entries. WIKI_DIR overrides the English folder (tests, previews). */
@@ -594,6 +632,7 @@ main.wiki{max-width:880px;padding:8px 0 40px;min-width:0}
 .wk-results:not(:empty){margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:4px 16px}
 .wk-results li{padding:10px 0;border-bottom:1px solid var(--line)}.wk-results li:last-child{border-bottom:0}
 .wk-results a{font-weight:600;color:var(--link);text-decoration:none}.wk-results p{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.wk-results li.on{margin:0 -16px;padding:10px 16px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .wk-results .c{color:var(--muted);font-size:13px;margin-left:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .crumbs{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-top:18px;font-size:14px;color:var(--muted)}
@@ -759,23 +798,30 @@ function wikiBar(cfg) {
 <form class="wsearch" role="search" action="${cfg.base}" method="get">
 <label class="sr" for="wq">${S.search}</label>
 ${SEARCH_ICON}
-<input id="wq" name="q" type="search" placeholder="${S.search}" autocomplete="off" data-src="${cfg.base}search.json" data-none="${htmlEsc(S.noResults)}">
+<input id="wq" name="q" type="search" placeholder="${S.search}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="wk-r" aria-expanded="false" data-src="${cfg.base}search.json" data-none="${htmlEsc(S.noResults)}">
 </form>
 </div>
-<ul class="wk-results" id="wk-r" aria-live="polite"></ul>`;
+<ul class="wk-results" id="wk-r" role="listbox" aria-label="${S.search}" aria-live="polite"></ul>`;
 }
 
 // Client-side search over search.json (fetched on first use). No external script. On the wiki home,
 // ?q= (the search form of every wiki page without JavaScript, or a shared link) runs the search at once.
-const SEARCH_SCRIPT = `<script>(function(){var q=document.getElementById("wq"),r=document.getElementById("wk-r");if(!q||!r)return;var data=null,busy=0,f=q.form,waiting=[];
+// Keys: Arrow Down/Up move the highlight through the results (wrapping), Escape clears it, Enter opens the
+// highlighted result (the first one when none is highlighted). Enter pressed before search.json has arrived
+// runs the search when it arrives and then opens its first result, as Enter does once the data is there.
+const SEARCH_SCRIPT = `<script>(function(){var q=document.getElementById("wq"),r=document.getElementById("wk-r");if(!q||!r)return;var data=null,busy=0,f=q.form,waiting=[],sel=-1;
 function load(cb){if(data)return cb();waiting.push(cb);if(busy)return;busy=1;fetch(q.dataset.src).then(function(x){return x.json()}).then(function(d){data=d;var w=waiting;waiting=[];w.forEach(function(c){c()})}).catch(function(){busy=0;waiting=[]})}
 function norm(s){return String(s).toLowerCase()}
 function score(e,s){var t=norm(e.t);if(t===s)return 100;if(t.indexOf(s)===0)return 80;for(var i=0;i<e.a.length;i++){var a=norm(e.a[i]);if(a===s)return 90;if(a.indexOf(s)===0)return 70}if(t.indexOf(s)>=0)return 60;if(norm(e.a.join(" ")).indexOf(s)>=0)return 50;if(norm(e.c).indexOf(s)>=0)return 30;if(norm(e.d).indexOf(s)>=0)return 20;return 0}
-function run(){var s=norm(q.value.trim());r.textContent="";if(!s)return;load(function(){if(norm(q.value.trim())!==s)return;r.textContent="";var hits=data.map(function(e){return[score(e,s),e]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]||a[1].t.localeCompare(b[1].t)}).slice(0,10);
+function opts(){return r.querySelectorAll("li[role=option]")}
+function mark(i){var o=opts();sel=i;for(var k=0;k<o.length;k++){o[k].className=k===i?"on":"";o[k].setAttribute("aria-selected",k===i?"true":"false")}if(i>=0&&o[i]){q.setAttribute("aria-activedescendant",o[i].id);if(o[i].scrollIntoView)o[i].scrollIntoView({block:"nearest"})}else q.removeAttribute("aria-activedescendant")}
+function clear(){r.textContent="";sel=-1;q.removeAttribute("aria-activedescendant");q.setAttribute("aria-expanded","false")}
+function run(go){var s=norm(q.value.trim());clear();if(!s)return;load(function(){if(norm(q.value.trim())!==s)return;clear();var hits=data.map(function(e){return[score(e,s),e]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]||a[1].t.localeCompare(b[1].t)}).slice(0,10);
 if(!hits.length){var n=document.createElement("li");n.textContent=q.dataset.none;r.append(n);return}
-hits.forEach(function(h){var e=h[1],li=document.createElement("li"),a=document.createElement("a"),c=document.createElement("span"),p=document.createElement("p");a.href=f.getAttribute("action")+e.s+"/";a.textContent=e.t;c.className="c";c.textContent=e.c;p.textContent=e.d;li.append(a,c,p);r.append(li)})})}
-q.addEventListener("input",run);q.addEventListener("focus",function(){load(function(){})});
-f.addEventListener("submit",function(e){e.preventDefault();var a=r.querySelector("a");if(a)location.href=a.href;else run()});
+hits.forEach(function(h,i){var e=h[1],li=document.createElement("li"),a=document.createElement("a"),c=document.createElement("span"),p=document.createElement("p");li.id="wk-r"+i;li.setAttribute("role","option");li.setAttribute("aria-selected","false");a.href=f.getAttribute("action")+e.s+"/";a.tabIndex=-1;a.textContent=e.t;c.className="c";c.textContent=e.c;p.textContent=e.d;li.append(a,c,p);r.append(li)});q.setAttribute("aria-expanded","true");if(go)location.href=opts()[0].querySelector("a").href})}
+q.addEventListener("input",function(){run()});q.addEventListener("focus",function(){load(function(){})});
+q.addEventListener("keydown",function(e){var n=opts().length;if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!n)return;e.preventDefault();mark(e.key==="ArrowDown"?(sel+1)%n:sel<=0?n-1:sel-1)}else if(e.key==="Escape"&&sel>=0){e.preventDefault();mark(-1)}});
+f.addEventListener("submit",function(e){e.preventDefault();var o=opts(),pick=o[sel>=0?sel:0];if(data&&pick)location.href=pick.querySelector("a").href;else run(1)});
 try{var p=new URLSearchParams(location.search).get("q");if(p&&location.pathname===f.getAttribute("action")){q.value=p;run()}}catch(e){}})()</script>`;
 
 /**
@@ -783,7 +829,11 @@ try{var p=new URLSearchParams(location.search).get("q");if(p&&location.pathname=
  * `page` is build-blog.mjs's page shell; it takes { title, description, url, body, meta, type, lang,
  * mainClass, footerNote, canonical }.
  */
-export function buildWikiPages({ page, esc = htmlEsc, SITE, OUT, root, today, lang = "en", dir = wikiDir(root, lang), entries = loadWiki(root, { lang, dir, today }), warn = console.warn }) {
+export function buildWikiPages({ page, esc = htmlEsc, SITE, OUT, root, today, lang = "en", dir = wikiDir(root, lang), entries: all = loadWiki(root, { lang, dir, today }), warn = console.warn }) {
+  // An entry whose `publish` is after `today` does not exist for this build: no page, no listing, no search
+  // row, no sitemap URL, no link target. build-blog.mjs calls this once for today and once per future
+  // publish date (into dist/_asof/<date>/), and functions/_middleware.ts serves the right one each day.
+  const entries = all.filter((e) => isOpen(e, today));
   const cfg = WIKI_LANGS[lang];
   const S = cfg.strings;
   const model = buildWikiModel(entries, { lang, dir, warn });
@@ -831,7 +881,7 @@ export function buildWikiPages({ page, esc = htmlEsc, SITE, OUT, root, today, la
 ${infoFigure}<dl>
 <dt>${S.category}</dt><dd><a href="${catHref(e.category)}">${esc(e.category)}</a></dd>
 <dt>${S.kind}</dt><dd>${S.kinds[e.kind]}</dd>
-${e.aliases.length ? `<dt>${S.alsoCalled}</dt><dd>${e.aliases.map((a) => esc(a)).join(", ")}</dd>\n` : ""}${rel.length ? `<dt>${S.related}</dt><dd>${relInline}</dd>\n` : ""}<dt>${S.updated}</dt><dd><time datetime="${e.updated}">${S.fmtLong(e.updated)}</time></dd>
+${e.aliases.length ? `<dt>${S.alsoCalled}</dt><dd>${e.aliases.map((a) => esc(a)).join(", ")}</dd>\n` : ""}${rel.length ? `<dt>${S.related}</dt><dd>${relInline}</dd>\n` : ""}<dt>${S.updated}</dt><dd><time datetime="${changedOn(e)}">${S.fmtLong(changedOn(e))}</time></dd>
 </dl>
 </aside>`;
     const tocHtml = toc.length >= 3
@@ -890,22 +940,23 @@ ${SEARCH_SCRIPT}`;
           description: e.summary,
           url,
           mainEntityOfPage: url,
-          dateModified: e.updated,
+          ...(e.publish ? { datePublished: e.publish } : {}),
+          dateModified: changedOn(e),
           image: `${SITE}/og.png?v=3`,
           inLanguage: cfg.htmlLang,
           about: term,
           author: { "@type": "Organization", name: "Agentwright", url: SITE },
           publisher,
         }
-      : { "@context": "https://schema.org", ...term, inLanguage: cfg.htmlLang, dateModified: e.updated, mainEntityOfPage: url };
-    const meta = `${style}${alternates({ root, SITE, slug: e.slug })}<meta property="article:modified_time" content="${e.updated}T00:00:00Z">
+      : { "@context": "https://schema.org", ...term, inLanguage: cfg.htmlLang, dateModified: changedOn(e), mainEntityOfPage: url };
+    const meta = `${style}${alternates({ root, SITE, slug: e.slug })}<meta property="article:modified_time" content="${changedOn(e)}T00:00:00Z">
 ${ld(main)}
 ${crumbsLd([homeCrumb, wikiCrumb, [e.category, abs(catHref(e.category))], [e.title, url]])}
 `;
     const suffix = ` · ${S.wikiName}`;
     const title = e.title.length + suffix.length <= 65 ? e.title + suffix : e.title;
-    write(href(e.slug), shell({ title, description: e.summary, url, body, meta, type: "article" }));
-    urls.push({ loc: url, lastmod: e.updated });
+    write(href(e.slug), shell({ title, description: metaDescription(e.summary), url, body, meta, type: "article" }));
+    urls.push({ loc: url, lastmod: changedOn(e) });
   }
 
   // Category pages
@@ -929,7 +980,7 @@ ${SEARCH_SCRIPT}`;
 ${crumbsLd([homeCrumb, wikiCrumb, [c.name, url]])}
 `;
     write(catHref(c.name), shell({ title: `${S.categoryTitle(c.name)} · ${S.wikiName}`, description: S.categoryDescription(c.name, c.entries.map((e) => e.title)), url, body, meta }));
-    urls.push({ loc: url, lastmod: maxDate(c.entries.map((e) => e.updated)) });
+    urls.push({ loc: url, lastmod: maxDate(c.entries.map(changedOn)) });
   }
 
   // Search data: title, slug, aliases, summary, category only.
@@ -945,7 +996,7 @@ ${crumbsLd([homeCrumb, wikiCrumb, [c.name, url]])}
     if (!letters.has(k)) letters.set(k, []);
     letters.get(k).push(e);
   }
-  const recent = [...entries].sort((a, b) => (a.updated === b.updated ? byTitle(a, b) : a.updated < b.updated ? 1 : -1)).slice(0, 10);
+  const recent = [...entries].sort((a, b) => (changedOn(a) === changedOn(b) ? byTitle(a, b) : changedOn(a) < changedOn(b) ? 1 : -1)).slice(0, 10);
   const link = (e) => `<a href="${href(e.slug)}">${esc(e.title)}</a>`;
   const homeUrl = abs(base);
   const homeBody = `${wikiBar(cfg)}
@@ -955,7 +1006,7 @@ ${crumbsLd([homeCrumb, wikiCrumb, [c.name, url]])}
 <p class="wk-count">${S.count(entries.length)}${entries.length ? ` in ${catList.length === 1 ? "1 category" : `${catList.length} categories`}` : ""}</p>
 ${entries.length ? `<section class="wk-sec"><h2>${S.categories}</h2><div class="wk-cats">${catList.map((c) => `<div class="wk-cat"><h3><a href="${catHref(c.name)}">${esc(c.name)}</a> <span>${c.entries.length}</span></h3><ul>${c.entries.map((e) => `<li>${link(e)}</li>`).join("")}</ul></div>`).join("")}</div></section>
 <section class="wk-sec wk-az"><h2>${S.az}</h2><nav class="wk-az-letters" aria-label="${S.az}">${[...letters.keys()].map((k) => `<a href="#az-${k === "#" ? "other" : k.toLowerCase()}">${k}</a>`).join("")}</nav><div class="wk-az-groups">${[...letters].map(([k, es]) => `<div class="wk-az-group"><h3 id="az-${k === "#" ? "other" : k.toLowerCase()}">${k}</h3><ul>${es.map((e) => `<li>${link(e)}</li>`).join("")}</ul></div>`).join("")}</div></section>
-<section class="wk-sec"><h2>${S.recent}</h2><ol class="wk-recent">${recent.map((e) => `<li>${link(e)} <time datetime="${e.updated}">${S.fmtLong(e.updated)}</time></li>`).join("")}</ol></section>` : `<p class="wk-none">${S.empty}</p>`}
+<section class="wk-sec"><h2>${S.recent}</h2><ol class="wk-recent">${recent.map((e) => `<li>${link(e)} <time datetime="${changedOn(e)}">${S.fmtLong(changedOn(e))}</time></li>`).join("")}</ol></section>` : `<p class="wk-none">${S.empty}</p>`}
 </div>
 ${SEARCH_SCRIPT}`;
   const homeMeta = entries.length
@@ -965,7 +1016,7 @@ ${crumbsLd([homeCrumb, [S.wiki, homeUrl]])}
     : // An empty wiki exists only so the menu link works: not indexed and not in the sitemap.
       `${style}<meta name="robots" content="noindex">\n`;
   write(base, shell({ title: S.homeTitle, description: S.homeDescription, url: homeUrl, body: homeBody, meta: homeMeta }));
-  if (entries.length) urls.unshift({ loc: homeUrl, lastmod: maxDate(entries.map((e) => e.updated)) });
+  if (entries.length) urls.unshift({ loc: homeUrl, lastmod: maxDate(entries.map(changedOn)) });
 
   return { urls, entries, model };
 }

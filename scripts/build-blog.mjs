@@ -14,7 +14,7 @@ import { buildComparePages, compareLastmod } from "./lib/compare-page.mjs";
 import { buildAlternativePages, alternativeLastmod } from "./lib/alternative-pages.mjs";
 import { buildGuidePages, guideLastmod } from "./lib/guide-pages.mjs";
 import { BUY_URL, kitBox, KIT_ONE_LINE, NAVBUY, KITBOX_CSS, withNavBuy } from "./lib/kit-box.mjs";
-import { buildWikiPages } from "./lib/wiki.mjs";
+import { buildWikiPages, loadWiki, upcoming } from "./lib/wiki.mjs";
 
 // Code blocks are highlighted at build time (spans only, no script on the page).
 marked.use(markedHighlight);
@@ -268,8 +268,12 @@ function commentsBlock(slug) {
 // Every non-draft post page is built, and functions/_middleware.ts decides at request time:
 //  - /blog/<slug>/ of a post dated after today (Asia/Seoul) → 404;
 //  - /blog/, /feed.xml, /sitemap.xml → the snapshot in dist/_asof/<date>/ for today
-//    (one snapshot per future publish date, built here; dist/_schedule.json lists them).
-// The root /blog/, /feed.xml and /sitemap.xml are today's versions (fallback if the
+//    (one snapshot per future publish date of a post or a wiki entry, built here;
+//    dist/_schedule.json lists them).
+// The wiki works the same way with `publish: YYYY-MM-DD` on an entry: the whole wiki (/wiki/**, search.json)
+// is built once as of today into dist/wiki/ and once per future wiki publish date into dist/_asof/<date>/wiki/,
+// and the middleware serves /wiki/** from the newest of those snapshots dated on or before today.
+// The root /blog/, /feed.xml, /sitemap.xml and /wiki/ are today's versions (fallback if the
 // middleware is missing). `draft: true` posts are never built.
 // BLOG_PREVIEW=1 treats every post as live (local preview only, never deploy with it).
 const TODAY = process.env.BLOG_TODAY ?? new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
@@ -359,7 +363,14 @@ function withMidBox(p, html = p.html) {
   return `${html.slice(0, at)}${kitBox()}\n${html.slice(at)}`;
 }
 const queued = built.filter((p) => !posts.includes(p)).sort((a, b) => (a.date < b.date ? -1 : 1));
-const futureDates = [...new Set(queued.map((p) => p.date))].sort();
+// Wiki entries (every file, open or not), checked against today; the pages are built further down.
+const wikiAll = loadWiki(root, { today: TODAY });
+// BLOG_PREVIEW=1 opens every wiki entry too.
+const WIKI_TODAY = PREVIEW ? "9999-12-31" : TODAY;
+const wikiQueued = upcoming(wikiAll, WIKI_TODAY);
+const wikiDates = [...new Set(wikiQueued.map((e) => e.publish))].sort();
+// Dates on which /blog/, feed.xml or sitemap.xml change: a post opens, or a wiki entry opens (sitemap).
+const futureDates = [...new Set([...queued.map((p) => p.date), ...wikiDates])].sort();
 
 for (const p of built) {
   const dir = join(OUT, "blog", p.slug);
@@ -446,7 +457,14 @@ writeIndexAndFeed(OUT, posts);
 for (const d of futureDates) writeIndexAndFeed(join(OUT, "_asof", d), liveOn(d));
 writeFileSync(
   join(OUT, "_schedule.json"),
-  JSON.stringify({ builtOn: TODAY, posts: Object.fromEntries(built.map((p) => [p.slug, p.date])), asof: futureDates }),
+  JSON.stringify({
+    builtOn: TODAY,
+    posts: Object.fromEntries(built.map((p) => [p.slug, p.date])),
+    asof: futureDates,
+    // Wiki: the snapshot dates of /wiki/** and the entries that are not open yet (404 until their day).
+    wikiAsof: wikiDates,
+    wiki: Object.fromEntries(wikiQueued.map((e) => [e.slug, e.publish])),
+  }),
 );
 
 // Tools: static pages under tools/<slug>/ are copied as-is; the cost calculator
@@ -523,10 +541,13 @@ const guideUpdated = guideLastmod({ SITE, root });
 
 // The wiki (/wiki/), from content/wiki/*.md (WIKI_DIR=<folder> builds it from another folder). Separate from
 // the blog: no entry reaches feed.xml, the dev.to copy or the social queues.
-const wiki = buildWikiPages({ page, esc, SITE, OUT, root, today: TODAY });
+const wiki = buildWikiPages({ page, esc, SITE, OUT, root, today: WIKI_TODAY, entries: wikiAll });
+// One full wiki per future publish date (every page changes when an entry opens: links, backlinks, lists).
+const wikiSnapshots = wikiDates.map((d) => ({ day: d, urls: buildWikiPages({ page, esc, SITE, OUT: join(OUT, "_asof", d), root, today: d, entries: wikiAll }).urls }));
+const wikiUrlsOn = (day) => wikiSnapshots.filter((w) => w.day <= day).at(-1)?.urls ?? wiki.urls;
 
 // Sitemap (today + one snapshot per future publish date)
-function writeSitemap(base, posts) {
+function writeSitemap(base, posts, wikiUrls) {
 const urls = [
   { loc: `${SITE}/`, lastmod: posts[0]?.date ?? "2026-11-01", priority: "1.0" },
   // Every tool page shows the shared pricing.json (prices and the date they were checked), so a pricing
@@ -538,7 +559,7 @@ const urls = [
   ...compareUrls.map((loc) => ({ loc, lastmod: compareChecked[loc], priority: "0.8" })),
   ...altUrls.map((loc) => ({ loc, lastmod: altChecked[loc], priority: loc.endsWith("/alternatives/") ? "0.6" : "0.8" })),
   ...guideUrls.map((loc) => ({ loc, lastmod: guideUpdated[loc], priority: "0.8" })),
-  ...wiki.urls.map((u) => ({ loc: u.loc, lastmod: u.lastmod, priority: "0.6" })),
+  ...wikiUrls.map((u) => ({ loc: u.loc, lastmod: u.lastmod, priority: "0.6" })),
   { loc: `${SITE}/faq/`, lastmod: FAQ_UPDATED, priority: "0.6" },
   { loc: `${SITE}/legal/`, lastmod: "2026-11-03", priority: "0.3" },
   { loc: `${SITE}/terms/`, lastmod: "2026-11-21", priority: "0.3" },
@@ -555,8 +576,8 @@ ${urls.map((u) => `<url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod><prior
 `,
 );
 }
-writeSitemap(OUT, posts);
-for (const d of futureDates) writeSitemap(join(OUT, "_asof", d), liveOn(d));
+writeSitemap(OUT, posts, wiki.urls);
+for (const d of futureDates) writeSitemap(join(OUT, "_asof", d), liveOn(d), wikiUrlsOn(d));
 writeFileSync(
   join(OUT, "404.html"),
   page({
@@ -680,5 +701,6 @@ writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/
   walk(OUT);
 }
 
-console.log(`today ${TODAY}${PREVIEW ? " (PREVIEW: future posts included)" : ""}; queued: ${queued.map((p) => `${p.date} ${p.slug}`).join(", ") || "none"}`);
+console.log(`today ${TODAY}${PREVIEW ? " (PREVIEW: future posts and wiki entries included)" : ""}; queued: ${queued.map((p) => `${p.date} ${p.slug}`).join(", ") || "none"}`);
+console.log(`wiki queued: ${wikiQueued.map((e) => `${e.publish} ${e.slug}`).join(", ") || "none"}`);
 console.log(`dist/ ready — ${posts.length} post(s): ${posts.map((p) => p.slug).join(", ")}; ${tools.length} tool(s): ${tools.map((t) => t.slug).join(", ")}; ${wiki.entries.length} wiki entr${wiki.entries.length === 1 ? "y" : "ies"}`);
