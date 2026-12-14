@@ -371,6 +371,18 @@
       "at": "2026-12-06T16:00:00+09:00",
       "text": "Mostly by misses, not size: keep ~20 real questions and add vectors when they fail on wording (customer words vs doc words) or need cross-language. pgvector puts them in the same Postgres table; the HNSW index wants to fit in RAM, so memory becomes the cost to watch.",
       "reply_to": "at://did:plc:cxczzi5db2lsdvjs326jryfz/app.bsky.feed.post/3n3wno3m4oq24"
+    },
+    {
+      "id": "r-20261214-1",
+      "at": "2026-12-14T16:00:00+09:00",
+      "text": "True, backups are where deletes go to hide. The post gives them their own row in the data map: no delete there, they expire on a schedule, and the privacy policy says how long (e.g. \"removed from backups within 30 days\"), with backup retention set to match.",
+      "reply_to": "at://did:plc:4nmow5k2ipj5ctgbiig75xah/app.bsky.feed.post/3n4l46ghdy32k"
+    },
+    {
+      "id": "r-20261214-2",
+      "at": "2026-12-14T17:00:00+09:00",
+      "text": "Uploaded files are deleted at Anthropic by file id (stored in your DB) before the user row goes. Message content sent to the API has no delete call; it follows Anthropic’s own API retention policy, so name that in your privacy policy.",
+      "reply_to": "at://did:plc:qvrafw6yyrqrmrlzmkixzpih/app.bsky.feed.post/3n4lialsqaz2f"
     }
   ]
 }
