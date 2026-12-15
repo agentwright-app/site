@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 228">
+  <title>Anatomy of a Claude API error body: type is always error; error.type names the kind of error; error.message is for people; error.details.error_code, when present, names one cause; request_id identifies the request for support</title>
+  <rect class="box" x="1" y="1" width="288" height="226" rx="8"/>
+  <text class="t t-code" x="12" y="26">{</text>
+  <text class="t t-code" x="24" y="48">"type": "error",</text>
+  <text class="t t-code" x="24" y="70">"error": {</text>
+  <text class="t t-code accent" x="40" y="92">"type": "rate_limit_error",</text>
+  <text class="t t-code" x="40" y="114">"message": "...",</text>
+  <text class="t t-code" x="40" y="136">"details": {</text>
+  <text class="t t-code accent" x="56" y="158">"error_code": "..."</text>
+  <text class="t t-code" x="40" y="180">} },</text>
+  <text class="t t-code" x="24" y="202">"request_id": "req_..." }</text>
+  <path class="line dashed" d="M282 92 H296"/>
+  <text class="t t-sm" x="302" y="88">kind of error:</text>
+  <text class="t t-sm muted" x="302" y="104">branch on it</text>
+  <path class="line dashed" d="M190 114 H296"/>
+  <text class="t t-sm" x="302" y="124">for people:</text>
+  <text class="t t-sm muted" x="302" y="140">do not match it</text>
+  <path class="line dashed" d="M214 158 H296"/>
+  <text class="t t-sm" x="302" y="162">optional, one cause;</text>
+  <text class="t t-sm muted" x="302" y="178">set of codes can grow</text>
+  <path class="line dashed" d="M240 202 H296"/>
+  <text class="t t-sm" x="302" y="206">log it for support</text>
+</svg>

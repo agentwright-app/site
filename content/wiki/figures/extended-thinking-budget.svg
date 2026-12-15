@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 214">
+  <title>One request's max_tokens drawn as a bar. In the example, 312 billed thinking tokens and 36 billed tokens for the answer or tool call fill part of it; the rest is unused. Below, what the response shows: an empty or summarized thinking block, and the full answer.</title>
+  <text class="t t-b" x="1" y="16">max_tokens (hard limit)</text>
+  <rect class="box" x="1" y="28" width="398" height="40" rx="4"/>
+  <rect class="box-accent" x="1" y="28" width="230" height="40" rx="4"/>
+  <rect class="fill-ink" x="231" y="28" width="28" height="40"/>
+  <text class="t t-mid" x="116" y="53">thinking: 312</text>
+  <text class="t t-sm t-mid" x="330" y="53">unused</text>
+  <path class="line" d="M245 70 V86 H258"/>
+  <text class="t t-sm" x="262" y="90">answer or tool call: 36</text>
+  <path class="line dashed" d="M1 108 H399"/>
+  <text class="t t-b" x="1" y="134">what the response shows</text>
+  <rect class="box" x="1" y="146" width="230" height="40" rx="4"/>
+  <text class="t t-sm t-mid" x="116" y="171">"" or a summary</text>
+  <rect class="box" x="235" y="146" width="164" height="40" rx="4"/>
+  <text class="t t-sm t-mid" x="317" y="171">the full answer</text>
+  <text class="t t-sm" x="1" y="208">billed: 348 output tokens, all of the reasoning</text>
+</svg>

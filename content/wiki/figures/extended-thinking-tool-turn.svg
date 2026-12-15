@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330">
+  <title>Sequence between an application and the Claude API in one tool-use turn. Request 1 carries the user message. Response 1 holds a thinking block and a tool_use block. The application runs the tool, then sends request 2 with the assistant content unchanged, thinking block included, and a tool_result. Response 2 may hold another thinking block and then the final text.</title>
+  <rect class="box" x="10" y="1" width="130" height="36" rx="6"/>
+  <rect class="box" x="280" y="1" width="130" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="75" y="24">Application</text>
+  <text class="t t-b t-mid" x="345" y="24">Claude API</text>
+  <path class="line dashed" d="M75 37 V325 M345 37 V325"/>
+  <text class="t t-sm t-mid" x="210" y="64">1. user message</text>
+  <path class="arrow" d="M75 72 H341"/>
+  <rect class="box-accent" x="190" y="88" width="150" height="26" rx="4"/>
+  <text class="t t-code t-mid" x="265" y="106">thinking</text>
+  <rect class="box" x="190" y="118" width="150" height="26" rx="4"/>
+  <text class="t t-code t-mid" x="265" y="136">tool_use</text>
+  <path class="arrow dashed" d="M190 116 H79"/>
+  <text class="t t-sm" x="84" y="108">response 1</text>
+  <rect class="fill-accent" x="70" y="150" width="10" height="34"/>
+  <text class="t t-sm" x="88" y="172">run the tool</text>
+  <rect class="box-accent" x="80" y="196" width="150" height="26" rx="4"/>
+  <text class="t t-code t-mid" x="155" y="214">thinking</text>
+  <rect class="box" x="80" y="226" width="150" height="26" rx="4"/>
+  <text class="t t-code t-mid" x="155" y="244">tool_use</text>
+  <rect class="box" x="80" y="256" width="150" height="26" rx="4"/>
+  <text class="t t-code t-mid" x="155" y="274">tool_result</text>
+  <path class="arrow" d="M230 239 H341"/>
+  <text class="t t-sm" x="238" y="231">2. unchanged</text>
+  <path class="arrow dashed" d="M345 306 H79"/>
+  <text class="t t-sm t-mid" x="210" y="300">response 2: [thinking], text</text>
+</svg>

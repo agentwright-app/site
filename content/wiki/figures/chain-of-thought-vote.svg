@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Self-consistency: one question is sent to the model three times with sampling; three different reasoning paths end in the answers 8, 8 and 6; a vote counts two for 8 and one for 6, and 8 is returned</title>
+  <rect class="box" x="120" y="1" width="160" height="40" rx="8"/>
+  <text class="t t-b t-mid" x="200" y="26">question</text>
+  <path class="arrow" d="M170 41 L72 76"/>
+  <path class="arrow" d="M200 41 V76"/>
+  <path class="arrow" d="M230 41 L328 76"/>
+  <text class="t t-sm" x="208" y="70">sample 3×</text>
+  <rect class="box" x="1" y="80" width="126" height="70" rx="6"/>
+  <text class="t t-sm t-mid" x="64" y="102">4 groups × $2</text>
+  <text class="t t-code t-mid" x="64" y="134">8</text>
+  <rect class="box" x="137" y="80" width="126" height="70" rx="6"/>
+  <text class="t t-sm t-mid" x="200" y="102">$0.67 × 12</text>
+  <text class="t t-code t-mid" x="200" y="134">8</text>
+  <rect class="box" x="273" y="80" width="126" height="70" rx="6"/>
+  <text class="t t-sm t-mid" x="336" y="102">3 groups × $2</text>
+  <text class="t t-code t-mid" x="336" y="134">6</text>
+  <path class="arrow" d="M64 150 L170 192"/>
+  <path class="arrow" d="M200 150 V192"/>
+  <path class="arrow" d="M336 150 L230 192"/>
+  <rect class="box-accent" x="110" y="196" width="180" height="56" rx="8"/>
+  <text class="t t-b t-mid" x="200" y="219">vote</text>
+  <text class="t t-sm t-mid" x="200" y="240">8: two votes · 6: one</text>
+  <path class="arrow-accent" d="M200 252 V274"/>
+  <text class="t t-code t-mid" x="200" y="296">answer 8</text>
+</svg>

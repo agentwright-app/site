@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330">
+  <title>One ended batch fans out to four kinds of per-request result: succeeded, which holds a message, is billed and is used; errored with a request error such as invalid_request_error, not billed, to be fixed; errored with a server error, not billed, can be resubmitted; canceled or expired, not billed, can be resubmitted</title>
+  <rect class="box" x="1" y="1" width="160" height="40" rx="8"/>
+  <text class="t t-b t-mid" x="81" y="26">results .jsonl</text>
+  <path class="line" d="M24 41 V306"/>
+  <path class="arrow" d="M24 80 H58"/>
+  <path class="arrow" d="M24 152 H58"/>
+  <path class="arrow" d="M24 224 H58"/>
+  <path class="arrow" d="M24 296 H58"/>
+  <rect class="box-accent" x="62" y="56" width="296" height="50" rx="6"/>
+  <text class="t t-code" x="74" y="76">succeeded</text>
+  <text class="t t-sm" x="74" y="96">message inside; billed at 50 %</text>
+  <rect class="box" x="62" y="128" width="296" height="50" rx="6"/>
+  <text class="t t-code" x="74" y="148">errored: invalid_request_error</text>
+  <text class="t t-sm" x="74" y="168">not billed; fix the request</text>
+  <rect class="box" x="62" y="200" width="296" height="50" rx="6"/>
+  <text class="t t-code" x="74" y="220">errored: api_error, overloaded</text>
+  <text class="t t-sm" x="74" y="240">not billed; may be resubmitted</text>
+  <rect class="box" x="62" y="272" width="296" height="50" rx="6"/>
+  <text class="t t-code" x="74" y="292">canceled, expired</text>
+  <text class="t t-sm" x="74" y="312">never ran; not billed; resubmit</text>
+</svg>

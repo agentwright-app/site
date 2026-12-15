@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 272">
+  <title>The five classes of HTTP status codes and what an API client does with each: 1xx interim, wait; 2xx success, use the result; 3xx redirection, follow it; 4xx client error, change the request or credentials; 5xx server error, retry with a limit</title>
+  <rect class="box" x="1" y="1" width="58" height="44" rx="8"/>
+  <text class="t t-code t-mid" x="30" y="28">1xx</text>
+  <text class="t t-b" x="70" y="19">interim</text>
+  <text class="t t-sm muted" x="70" y="37">wait for the final one</text>
+  <rect class="box-accent" x="1" y="55" width="58" height="44" rx="8"/>
+  <text class="t t-code t-mid" x="30" y="82">2xx</text>
+  <text class="t t-b" x="70" y="73">success</text>
+  <text class="t t-sm muted" x="70" y="91">use it; still read the body</text>
+  <rect class="box" x="1" y="109" width="58" height="44" rx="8"/>
+  <text class="t t-code t-mid" x="30" y="136">3xx</text>
+  <text class="t t-b" x="70" y="127">redirection</text>
+  <text class="t t-sm muted" x="70" y="145">follow it, or report</text>
+  <rect class="box" x="1" y="163" width="58" height="44" rx="8"/>
+  <text class="t t-code t-mid" x="30" y="190">4xx</text>
+  <text class="t t-b" x="70" y="181">client error</text>
+  <text class="t t-sm muted" x="70" y="199">change something first</text>
+  <rect class="box" x="1" y="217" width="58" height="44" rx="8"/>
+  <text class="t t-code t-mid" x="30" y="244">5xx</text>
+  <text class="t t-b" x="70" y="235">server error</text>
+  <text class="t t-sm muted" x="70" y="253">retry later, with a limit</text>
+</svg>

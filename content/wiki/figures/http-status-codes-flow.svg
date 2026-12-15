@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 376">
+  <title>Decision flow for one API response, checked in order: 2xx, use it and still read stop_reason; spend-cap error code or x-should-retry false, stop; 401, renew credentials; 402 or 403, stop; 408, 409, 429, 5xx or x-should-retry true, retry with backoff; any other 4xx, fix the request</title>
+  <rect class="box" x="1" y="1" width="236" height="40" rx="8"/>
+  <text class="t t-code" x="12" y="26">2xx</text>
+  <path class="arrow-accent" d="M237 21 H278"/>
+  <rect class="box-accent" x="282" y="1" width="156" height="40" rx="8"/>
+  <text class="t t-sm t-mid" x="360" y="26">use; read stop_reason</text>
+  <path class="arrow" d="M30 41 V60"/>
+  <text class="t t-sm muted" x="38" y="56">no</text>
+  <rect class="box" x="1" y="64" width="236" height="56" rx="8"/>
+  <text class="t t-code" x="12" y="87">spend-cap error_code, or</text>
+  <text class="t t-code" x="12" y="107">x-should-retry: false</text>
+  <path class="arrow" d="M237 92 H278"/>
+  <rect class="box" x="282" y="72" width="156" height="40" rx="8"/>
+  <text class="t t-sm t-mid" x="360" y="97">stop</text>
+  <path class="arrow" d="M30 120 V139"/>
+  <text class="t t-sm muted" x="38" y="135">no</text>
+  <rect class="box" x="1" y="143" width="236" height="40" rx="8"/>
+  <text class="t t-code" x="12" y="168">401</text>
+  <path class="arrow" d="M237 163 H278"/>
+  <rect class="box" x="282" y="143" width="156" height="40" rx="8"/>
+  <text class="t t-sm t-mid" x="360" y="168">renew credentials</text>
+  <path class="arrow" d="M30 183 V202"/>
+  <text class="t t-sm muted" x="38" y="198">no</text>
+  <rect class="box" x="1" y="206" width="236" height="40" rx="8"/>
+  <text class="t t-code" x="12" y="231">402, 403</text>
+  <path class="arrow" d="M237 226 H278"/>
+  <rect class="box" x="282" y="206" width="156" height="40" rx="8"/>
+  <text class="t t-sm t-mid" x="360" y="231">stop; a person acts</text>
+  <path class="arrow" d="M30 246 V265"/>
+  <text class="t t-sm muted" x="38" y="261">no</text>
+  <rect class="box" x="1" y="269" width="236" height="56" rx="8"/>
+  <text class="t t-code" x="12" y="292">408, 409, 429, 5xx, or</text>
+  <text class="t t-code" x="12" y="312">x-should-retry: true</text>
+  <path class="arrow" d="M237 297 H278"/>
+  <rect class="box" x="282" y="277" width="156" height="40" rx="8"/>
+  <text class="t t-sm t-mid" x="360" y="302">retry with backoff</text>
+  <path class="arrow" d="M30 325 V344"/>
+  <text class="t t-sm muted" x="38" y="340">no</text>
+  <text class="t t-code" x="12" y="366">other 4xx</text>
+  <path class="arrow" d="M100 361 H278"/>
+  <text class="t t-sm t-mid" x="360" y="366">fix the request</text>
+</svg>

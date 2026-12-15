@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 330">
+  <title>Parts of an eval: a task with inputs and success criteria is run as several trials through the agent harness; each trial leaves a transcript and an outcome; graders, which can be code, a model or a person, score them; the scores are aggregated into rates such as pass@k</title>
+  <rect class="box" x="1" y="1" width="254" height="48" rx="8"/>
+  <text class="t t-b" x="12" y="22">task</text>
+  <text class="t t-sm" x="12" y="40">inputs + success criteria</text>
+  <path class="arrow" d="M64 49 V68"/>
+  <path class="arrow" d="M128 49 V68"/>
+  <path class="arrow" d="M192 49 V68"/>
+  <rect class="box" x="1" y="72" width="80" height="44" rx="6"/>
+  <rect class="box" x="88" y="72" width="80" height="44" rx="6"/>
+  <rect class="box" x="175" y="72" width="80" height="44" rx="6"/>
+  <text class="t t-sm t-mid" x="41" y="99">trial 1</text>
+  <text class="t t-sm t-mid" x="128" y="99">trial 2</text>
+  <text class="t t-sm t-mid" x="215" y="99">trial 3</text>
+  <path class="arrow" d="M128 116 V136"/>
+  <rect class="box" x="1" y="140" width="254" height="48" rx="8"/>
+  <text class="t t-b" x="12" y="161">transcript + outcome</text>
+  <text class="t t-sm" x="12" y="179">what was said, what changed</text>
+  <path class="arrow" d="M128 188 V208"/>
+  <rect class="box-accent" x="1" y="212" width="254" height="48" rx="8"/>
+  <text class="t t-b" x="12" y="233">graders</text>
+  <text class="t t-sm" x="12" y="251">code · model · human</text>
+  <path class="arrow" d="M128 260 V280"/>
+  <rect class="box" x="1" y="284" width="254" height="44" rx="8"/>
+  <text class="t t-code t-mid" x="128" y="311">3/3 passed · pass@k</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 300">
+  <title>States of a message batch: created as in_progress; it moves to ended when every request has a result, or through canceling to ended after a cancel request; an ended batch's request_counts split its requests into succeeded, errored, canceled and expired</title>
+  <text class="t t-code" x="2" y="14">POST /v1/messages/batches</text>
+  <path class="arrow" d="M70 22 V42"/>
+  <rect class="box-accent" x="1" y="46" width="138" height="40" rx="8"/>
+  <text class="t t-code t-mid" x="70" y="71">in_progress</text>
+  <path class="arrow" d="M139 66 H176 V104"/>
+  <text class="t t-sm" x="146" y="58">cancel</text>
+  <rect class="box" x="140" y="108" width="114" height="40" rx="8"/>
+  <text class="t t-code t-mid" x="197" y="133">canceling</text>
+  <path class="arrow" d="M40 86 V180"/>
+  <text class="t t-sm" x="48" y="126">all requests</text>
+  <text class="t t-sm" x="48" y="141">have a result</text>
+  <path class="arrow" d="M197 148 V164 H110 V180"/>
+  <rect class="box" x="1" y="184" width="254" height="40" rx="8"/>
+  <text class="t t-code t-mid" x="128" y="209">ended</text>
+  <text class="t t-sm" x="2" y="248">request_counts:</text>
+  <text class="t t-code" x="2" y="268">succeeded  errored</text>
+  <text class="t t-code" x="2" y="288">canceled   expired</text>
+</svg>

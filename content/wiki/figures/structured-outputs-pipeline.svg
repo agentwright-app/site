@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 318">
+  <title>Four steps from top to bottom: the request carries a JSON Schema in output_config.format or on a strict tool; the API compiles it into a grammar, cached for 24 hours after last use; the model generates only output the grammar allows; the response holds JSON that parses and matches the schema</title>
+  <rect class="box" x="1" y="1" width="254" height="56" rx="8"/>
+  <text class="t t-b" x="12" y="24">JSON Schema</text>
+  <text class="t t-sm" x="12" y="44">output_config.format or strict tool</text>
+  <path class="arrow" d="M128 57 V80"/>
+  <rect class="box-accent" x="1" y="84" width="254" height="56" rx="8"/>
+  <text class="t t-b" x="12" y="107">compiled to a grammar</text>
+  <text class="t t-sm" x="12" y="127">cached 24 h after last use</text>
+  <path class="arrow" d="M128 140 V163"/>
+  <rect class="box" x="1" y="167" width="254" height="56" rx="8"/>
+  <text class="t t-b" x="12" y="190">constrained generation</text>
+  <text class="t t-sm" x="12" y="210">only allowed tokens are produced</text>
+  <path class="arrow" d="M128 223 V246"/>
+  <rect class="box" x="1" y="250" width="254" height="66" rx="8"/>
+  <text class="t t-code" x="12" y="274">{"name": "Ana",</text>
+  <text class="t t-code" x="12" y="294"> "seats": 12}</text>
+  <text class="t t-sm t-end" x="246" y="306">parses, fits</text>
+</svg>
