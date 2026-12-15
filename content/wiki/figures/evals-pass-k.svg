@@ -39,6 +39,6 @@
   <circle class="fill-ink" cx="371.1" cy="205.0" r="3"/>
   <circle class="fill-ink" cx="410.0" cy="208.7" r="3"/>
   <text class="t accent t-b" x="290" y="46">pass@k: any of k</text>
-  <text class="t t-b" x="250" y="176">pass^k: all of k</text>
-  <text class="t t-sm" x="145.8" y="139.6">0.42</text>
+  <text class="t t-b" x="262" y="166">pass^k: all of k</text>
+  <text class="t t-sm" x="145" y="133">0.42</text>
 </svg>

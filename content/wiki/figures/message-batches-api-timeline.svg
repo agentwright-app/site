@@ -15,6 +15,6 @@
   <text class="t t-code t-end" x="410" y="44">29 days</text>
   <text class="t t-sm t-end" x="410" y="106">results no longer</text>
   <text class="t t-sm t-end" x="410" y="122">downloadable</text>
-  <path class="line dashed" d="M200 132 V146 H400 V132"/>
-  <text class="t t-sm t-mid" x="300" y="164">download window (from creation)</text>
+  <path class="line dashed" d="M10 132 V146 H400 V132"/>
+  <text class="t t-sm t-mid" x="205" y="164">download window (from creation)</text>
 </svg>
