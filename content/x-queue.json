@@ -526,6 +526,12 @@
       "text": "Our blog posts are written weeks ahead and uploaded together. A middleware reads each post's date at request time (Asia/Seoul) and returns 404 until its day.\n\nNo deploy per post, no publish cron. A post simply opens at midnight."
     },
     {
+      "id": "t-20261216-1",
+      "at": "2026-12-16T02:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Before your agent reads a word of the task, it re-reads its own setup. Every turn.\n\n15,000 tokens of system prompt + tools, 20 turns, Sonnet 5.5:\nfrom cache: 300k x $0.10/M = $0.03\nuncached: 300k x $2/M = $0.60\n1,000-token setup, cached: $0.002\n\nCache it first. Then count it."
+    },
+    {
       "id": "h-20261216-b",
       "at": "2026-12-16T23:00:00+09:00",
       "community_id": "1670204079619055616",
@@ -536,6 +542,12 @@
       "at": "2026-12-17T01:00:00+09:00",
       "community_id": "1838763245567369450",
       "text": "BYOK checklist for a Claude app:\n\n- AES-256-GCM, a fresh 12-byte IV per key\n- user id as AAD, so a copied ciphertext won't decrypt for another user\n- encryption key outside the database\n- validate with a free count_tokens call\n- redact x-api-key in every log"
+    },
+    {
+      "id": "t-20261217-1",
+      "at": "2026-12-17T02:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "We added a wiki to our site: short, neutral entries on agent and API terms. Tokens, prompt caching, stop reasons, idempotency.\n\nNo sales copy, no \"we\", no Buy button. 18 entries today, one new each day.\n\nTerms link to each other automatically, so each definition is written once."
     },
     {
       "id": "h-20261217-b",
@@ -554,6 +566,12 @@
       "at": "2026-12-18T23:00:00+09:00",
       "community_id": "1493446837214187523",
       "text": "Every X post we schedule goes through a check script before it can merge: real posting time, length, one post per community per day, no link to a blog post that isn't open yet.\n\nA content queue is code. It gets tests."
+    },
+    {
+      "id": "t-20261219-1",
+      "at": "2026-12-19T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Some day your model returns errors for 20 minutes. Decide now what your agent does:\n\n- retry 429/529 with backoff (the TS SDK retries twice by default)\n- then switch to a fallback model your evals already passed\n- bill the usage row at the price of the model that answered"
     },
     {
       "id": "h-20261219-b",
