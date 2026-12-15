@@ -58,7 +58,7 @@ The technique has taken three forms: prompts that show worked examples, prompts 
 | Self-consistency | several reasoning paths are sampled and the most common final answer wins | Wang and others, March 2022[^3] |
 | Trained reasoning | the model reasons in a separate block before the answer, without being prompted | model documentation[^8] |
 
-Kojima and others reported that the single phrase raised a large InstructGPT model's accuracy on the MultiArith benchmark from 17.7 to 78.7 percent and on GSM8K from 10.4 to 40.7 percent.[^2] Self-consistency replaces taking the one most likely reasoning path with sampling a diverse set and selecting the most consistent answer; its authors reported improvements such as +17.9 % on GSM8K.[^3]
+Kojima and others reported that the single phrase raised a large InstructGPT model's accuracy on the MultiArith benchmark from 17.7 to 78.7 percent and on GSM8K from 10.4 to 40.7 percent.[^2] Self-consistency replaces greedy decoding of a single reasoning path with sampling a diverse set of paths and selecting the most consistent answer; its authors reported improvements such as +17.9 % on GSM8K.[^3]
 
 ![A question goes to the model several times; each run writes a different reasoning path that ends in an answer; the answers 8, 8 and 6 are counted and 8 is chosen](figure:chain-of-thought-vote.svg "Self-consistency samples several chains and keeps the most common answer.")
 

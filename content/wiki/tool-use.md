@@ -1,7 +1,7 @@
 ---
 title: Tool use
 slug: tool-use
-summary: Tool use, also called function calling, is the mechanism by which a language model asks the program around it to run a named function with structured arguments, then continues its answer using the function's result.
+summary: Tool use, also called function calling, is how a language model asks the program around it to run a named function with structured arguments. The model then continues its answer using the function's result.
 kind: term
 ring: 1
 category: Claude API

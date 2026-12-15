@@ -54,7 +54,7 @@ The grammar covers only the model's direct output. Thinking and tool calls are n
 
 ### The subset
 
-As documented on 15 December 2026, supported features include all basic types, `enum` and `const`, `anyOf` and `allOf` (with exceptions), `$ref` and `$defs`, `required`, a list of string formats such as `date`, `email` and `uuid`, and `minItems` of 0 or 1. Every object needs `additionalProperties: false`. Not supported: recursive schemas, `oneOf`, `not`, numerical constraints (`minimum`, `maximum`, `multipleOf`), string length limits and external `$ref`. An unsupported feature returns a 400 error.[^1] The SDK helpers work around the gaps by removing such constraints, copying them into the field description, and validating the response against the original schema.[^1]
+As documented on 15 December 2026, supported features include all basic types, `enum` and `const`, `anyOf` and `allOf` (with exceptions), `$ref` and `$defs`, `required`, a list of string formats such as `date`, `email` and `uuid`, and `minItems` of 0 or 1. Every object needs `additionalProperties: false`. Not supported: recursive schemas, `oneOf`, `not`, numerical constraints (`minimum`, `maximum`, `multipleOf`), string length limits and external `$ref`. An unsupported feature returns a 400 error.[^1] Most SDK helpers work around the gaps by removing such constraints and copying them into the field description, and the helpers that validate responses check them against the original schema.[^1]
 
 There are also complexity limits per request: at most 20 strict tools, 24 optional parameters and 16 parameters with union types across all strict schemas together, beyond which, or past internal grammar-size limits, the request fails with "Schema is too complex for compilation."[^1]
 

@@ -69,7 +69,7 @@ Results are typed as in the batch guide and results reference;[^1][^2] a failed 
 
 All batch usage, input and output, costs half the standard price. On the pricing page read on 15 December 2026, Claude Sonnet 5.5 cost $2 and $10 per million input and output tokens normally, and $1 and $5 in a batch.[^3] The discount stacks with prompt caching, but cache hits in batches are best effort, because requests run concurrently and in any order; the guide reports typical hit rates of 30 to 98 percent and suggests the one-hour cache lifetime for shared context.[^1]
 
-Batches have rate limits of their own, shared across models: requests per minute to the batch endpoints and a cap on batch requests waiting in the processing queue, by usage tier. Batch usage does not count against the Messages API rate limits.[^4][^1] With the `output-300k-2026-03-24` beta header, batch requests on several current models may set `max_tokens` up to 300,000, which the synchronous API does not allow.[^1]
+Batches have rate limits of their own, shared across models: requests per minute to the batch endpoints and a cap on batch requests waiting in the processing queue, by usage tier. Anthropic's October 2024 announcement said batches do not affect the standard API rate limits.[^5] With the `output-300k-2026-03-24` beta header, batch requests on several current models may set `max_tokens` up to 300,000, which the synchronous API does not allow.[^1]
 
 | | Messages API | Message Batches API |
 |---|---|---|

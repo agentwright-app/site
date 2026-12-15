@@ -52,7 +52,7 @@ The request's `thinking` object selects a mode. The documentation's per-model ta
 | Claude Opus 4.6 | off | adaptive | extended (deprecated) | off |
 | Claude Opus 4.5 | off | 400 error | extended | off |
 
-**Manual mode** (`type: "enabled"`) sets `budget_tokens`, at least 1,024 and normally below `max_tokens`; the budget is a target rather than a strict cap. It is deprecated, and Claude 4.7 and later models reject it with a 400 error.[^3] **Adaptive mode** has no budget. The model judges each request, so a simple question may get no thinking block at all, and the documentation warns against code that assumes every assistant turn starts with one.[^2] The main control is `output_config.effort` (`low`, `medium`, `high`, `xhigh` or `max`, with the available levels and the default varying by model), described as soft guidance; `max_tokens` remains the hard limit on thinking and answer together.[^2]
+**Manual mode** (`type: "enabled"`) sets `budget_tokens`, at least 1,024 and normally below `max_tokens`; the budget is a target rather than a strict cap. It is deprecated on Claude Opus 4.6 and Sonnet 4.6, models numbered 4.7 or higher reject it with a 400 error, and on Claude Opus 4.5, Sonnet 4.5 and Haiku 4.5 it is the only mode.[^3] **Adaptive mode** has no budget. The model judges each request, so a simple question may get no thinking block at all, and the documentation warns against code that assumes every assistant turn starts with one.[^2] The main control is `output_config.effort` (`low`, `medium`, `high`, `xhigh` or `max`, with the available levels and the default varying by model), described as soft guidance; `max_tokens` remains the hard limit on thinking and answer together.[^2]
 
 ### What comes back
 

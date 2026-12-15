@@ -41,7 +41,7 @@ A program that calls an API needs a rule for what to do next, and that rule rare
 | 4xx | bad syntax, or cannot be fulfilled | change something before trying again |
 | 5xx | the server failed an apparently valid request | retry later, within a limit |
 
-Codes are extensible. RFC 9110 asks that new ones be registered with IANA;[^1] the registry on 15 December 2026 listed, for example, 429 from RFC 6585 and left 512 to 599 unassigned.[^3] APIs still use unregistered codes, such as the Claude API's 529.[^4]
+Codes are extensible. RFC 9110 asks that new ones be registered with IANA;[^1] the registry on 15 December 2026 listed, for example, 429 from RFC 6585 and left 512 to 599 unassigned.[^3] APIs still use codes outside the registry: the Claude API returns 529 when it is overloaded,[^4] a value the registry lists as unassigned.[^3]
 
 ## How it works
 
@@ -137,7 +137,7 @@ Saved as an `.mjs` file and run, it prints:
 471                       -> fix request     unknown 471: treat as 400
 ```
 
-The two 429 lines show why the status alone is not enough: the same code calls for a three-second wait in one case and for stopping in the other. The 529 is unregistered, yet the class rule still routes it to a retry.
+The two 429 lines show why the status alone is not enough: the same code calls for a three-second wait in one case and for stopping in the other. The registry lists 529 as unassigned,[^3] so a client that does not know the code must treat it as a 500, as RFC 9110 requires for any unrecognised code;[^1] the script's class rule routes it to a retry.
 
 ## Common mistakes
 
