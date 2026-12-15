@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 268">
+  <title>Line chart for a 75 percent per-trial success rate, k from 1 to 10. pass@k, the chance that at least one of k trials succeeds, rises from 75 percent to almost 100 percent by k equals 3. pass^k, the chance that all k succeed, falls from 75 percent to 42 percent at k equals 3 and about 6 percent at k equals 10.</title>
+  <path class="line" d="M60 20 V220 H412"/>
+  <path class="line dashed" d="M60 120 H410"/>
+  <text class="t t-sm t-end" x="52" y="24">100 %</text>
+  <text class="t t-sm t-end" x="52" y="124">50 %</text>
+  <text class="t t-sm t-end" x="52" y="224">0 %</text>
+  <text class="t t-sm t-mid" x="60.0" y="240">1</text>
+  <text class="t t-sm t-mid" x="98.9" y="240">2</text>
+  <text class="t t-sm t-mid" x="137.8" y="240">3</text>
+  <text class="t t-sm t-mid" x="176.7" y="240">4</text>
+  <text class="t t-sm t-mid" x="215.6" y="240">5</text>
+  <text class="t t-sm t-mid" x="254.4" y="240">6</text>
+  <text class="t t-sm t-mid" x="293.3" y="240">7</text>
+  <text class="t t-sm t-mid" x="332.2" y="240">8</text>
+  <text class="t t-sm t-mid" x="371.1" y="240">9</text>
+  <text class="t t-sm t-mid" x="410.0" y="240">10</text>
+  <text class="t t-sm t-mid" x="235" y="262">k (trials)</text>
+  <polyline class="no-fill stroke-accent" points="60.0,70.0 98.9,32.5 137.8,23.1 176.7,20.8 215.6,20.2 254.4,20.0 293.3,20.0 332.2,20.0 371.1,20.0 410.0,20.0"/>
+  <polyline class="line stroke-strong" points="60.0,70.0 98.9,107.5 137.8,135.6 176.7,156.7 215.6,172.5 254.4,184.4 293.3,193.3 332.2,200.0 371.1,205.0 410.0,208.7"/>
+  <circle class="accent" cx="60.0" cy="70.0" r="3"/>
+  <circle class="accent" cx="98.9" cy="32.5" r="3"/>
+  <circle class="accent" cx="137.8" cy="23.1" r="3"/>
+  <circle class="accent" cx="176.7" cy="20.8" r="3"/>
+  <circle class="accent" cx="215.6" cy="20.2" r="3"/>
+  <circle class="accent" cx="254.4" cy="20.0" r="3"/>
+  <circle class="accent" cx="293.3" cy="20.0" r="3"/>
+  <circle class="accent" cx="332.2" cy="20.0" r="3"/>
+  <circle class="accent" cx="371.1" cy="20.0" r="3"/>
+  <circle class="accent" cx="410.0" cy="20.0" r="3"/>
+  <circle class="fill-ink" cx="60.0" cy="70.0" r="3"/>
+  <circle class="fill-ink" cx="98.9" cy="107.5" r="3"/>
+  <circle class="fill-ink" cx="137.8" cy="135.6" r="3"/>
+  <circle class="fill-ink" cx="176.7" cy="156.7" r="3"/>
+  <circle class="fill-ink" cx="215.6" cy="172.5" r="3"/>
+  <circle class="fill-ink" cx="254.4" cy="184.4" r="3"/>
+  <circle class="fill-ink" cx="293.3" cy="193.3" r="3"/>
+  <circle class="fill-ink" cx="332.2" cy="200.0" r="3"/>
+  <circle class="fill-ink" cx="371.1" cy="205.0" r="3"/>
+  <circle class="fill-ink" cx="410.0" cy="208.7" r="3"/>
+  <text class="t accent t-b" x="290" y="46">pass@k: any of k</text>
+  <text class="t t-b" x="250" y="176">pass^k: all of k</text>
+  <text class="t t-sm" x="145.8" y="139.6">0.42</text>
+</svg>

@@ -1,0 +1,143 @@
+---
+title: Extended thinking
+slug: extended-thinking
+summary: Extended thinking is a Claude API feature in which the model reasons in separate thinking blocks before its answer. The reasoning is billed as output tokens, may be hidden from the response, and must be passed back unchanged during tool use.
+kind: term
+ring: 1
+category: Claude API
+aliases: [adaptive thinking, thinking block, thinking blocks, thinking tokens, budget_tokens, interleaved thinking]
+related: [tool-use, agent-loop, prompt-caching, usage-metering, streaming-responses, context-window]
+figure: extended-thinking-blocks.svg
+figure_caption: Thinking arrives as its own block, ahead of the answer or tool call it led to.
+sources:
+  - title: Thinking - Claude API Docs
+    url: https://platform.claude.com/docs/en/build-with-claude/thinking
+    read: 2026-12-15
+  - title: Steering thinking (effort, cost control, pricing) - Claude API Docs
+    url: https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost
+    read: 2026-12-15
+  - title: Extended thinking (manual mode) - Claude API Docs
+    url: https://platform.claude.com/docs/en/build-with-claude/extended-thinking
+    read: 2026-12-15
+  - title: Claude 3.7 Sonnet and Claude Code - Anthropic (24 February 2025)
+    url: https://www.anthropic.com/news/claude-3-7-sonnet
+    read: 2026-12-15
+  - title: Claude Developer Platform release notes - Claude API Docs
+    url: https://platform.claude.com/docs/en/release-notes/api
+    read: 2026-12-15
+  - title: "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (Wei and others, arXiv:2201.11903)"
+    url: https://arxiv.org/abs/2201.11903
+    read: 2026-12-15
+updated: 2026-12-18
+publish: 2026-12-18
+---
+
+## Overview
+
+A model that answers in one pass has to put any intermediate work into the answer itself or skip it. With thinking turned on, Claude first works through the problem in its own words (restating the task, trying approaches, checking intermediate results) and only then writes the response. The documentation names math, coding, analysis and long agentic tasks as the cases where this helps.[^1]
+
+The reasoning is returned in `thinking` content blocks that come before the `text` or `tool_use` blocks, separate from the answer. It is not free: thinking tokens are billed as output tokens even when their text is not returned, and they count towards `max_tokens`.[^1] The feature began as *extended thinking* with a fixed token budget; on current models it is *adaptive*, with the model deciding per request whether and how much to think.[^2][^3]
+
+## How it works
+
+### Modes
+
+The request's `thinking` object selects a mode. The documentation's per-model table on 15 December 2026 included these rows:[^1]
+
+| Model | No `thinking` field | `"adaptive"` | `"enabled"` with `budget_tokens` | `"disabled"` |
+|---|---|---|---|---|
+| Claude Opus 5.5 | adaptive | adaptive | 400 error | 400 error |
+| Claude Sonnet 5.5 | adaptive | adaptive | 400 error | 400 error (`"between_tools"` turns off up-front thinking) |
+| Claude Haiku 5.5 | adaptive | adaptive | 400 error | off, at effort `high` or below |
+| Claude Opus 4.6 | off | adaptive | extended (deprecated) | off |
+| Claude Opus 4.5 | off | 400 error | extended | off |
+
+**Manual mode** (`type: "enabled"`) sets `budget_tokens`, at least 1,024 and normally below `max_tokens`; the budget is a target rather than a strict cap. It is deprecated, and Claude 4.7 and later models reject it with a 400 error.[^3] **Adaptive mode** has no budget. The model judges each request, so a simple question may get no thinking block at all, and the documentation warns against code that assumes every assistant turn starts with one.[^2] The main control is `output_config.effort` (`low`, `medium`, `high`, `xhigh` or `max`, with the available levels and the default varying by model), described as soft guidance; `max_tokens` remains the hard limit on thinking and answer together.[^2]
+
+### What comes back
+
+Each thinking block carries a `signature`, an encrypted copy of the full reasoning. The visible text is never the raw chain of thought: with `display: "summarized"` it is a summary written by a different model, and with `display: "omitted"`, the default on the Claude 5 models, the `thinking` field is empty. Both are billed the same, for the full reasoning.[^1] `usage.output_tokens_details.thinking_tokens` reports how much of `output_tokens` was reasoning; `output_tokens` stays the billed total.[^2]
+
+![A tool-use turn over two requests: the first response holds a thinking block and a tool_use block; the application sends both back unchanged with the tool_result; the second response may think again before the final text](figure:extended-thinking-tool-turn.svg "Within a tool-use turn, thinking blocks travel back to the API with the tool results.")
+
+### Tool use
+
+A tool-use loop counts as one assistant turn. When the application returns tool results, it must pass every thinking block from the assistant message back complete and unmodified; modified blocks are rejected with a 400 error.[^1] With adaptive thinking the model can also think between tool calls (*interleaved thinking*) without any header.[^1] Forced tool use (`tool_choice` of `any` or `tool`) does not work with manual mode, and on 15 December 2026 Claude Opus 5.5, Claude Sonnet 5.5 and several other models rejected it in any mode.[^1]
+
+### Cost, cache and context
+
+Changing the thinking mode, the budget or the top-level effort level between requests can invalidate prompt-cache breakpoints, because these settings are rendered into the prompt; the documentation advises keeping them stable for a conversation.[^1][^2] When thinking is active, the API also adds a system prompt of its own.[^2] Earlier turns' thinking blocks stay in the context window and are billed as input on newer models, and are stripped automatically on older ones.[^1]
+
+![A bar for one request's max_tokens: billed thinking tokens and billed answer tokens share it; underneath, what the response shows: an empty or summarized thinking block and the full answer](figure:extended-thinking-budget.svg "Thinking and answer share max_tokens; the bill counts all the reasoning, not what is shown.")
+
+## Example
+
+The script below reads a response in the documented shapes (an omitted thinking block before a tool call, with a usage breakdown) and checks, before the next request, that the thinking blocks are passed back as received. It was run with Node.js 22; no API was called.
+
+```js
+function readThinking(response) {
+  const thinking = response.content.filter((b) => b.type === "thinking");
+  const shown = thinking.filter((b) => b.thinking !== "").length;  // empty text means display "omitted"
+  const used = response.usage.output_tokens_details?.thinking_tokens ?? 0;
+  return {
+    thinkingBlocks: thinking.length,
+    shownAsText: shown,
+    billedThinking: used,
+    billedRest: response.usage.output_tokens - used,               // output_tokens includes thinking
+  };
+}
+
+function checkPassedBack(original, sentContent) {                  // before sending the next request
+  const sig = (blocks) => blocks.filter((b) => b.type === "thinking").map((b) => b.signature).join("|");
+  return sig(original.content) === sig(sentContent) ? "ok" : "thinking blocks changed or dropped";
+}
+
+const response = {
+  stop_reason: "tool_use",
+  content: [
+    { type: "thinking", thinking: "", signature: "EosnCkYICxIM..." },
+    { type: "tool_use", id: "toolu_1", name: "get_invoice", input: { id: 1042 } },
+  ],
+  usage: { input_tokens: 25, output_tokens: 348, output_tokens_details: { thinking_tokens: 312 } },
+};
+
+console.log(readThinking(response));
+console.log(checkPassedBack(response, response.content));
+console.log(checkPassedBack(response, response.content.filter((b) => b.type !== "thinking")));
+```
+
+Saved as an `.mjs` file and run, it prints:
+
+```text
+{
+  thinkingBlocks: 1,
+  shownAsText: 0,
+  billedThinking: 312,
+  billedRest: 36
+}
+ok
+thinking blocks changed or dropped
+```
+
+Of 348 billed output tokens, 312 were reasoning that the response did not show. The last line is the common bug of keeping only the tool call when building the next request.
+
+## Common mistakes
+
+- **Sizing `max_tokens` for the answer alone.** Thinking counts towards it; a limit that suits a plain reply often ends in `stop_reason: "max_tokens"` once the model thinks.[^2]
+- **Metering visible text.** The bill covers the full reasoning, not the summary or the empty omitted block.[^2]
+- **Dropping or editing thinking blocks during tool use.** They must go back unchanged.[^1]
+- **Expecting a thinking block on every turn.** Adaptive mode may skip it.[^2]
+- **Switching effort or mode mid-conversation.** It can cost the prompt cache; the documentation suggests per-message steering instead.[^2]
+- **Sending `budget_tokens` to a current model.** Claude 4.7 and later reject manual mode.[^3]
+- **Asking for the reasoning in the answer text.** Some models refuse such requests with the `reasoning_extraction` category; the thinking blocks are the documented place for it.[^1]
+
+## History
+
+Prompting a model to write out intermediate steps before an answer, called [[chain-of-thought|chain-of-thought]] prompting, was studied by Wei and others in a paper first submitted on 28 January 2022.[^6] Extended thinking in the API is a trained, separate channel for such reasoning:
+
+| Date | Event |
+|---|---|
+| 24 February 2025 | Claude 3.7 Sonnet launches with extended thinking and a user-set token budget; thinking tokens are priced as output.[^4][^5] |
+| 22 May 2025 | Claude 4 models return a summary of the thinking, with the full reasoning encrypted in `signature`.[^5] |
+| 5 February 2026 | With Claude Opus 4.6, Anthropic recommends adaptive thinking and deprecates manual budgets on that model.[^5] |
+| 16 March 2026 | The `display` field allows thinking text to be omitted.[^5] |

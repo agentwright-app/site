@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170">
+  <title>A timeline from the moment a batch is created. Most batches end within one hour. At 24 hours, requests that have not run expire and results are available. Results can be downloaded until 29 days after creation, then only the batch record remains.</title>
+  <path class="line" d="M10 70 H410"/>
+  <rect class="box-accent" x="10" y="56" width="70" height="28" rx="4"/>
+  <circle class="fill-ink" cx="10" cy="70" r="5"/>
+  <circle class="fill-ink" cx="200" cy="70" r="5"/>
+  <circle class="fill-ink" cx="400" cy="70" r="5"/>
+  <text class="t t-sm" x="2" y="26">created</text>
+  <text class="t t-code" x="2" y="44">0 h</text>
+  <text class="t t-sm t-mid" x="45" y="106">most end</text>
+  <text class="t t-sm t-mid" x="45" y="122">within 1 h</text>
+  <text class="t t-code t-mid" x="200" y="44">24 h</text>
+  <text class="t t-sm t-mid" x="200" y="106">unrun requests</text>
+  <text class="t t-sm t-mid" x="200" y="122">expire</text>
+  <text class="t t-code t-end" x="410" y="44">29 days</text>
+  <text class="t t-sm t-end" x="410" y="106">results no longer</text>
+  <text class="t t-sm t-end" x="410" y="122">downloadable</text>
+  <path class="line dashed" d="M200 132 V146 H400 V132"/>
+  <text class="t t-sm t-mid" x="300" y="164">download window (from creation)</text>
+</svg>

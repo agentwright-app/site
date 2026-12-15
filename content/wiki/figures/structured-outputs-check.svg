@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340">
+  <title>Flow for reading a structured response: check stop_reason; on refusal or max_tokens do not trust the shape and handle the stop reason instead; otherwise parse the JSON from the text block, then compare enum values without regard to case and run any checks the schema could not express</title>
+  <rect class="box" x="70" y="1" width="200" height="40" rx="8"/>
+  <text class="t t-code t-mid" x="170" y="26">read stop_reason</text>
+  <path class="arrow" d="M170 41 V64"/>
+  <polygon class="box-accent" points="170,68 260,108 170,148 80,108"/>
+  <text class="t t-sm t-mid" x="170" y="104">refusal or</text>
+  <text class="t t-sm t-mid" x="170" y="120">max_tokens?</text>
+  <path class="arrow" d="M80 108 H40 V186"/>
+  <text class="t t-sm" x="44" y="100">yes</text>
+  <rect class="box" x="1" y="190" width="150" height="58" rx="8"/>
+  <text class="t t-sm t-mid" x="76" y="214">do not trust the shape;</text>
+  <text class="t t-sm t-mid" x="76" y="232">handle the stop reason</text>
+  <path class="arrow" d="M210 135 V186"/>
+  <text class="t t-sm" x="216" y="170">no</text>
+  <rect class="box" x="170" y="190" width="168" height="40" rx="8"/>
+  <text class="t t-sm t-mid" x="254" y="215">parse the JSON text</text>
+  <path class="arrow" d="M254 230 V260"/>
+  <rect class="box" x="170" y="264" width="168" height="74" rx="8"/>
+  <text class="t t-sm t-mid" x="254" y="288">compare enum values</text>
+  <text class="t t-sm t-mid" x="254" y="306">case-insensitively; check</text>
+  <text class="t t-sm t-mid" x="254" y="324">dropped constraints</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 286">
+  <title>A response's content array with thinking: first a thinking block, whose thinking field holds a summary or is empty and whose signature holds the encrypted full reasoning, billed as output tokens; then the text or tool_use block that the reasoning led to</title>
+  <text class="t t-code" x="2" y="14">content: [</text>
+  <rect class="box-accent" x="1" y="24" width="254" height="128" rx="6"/>
+  <text class="t t-code t-b" x="12" y="46">type: "thinking"</text>
+  <text class="t t-code" x="12" y="70">thinking</text>
+  <text class="t t-sm" x="12" y="87">a summary, or "" when omitted</text>
+  <text class="t t-code" x="12" y="111">signature</text>
+  <text class="t t-sm" x="12" y="128">encrypted full reasoning;</text>
+  <text class="t t-sm" x="12" y="143">pass back unchanged</text>
+  <rect class="box" x="1" y="164" width="254" height="64" rx="6"/>
+  <text class="t t-code t-b" x="12" y="187">type: "text" | "tool_use"</text>
+  <text class="t t-sm" x="12" y="207">the answer or the tool call</text>
+  <text class="t t-code" x="2" y="248">]</text>
+  <text class="t t-sm" x="2" y="270">all reasoning is billed as output tokens</text>
+</svg>

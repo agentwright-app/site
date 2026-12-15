@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 330">
+  <title>Timeline from top to bottom: January 2022, few-shot chain-of-thought prompting; March 2022, self-consistency; May 2022, zero-shot with let's think step by step; July 2023, faithfulness measurements; February 2025, extended thinking in Claude 3.7 Sonnet; May 2025, reasoning models often do not mention hints they used</title>
+  <path class="line" d="M70 10 V320"/>
+  <g>
+    <circle class="fill-ink" cx="70" cy="20" r="5"/>
+    <text class="t t-sm t-end" x="60" y="24">Jan 2022</text>
+    <text class="t" x="82" y="24">few-shot CoT prompting</text>
+    <circle class="fill-ink" cx="70" cy="74" r="5"/>
+    <text class="t t-sm t-end" x="60" y="78">Mar 2022</text>
+    <text class="t" x="82" y="78">self-consistency vote</text>
+    <circle class="fill-ink" cx="70" cy="128" r="5"/>
+    <text class="t t-sm t-end" x="60" y="132">May 2022</text>
+    <text class="t" x="82" y="132">"Let's think step by step"</text>
+    <circle class="fill-ink" cx="70" cy="182" r="5"/>
+    <text class="t t-sm t-end" x="60" y="186">Jul 2023</text>
+    <text class="t" x="82" y="186">faithfulness measured</text>
+    <circle class="accent" cx="70" cy="236" r="6"/>
+    <text class="t t-sm t-end" x="60" y="240">Feb 2025</text>
+    <text class="t accent t-b" x="82" y="240">extended thinking (API)</text>
+    <circle class="fill-ink" cx="70" cy="290" r="5"/>
+    <text class="t t-sm t-end" x="60" y="294">May 2025</text>
+    <text class="t" x="82" y="294">hints often unmentioned</text>
+  </g>
+  <text class="t t-sm" x="82" y="40">prompted: steps in the text</text>
+  <text class="t t-sm" x="82" y="256">trained: steps in thinking blocks</text>
+</svg>

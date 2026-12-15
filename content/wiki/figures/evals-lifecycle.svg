@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 300">
+  <title>Lifecycle of an eval task: a failure seen in production or testing is written up as a capability task with a low pass rate; changes to prompts, tools or models raise its pass rate; once it passes reliably it graduates into the regression suite, which runs on every change and should pass almost always; a new failure starts the cycle again</title>
+  <rect class="box" x="70" y="1" width="200" height="44" rx="8"/>
+  <text class="t t-b t-mid" x="170" y="20">failure seen</text>
+  <text class="t t-sm t-mid" x="170" y="37">in production or testing</text>
+  <path class="arrow" d="M170 45 V68"/>
+  <rect class="box-accent" x="70" y="72" width="200" height="58" rx="8"/>
+  <text class="t t-b t-mid" x="170" y="94">capability task</text>
+  <text class="t t-sm t-mid" x="170" y="112">starts with a low pass rate</text>
+  <path class="arrow" d="M270 88 H300 V116 H274"/>
+  <text class="t t-sm" x="282" y="82">iterate</text>
+  <path class="arrow" d="M170 130 V176"/>
+  <text class="t t-sm" x="176" y="160">passes reliably</text>
+  <rect class="box" x="70" y="180" width="200" height="58" rx="8"/>
+  <text class="t t-b t-mid" x="170" y="202">regression suite</text>
+  <text class="t t-sm t-mid" x="170" y="220">runs on every change, ~100 %</text>
+  <path class="arrow dashed" d="M70 209 H30 V23 H66"/>
+  <text class="t t-sm t-mid" x="170" y="270">a drop in the regression suite means</text>
+  <text class="t t-sm t-mid" x="170" y="288">something broke</text>
+</svg>

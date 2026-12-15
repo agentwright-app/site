@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 228">
+  <title>One response's content blocks with what constrains each: a thinking block is not constrained; a tool_use block's name and input follow the tool's input_schema when the tool has strict true; the final text block follows the schema in output_config.format</title>
+  <text class="t t-b" x="1" y="16">response content</text>
+  <text class="t t-b" x="236" y="16">constrained by</text>
+  <rect class="box" x="1" y="30" width="200" height="50" rx="6"/>
+  <text class="t t-code" x="14" y="60">thinking</text>
+  <text class="t t-sm" x="236" y="60">nothing (free reasoning)</text>
+  <path class="line dashed" d="M201 55 H228"/>
+  <rect class="box-accent" x="1" y="94" width="200" height="50" rx="6"/>
+  <text class="t t-code" x="14" y="116">tool_use</text>
+  <text class="t t-sm" x="14" y="134">name + input</text>
+  <path class="arrow-accent" d="M201 119 H228"/>
+  <text class="t t-code" x="236" y="116">strict: true</text>
+  <text class="t t-sm" x="236" y="134">the tool's input_schema</text>
+  <rect class="box-accent" x="1" y="158" width="200" height="50" rx="6"/>
+  <text class="t t-code" x="14" y="180">text</text>
+  <text class="t t-sm" x="14" y="198">the final JSON</text>
+  <path class="arrow-accent" d="M201 183 H228"/>
+  <text class="t t-code" x="236" y="180">output_config</text>
+  <text class="t t-code" x="236" y="198">.format</text>
+  <text class="t t-sm" x="1" y="224">grammar state resets between blocks</text>
+</svg>
