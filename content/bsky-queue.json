@@ -265,6 +265,12 @@
       "link": "https://agentwright.app/blog/bring-your-own-anthropic-api-key-byok/"
     },
     {
+      "id": "r-20261218-1",
+      "at": "2026-12-18T15:00:00+09:00",
+      "text": "Yes. The key has a public id next to the secret. Store that id in plain text and put it on every usage row; a settings page can then list tokens, cost and last use per key. An auditor gets the key id and the numbers, never the secret.",
+      "reply_to": "at://did:plc:uhu2pey3lt44nnr4rtxgpuoc/app.bsky.feed.post/3n4ukriyatq2y"
+    },
+    {
       "id": "b-memory-1218",
       "at": "2026-12-18T23:00:00+09:00",
       "text": "Agent memory that survives between conversations: Claude's memory tool backed by per-user Postgres rows, or a strict facts table. Scoping, size caps, what never to store, and a page where users see and delete it. Questions go in the comments on the post; we answer there.",

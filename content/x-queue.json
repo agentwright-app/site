@@ -580,6 +580,18 @@
       "text": "A screenshot costs about width x height / 750 tokens.\n\n1600x1000 is ~2,100 tokens: ~$0.004 on Sonnet 5.5 the first time, ~$0.0002 from cache on later turns.\n\nWithout caching, a 10-turn chat pays full price for the same screenshot ten times."
     },
     {
+      "id": "t-20261220-1",
+      "at": "2026-12-20T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Our kit checks a user's plan cap before every model turn, not once per request.\n\nOne request can run up to 12 turns, and each turn is billed. Check only at the start, and a user 1 cent under the cap can spend up to 12 turns past it.\n\nPer turn, the overshoot is one turn at most."
+    },
+    {
+      "id": "t-20261220-2",
+      "at": "2026-12-20T02:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Fable 5.2 and Opus 5.5 charge the same for cached input: $0.20 per million tokens.\n\nOne agent turn that re-reads 50k cached tokens and writes 1k:\nFable: $0.01 + $0.04 = $0.05\nOpus: $0.01 + $0.02 = $0.03\n\nOn long cached loops, output price decides the bill."
+    },
+    {
       "id": "h-20261220-b",
       "at": "2026-12-20T23:00:00+09:00",
       "community_id": "1670204079619055616",
@@ -590,6 +602,12 @@
       "at": "2026-12-21T01:00:00+09:00",
       "community_id": "1838763245567369450",
       "text": "Truncating a tool result silently is worse than not truncating.\n\nThe model treats the partial result as complete and answers confidently from it.\n\nWhen you cut, say so: \"[... 48,000 characters omitted ...]\". Keep the end too. In logs the useful line is often last."
+    },
+    {
+      "id": "t-20261221-1",
+      "at": "2026-12-21T02:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Choosing the model from a chat's first message is a guess. \"hi\" can become a 40-step refactor.\n\nRoute per step instead:\n- search, file reads, test runs: Haiku 5.5 ($0.10 / $0.50 per M)\n- edits: Sonnet 5.5 ($2 / $10)\n- plan and check: the big model\n\nLog which model ran each step."
     },
     {
       "id": "h-20261221-b",
