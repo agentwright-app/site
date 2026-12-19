@@ -277,6 +277,18 @@
       "link": "https://agentwright.app/blog/agent-memory-across-conversations-claude/"
     },
     {
+      "id": "r-20261219-1",
+      "at": "2026-12-19T16:00:00+09:00",
+      "text": "Agreed. Revoking only sets revoked_at; the key row is never deleted, so every usage row keeps its api_key_id, timestamp and cost. A year later \"which key spent this?\" still has an answer, and the secret was never stored in readable form.",
+      "reply_to": "at://did:plc:uhu2pey3lt44nnr4rtxgpuoc/app.bsky.feed.post/3n4wn63mpxe2b"
+    },
+    {
+      "id": "r-20261219-2",
+      "at": "2026-12-19T17:00:00+09:00",
+      "text": "In the facts-table design the keys are a fixed enum and saving is an upsert, so a new value replaces the old one and two facts never conflict. With the memory tool the model edits files via str_replace; each row has updated_at, and users delete anything stale on a settings page.",
+      "reply_to": "at://did:plc:vrz2pbrnfd2rsl5wfkmkng7d/app.bsky.feed.post/3n4xfk6fcxg2k"
+    },
+    {
       "id": "b-images-1219",
       "at": "2026-12-19T23:00:00+09:00",
       "text": "Screenshots and photos for a Claude agent: resize on the server, PNG for screenshots and JPEG for photos, what an image costs in tokens, base64 vs the Files API, and limits per plan.",
