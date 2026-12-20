@@ -401,6 +401,18 @@
       "at": "2026-12-14T17:00:00+09:00",
       "text": "Uploaded files are deleted at Anthropic by file id (stored in your DB) before the user row goes. Message content sent to the API has no delete call; it follows Anthropic’s own API retention policy, so name that in your privacy policy.",
       "reply_to": "at://did:plc:qvrafw6yyrqrmrlzmkixzpih/app.bsky.feed.post/3n4lialsqaz2f"
+    },
+    {
+      "id": "r-20261220-1",
+      "at": "2026-12-20T16:00:00+09:00",
+      "text": "Good point. In the post both tables are keyed by user, because those facts are meant to outlive any one conversation. Notes that only matter inside one conversation fit better in a separate table keyed by conversation id: drop it when that ends, and saved facts stay untouched.",
+      "reply_to": "at://did:plc:k3q66em5aeanp5bjba72pvyv/app.bsky.feed.post/3n4zq6q232h2b"
+    },
+    {
+      "id": "r-20261220-2",
+      "at": "2026-12-20T17:00:00+09:00",
+      "text": "Yes, that is why the row stays: usage remains tied to the key it was billed under, even after the key stops working.",
+      "reply_to": "at://did:plc:uhu2pey3lt44nnr4rtxgpuoc/app.bsky.feed.post/3n4zb7sv5dm2i"
     }
   ]
 }
