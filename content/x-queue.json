@@ -634,6 +634,12 @@
       "text": "Model prices in our kit are rows with a start date, and a row is never edited.\n\nWhen a price changes we add a new row. Every usage row points at the price it was charged with, so last month's totals never move."
     },
     {
+      "id": "t-20261223-1",
+      "at": "2026-12-23T02:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Opus 5.6 is priced exactly like Opus 5.5: $4 in, $20 out, $0.20 per million cached reads.\n\nSo the bill moves only with tokens per task. Example, not our numbers: one turn of 30k in + 2k out = $0.12 + $0.04 = $0.16.\n\n3 turns: $0.48. 2 turns: $0.32.\n\nCount turns, not prices."
+    },
+    {
       "id": "h-20261223-b",
       "at": "2026-12-23T23:00:00+09:00",
       "community_id": "1670204079619055616",
@@ -644,6 +650,12 @@
       "at": "2026-12-24T01:00:00+09:00",
       "community_id": "1838763245567369450",
       "text": "Claude's citations return the quoted passage as cited_text, and it doesn't count toward output tokens.\n\nCheaper than asking the model to quote its sources in the answer, and you get exact character ranges or PDF pages to link to."
+    },
+    {
+      "id": "t-20261224-1",
+      "at": "2026-12-24T02:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Our kit’s README lists every file with one line on what it does, and the agent instructions point coding agents there first.\n\nWhy: an agent hunting for the billing code opens files it doesn’t need, and each one stays in context every later turn.\n\nA map is cheaper than a search."
     },
     {
       "id": "h-20261224-b",
@@ -662,6 +674,12 @@
       "at": "2026-12-25T23:00:00+09:00",
       "community_id": "1838763245567369450",
       "text": "Don't name a chat from the first message alone. \"quick question\" makes a bad title.\n\nThe agent's first answer usually says what the conversation is about. Generate the title after the first exchange, after the response is sent, so nobody waits for it."
+    },
+    {
+      "id": "t-20261226-1",
+      "at": "2026-12-26T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Half the price per token can still cost more per task.\n\nSonnet 5.6: $2 in / $10 out. Opus 5.6: $4 / $20.\n\nIf Sonnet needs 2.5x the tokens to finish the same task (a hypothetical), it costs 2.5 x 0.5 = 1.25x Opus: 25% more.\n\nPrice the task on your own evals, then pick the model."
     },
     {
       "id": "h-20261226-b",
