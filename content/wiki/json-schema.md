@@ -96,7 +96,7 @@ Two defaults surprise authors of tool contracts. First, without `required`, ever
 
 ## Subsets in model APIs
 
-A model API that enforces a schema during generation cannot support every keyword. Claude's structured outputs, which compile the schema into a grammar, accept a documented subset; as of 22 December 2026:[^6]
+A model API that enforces a schema during generation cannot support every keyword. Claude's structured outputs, and strict tool use, which shares their limitations, accept a documented subset; as of 22 December 2026:[^6]
 
 | Supported | Rejected with a 400 error |
 |---|---|

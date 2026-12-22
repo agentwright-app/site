@@ -14,9 +14,10 @@
   <rect class="box" x="8" y="126" width="196" height="44" rx="6"/>
   <text class="t t-sm" x="18" y="144">within budget?</text>
   <text class="t t-sm" x="18" y="161">input + max_tokens ≤ window?</text>
-  <text class="t t-sm t-mid" x="220" y="200">3. request with max_tokens</text>
+  <text class="t t-sm t-mid" x="142" y="185">3. request</text>
+  <text class="t t-sm t-mid" x="142" y="200">with max_tokens</text>
   <path class="arrow-accent" d="M64 208 H372"/>
-  <text class="t t-sm t-mid" x="220" y="244">4. content + usage</text>
+  <text class="t t-sm t-mid" x="298" y="244">4. content + usage</text>
   <path class="arrow dashed" d="M376 252 H68"/>
   <text class="t t-sm" x="232" y="102">free, own</text>
   <text class="t t-sm" x="232" y="118">rate limit</text>

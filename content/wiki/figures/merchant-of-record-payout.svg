@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 128">
   <title>A bar for the 18 dollars a UK customer pays for a 15 dollar product, divided into 13.33 dollars paid out to the seller, 1.67 dollars of platform fee and 3 dollars of VAT kept for the tax authority. Figures from Lemon Squeezy's documented example.</title>
   <text class="t t-sm" x="4" y="16">customer pays $18.00</text>
   <rect class="box-accent" x="4" y="26" width="320" height="44" rx="4"/>
@@ -8,9 +8,9 @@
   <text class="t t-sm t-mid" x="344" y="53">fee</text>
   <text class="t t-sm t-mid" x="400" y="53">VAT</text>
   <path class="line" d="M344 70 V86"/>
-  <path class="line" d="M400 70 V108"/>
-  <text class="t t-sm t-end" x="350" y="100">$1.67</text>
-  <text class="t t-sm t-end" x="436" y="122">$3.00</text>
+  <path class="line" d="M400 70 V86"/>
+  <text class="t t-sm t-mid" x="344" y="100">$1.67</text>
+  <text class="t t-sm t-mid" x="400" y="100">$3.00</text>
   <text class="t t-sm" x="4" y="100">price $15.00 + 20 % VAT</text>
-  <text class="t t-sm" x="4" y="142">fee: $0.50 + 5 % of total + 1.5 % international</text>
+  <text class="t t-sm" x="4" y="122">fee: $0.50 + 5 % of total + 1.5 % international</text>
 </svg>

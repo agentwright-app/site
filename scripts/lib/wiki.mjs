@@ -674,7 +674,7 @@ main.wiki{max-width:880px;padding:8px 0 40px;min-width:0}
 .wiki article li{margin:0 0 8px}
 .wiki article h3{scroll-margin-top:16px}
 .wiki h2.tail{font-size:20px}
-sup.ref{font-size:11px;line-height:0;margin-left:1px}
+sup.ref{font-size:11px;line-height:0;margin-left:1px;white-space:nowrap}
 sup.ref a{text-decoration:none}
 .wiki pre{margin:16px 0 20px;max-width:100%}
 .wiki pre code{white-space:pre}

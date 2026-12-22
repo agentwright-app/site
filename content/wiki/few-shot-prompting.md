@@ -46,7 +46,7 @@ The term comes from the GPT-3 paper of May 2020, "Language Models are Few-Shot L
 | Zero-shot | a natural-language description of the task | no |
 | One-shot | the description and one demonstration | no |
 | Few-shot | the description, if any, and K demonstrations; the paper usually used 10 to 100, as many as fit its 2,048-token context window | no |
-| Fine-tuning | (training on thousands of labelled examples) | yes |
+| Fine-tuning | (training on typically thousands to hundreds of thousands of labelled examples) | yes |
 
 The paper describes the few-shot setting as giving the model K examples of context and completion, then one more context, with the model expected to provide the completion.[^1] It names the advantages, much less task-specific data and less risk of learning an overly narrow distribution, and the main disadvantage at the time, results much worse than state-of-the-art fine-tuned models.[^1] The general ability is also called *in-context learning*: performing a new task by inference alone, conditioned on input–label pairs.[^4]
 

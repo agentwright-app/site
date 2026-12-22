@@ -18,5 +18,5 @@
   <rect class="box-accent" x="1" y="204" width="358" height="56" rx="6"/>
   <text class="t t-sm" x="14" y="224">JSON.parse → tool_use.input (an object)</text>
   <text class="t t-code" x="14" y="248">{ location: "San Francisco, CA" }</text>
-  <text class="t t-sm" x="2" y="290">only now can the tool call be run</text>
+  <text class="t t-sm" x="2" y="290">parse here; run the call once stop_reason is tool_use</text>
 </svg>

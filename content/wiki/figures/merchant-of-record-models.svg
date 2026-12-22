@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 238">
   <title>Three columns. Direct merchant: the company is the seller and uses a payment processor. Sponsored merchant: the company is still the seller, and a payment facilitator contracts with the acquirer on its behalf. Merchant of record: a reseller is the seller and the company becomes its supplier. Brackets on top read: seller, the company (first two columns) and seller, the reseller (third). Below, tax, refunds and disputes fall to the company in the first two and to the reseller in the third.</title>
-  <path class="line dashed" d="M4 24 V16 H288 V24"/>
-  <path class="line dashed" d="M300 24 V16 H436 V24"/>
-  <text class="t t-sm t-mid" x="146" y="11">seller: the company</text>
-  <text class="t t-sm t-mid" x="368" y="11">seller: the reseller</text>
+  <path class="line dashed" d="M4 25 V19 H288 V25"/>
+  <path class="line dashed" d="M300 25 V19 H436 V25"/>
+  <text class="t t-sm t-mid" x="146" y="14">seller: the company</text>
+  <text class="t t-sm t-mid" x="368" y="14">seller: the reseller</text>
   <rect class="box" x="4" y="28" width="136" height="44" rx="6"/>
   <rect class="box" x="152" y="28" width="136" height="44" rx="6"/>
   <rect class="box" x="300" y="28" width="136" height="44" rx="6"/>

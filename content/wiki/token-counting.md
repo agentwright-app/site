@@ -34,7 +34,7 @@ publish: 2026-12-24
 
 ## Overview
 
-A model API bills, limits and sizes requests in [[tokens]], but an application holds text, images and tool definitions, not tokens. The conversion depends on the model's tokenizer and on how the API formats the request internally, so it cannot be done exactly on the client. Anthropic's documentation names three reasons to count before sending: managing rate limits and costs, deciding which model to route a request to, and fitting prompts to a target length.[^1]
+A model API bills, limits and sizes requests in [[tokens]], but an application holds text, images and tool definitions, not tokens. The conversion depends on the model's tokenizer and on how the API formats the request internally, so it cannot be done exactly on the client.[^3] Anthropic's documentation names three reasons to count before sending: managing rate limits and costs, deciding which model to route a request to, and fitting prompts to a target length.[^1]
 
 The endpoint is `POST /v1/messages/count_tokens`. It is free to use and has its own requests-per-minute limit by usage tier, separate from the limits on creating messages; the documentation lists 5,000, 10,000 and 20,000 requests per minute for the Start, Build and Scale tiers.[^1]
 
@@ -44,7 +44,7 @@ The endpoint is `POST /v1/messages/count_tokens`. It is free to use and has its 
 
 The request body is a Messages request without the generation settings: `model`, `messages`, and optionally `system`, `tools`, `tool_choice`, `thinking`, `output_config`, `cache_control` and `speed`. There is no `max_tokens`.[^2] The response holds a single field, `input_tokens`, described as the total across the messages, the system prompt and the tools.[^2]
 
-The guide's examples show the scale. A system prompt "You are a scientist" with the user message "Hello, Claude" counted 14 tokens on Claude Opus 5.6; a one-line question with a single small `get_weather` tool definition counted 403.[^1] Tools weigh this much because the API builds a special system prompt from the tool definitions, the tool configuration and the user's own system prompt.[^6]
+The guide's examples show the scale. A system prompt "You are a scientist" with the user message "Hello, Claude" counted 14 tokens on Claude Opus 5.6; a one-line question with a single small `get_weather` tool definition counted 403.[^1] Part of the difference is that, when `tools` is set, the API builds a special system prompt from the tool definitions, the tool configuration and the user's own system prompt.[^6]
 
 ![Flow from top to bottom: the application builds a Messages request; it sends the same body without max_tokens to count_tokens and gets input_tokens; it checks budget and context window; then it sends the real request to the Messages API and records the usage figures from the response](figure:token-counting-flow.svg "Counting is a separate, free request; the real request reports its own usage.")
 
@@ -75,7 +75,7 @@ After the request, `usage` splits the input into three fields. Total input is `i
 
 ### Context window checks
 
-The context window holds the whole request plus the output generated for it, including thinking.[^4] If the input alone exceeds the window, the API returns a 400 `invalid_request_error` ("prompt is too long"). On Claude 4.5 models and newer, a request whose input plus `max_tokens` exceeds the window is accepted, and generation that reaches the limit stops with `stop_reason: "model_context_window_exceeded"`; earlier models return a validation error instead.[^4] The guide recommends the token counting API for staying within these limits.[^4]
+The context window holds the whole request plus the output generated for it, including thinking.[^4] If the input alone exceeds the window, the API returns a 400 `invalid_request_error` ("prompt is too long"). On Claude 4.5 models and newer, a request whose input plus `max_tokens` exceeds the window is accepted, and generation that reaches the limit stops with `stop_reason: "model_context_window_exceeded"`; earlier models return a validation error instead, unless the request opts in to the new behaviour with a beta header.[^4] The guide recommends the token counting API for staying within these limits.[^4]
 
 ### Why counts differ between models
 

@@ -5,7 +5,7 @@ summary: Agent memory is the information an AI agent keeps outside a single mode
 kind: term
 ring: 2
 category: Agent architecture
-aliases: [long-term memory, working memory, memory tool, persistent memory, agentic memory, memory_20250818]
+aliases: [long-term memory, memory tool, persistent memory, agentic memory, memory_20250818]
 related: [context-window, agent-loop, tool-use, subagents, prompt-injection, large-language-model]
 figure: agent-memory-tiers.svg
 figure_caption: What fits in the context window is used now; the rest waits in storage the application controls.
@@ -122,7 +122,8 @@ function runMemoryTool(userId, input) {
     case "str_replace": {
       const text = files.get(path);
       if (text === undefined) return { content: `Error: The path ${path} does not exist. Please provide a valid path.`, is_error: true };
-      if (text.split(input.old_str).length !== 2) return { content: `No replacement was performed for ${path}.`, is_error: true };
+      if (!text.includes(input.old_str)) return { content: `No replacement was performed, old_str \`${input.old_str}\` did not appear verbatim in ${path}.`, is_error: true };
+      if (text.split(input.old_str).length > 2) return { content: `No replacement was performed. Multiple occurrences of old_str \`${input.old_str}\`. Please ensure it is unique`, is_error: true };
       files.set(path, text.replace(input.old_str, input.new_str ?? ""));
       return { content: "The memory file has been edited." };
     }
@@ -158,7 +159,7 @@ The path /memories/prefs.md does not exist. Please provide a valid path.
 }
 ```
 
-The documentation notes that the first view of an empty store is not an error; this implementation returns the header alone, where the SDK's reference implementation also lists the empty directory.[^1] The second user has no such file, because stores are separate per user, and the traversal attempt is refused before any storage is touched. Directory sizes, `insert`, `delete` and `rename` are left out for brevity.
+The documentation notes that the first view of an empty store is not an error; this implementation returns the header alone, where the SDK's reference implementation also lists the empty directory.[^1] The second user has no such file, because stores are separate per user, and the traversal attempt is refused before any storage is touched. Some strings are shortened: the documented success message of `str_replace` is followed by a snippet of the edited file, and the documented error for a repeated `old_str` also lists the line numbers.[^1] Human-readable directory sizes, `view_range`, `insert`, `delete` and `rename` are left out for brevity.
 
 ## Common mistakes
 

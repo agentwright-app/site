@@ -77,7 +77,7 @@ The documentation lists these four on 22 December 2026.[^1] Tool input arrives a
 
 ### Interruptions
 
-If a stream breaks, the documentation describes saving what arrived and sending a continuation request. For Claude 4.5 and earlier models the partial text becomes the start of an assistant message; for Claude 4.6 and later models it goes into a user message with an instruction to continue. Tool-use and thinking blocks cannot be partly recovered; resumption works from the most recent text block.[^1] A stream with structured outputs or strict tools that breaks on a model later than Claude 5.5 is not continued: the partial output is discarded and the request sent again.[^1]
+If a stream breaks, the documentation describes saving what arrived and sending a continuation request. For Claude 4.5 and earlier models the partial text becomes the start of an assistant message; for Claude 4.6 and later models it goes into a user message with an instruction to continue. Tool-use and thinking blocks cannot be partly recovered; resumption works from the most recent text block.[^1] For a stream with structured outputs or strict tools that breaks on a model later than Claude 5.5, the documentation says not to continue from the partial output but to discard it and send the request again.[^1]
 
 ## Example
 

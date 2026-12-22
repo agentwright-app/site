@@ -19,6 +19,6 @@
   <text class="t t-sm t-mid" x="332" y="206">4. amount +</text>
   <text class="t t-sm t-mid" x="332" y="222">dispute fee</text>
   <path class="arrow" d="M276 230 H384"/>
-  <text class="t t-sm t-mid" x="388" y="262">next payout</text>
-  <text class="t t-sm t-mid" x="388" y="278">is smaller</text>
+  <text class="t t-sm t-end" x="380" y="262">next payout</text>
+  <text class="t t-sm t-end" x="380" y="278">is smaller</text>
 </svg>
