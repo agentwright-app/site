@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330">
+  <title>A schema at the top lists the properties title, priority (low, normal or urgent) and assignee, all three required, with additionalProperties false. Three documents below are checked against it. The first has all three properties and is valid. The second lacks assignee and fails because a required property is missing. The third has an extra key due and fails because additional properties are not allowed.</title>
+  <rect class="box-accent" x="4" y="4" width="432" height="96" rx="8"/>
+  <text class="t t-b" x="16" y="26">schema</text>
+  <text class="t t-code" x="16" y="48">properties: title, priority, assignee</text>
+  <text class="t t-code" x="16" y="68">required: title, priority, assignee</text>
+  <text class="t t-code" x="16" y="88">additionalProperties: false</text>
+  <path class="arrow" d="M76 100 V122"/>
+  <path class="arrow" d="M220 100 V122"/>
+  <path class="arrow" d="M364 100 V122"/>
+  <rect class="box" x="4" y="126" width="140" height="120" rx="8"/>
+  <rect class="box" x="150" y="126" width="140" height="120" rx="8"/>
+  <rect class="box" x="296" y="126" width="140" height="120" rx="8"/>
+  <text class="t t-code" x="14" y="150">title</text>
+  <text class="t t-code" x="14" y="172">priority</text>
+  <text class="t t-code" x="14" y="194">assignee</text>
+  <text class="t t-code" x="160" y="150">title</text>
+  <text class="t t-code" x="160" y="172">priority</text>
+  <text class="t t-sm" x="160" y="194">(no assignee)</text>
+  <text class="t t-code" x="306" y="150">title</text>
+  <text class="t t-code" x="306" y="172">priority</text>
+  <text class="t t-code" x="306" y="194">assignee</text>
+  <text class="t t-code t-b" x="306" y="216">due</text>
+  <text class="t t-b t-mid" x="74" y="276">valid</text>
+  <text class="t t-b t-mid" x="220" y="276">invalid</text>
+  <text class="t t-b t-mid" x="366" y="276">invalid</text>
+  <text class="t t-sm t-mid" x="220" y="296">required property</text>
+  <text class="t t-sm t-mid" x="220" y="312">missing</text>
+  <text class="t t-sm t-mid" x="366" y="296">additional property</text>
+  <text class="t t-sm t-mid" x="366" y="312">not allowed</text>
+</svg>

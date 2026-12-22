@@ -12,20 +12,20 @@ figure_caption: An event is a few field lines ended by a blank line.
 sources:
   - title: Streaming messages - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/streaming
-    read: 2026-12-11
+    read: 2026-12-22
   - title: HTML Living Standard, section 9.2 Server-sent events - WHATWG
     url: https://html.spec.whatwg.org/multipage/server-sent-events.html
-    read: 2026-12-11
+    read: 2026-12-22
   - title: Create a Message (stream parameter, response object) - Claude API Reference
     url: https://platform.claude.com/docs/en/api/messages/create
-    read: 2026-12-11
+    read: 2026-12-22
   - title: Claude API errors (long requests) - Claude API Docs
     url: https://platform.claude.com/docs/en/api/errors
-    read: 2026-12-11
+    read: 2026-12-22
   - title: API versions - Claude API Docs
     url: https://platform.claude.com/docs/en/api/versioning
-    read: 2026-12-11
-updated: 2026-12-16
+    read: 2026-12-22
+updated: 2026-12-22
 publish: 2026-12-16
 ---
 
@@ -67,7 +67,7 @@ Every Claude stream follows the same order:[^1]
 | `thinking_delta` | the `thinking` of a thinking block | append the string |
 | `signature_delta` | the thinking block's signature | store it; sent just before the block stops |
 
-The documentation lists these four on 11 December 2026.[^1] Tool input arrives as fragments of a JSON string, while the final `tool_use.input` is an object; by default the API buffers each key and value until it is complete and then emits it as several chunks.[^1] Some blocks, such as `redacted_thinking` and server-tool results, arrive whole with no deltas.[^1]
+The documentation lists these four on 22 December 2026.[^1] Tool input arrives as fragments of a JSON string, while the final `tool_use.input` is an object; by default the API buffers each key and value until it is complete and then emits it as several chunks.[^1] Some blocks, such as `redacted_thinking` and server-tool results, arrive whole with no deltas.[^1] On models later than Claude 5.5 the input of a strict tool call may arrive all at once at the end of the call, and its block can stay open with no `content_block_stop`; the documentation says to run tool calls only when the stop reason is `tool_use`.[^1]
 
 ![Three input_json_delta fragments joined into one string, which becomes a valid JSON object only after content_block_stop, when it is parsed into the tool_use input](figure:streaming-tool-input.svg "Tool input is a string until its block closes.")
 
@@ -77,11 +77,11 @@ The documentation lists these four on 11 December 2026.[^1] Tool input arrives a
 
 ### Interruptions
 
-If a stream breaks, the documentation describes saving what arrived and sending a continuation request. For Claude 4.5 and earlier models the partial text becomes the start of an assistant message; for Claude 4.6 and later models it goes into a user message with an instruction to continue. Tool-use and thinking blocks cannot be partly recovered; resumption works from the most recent text block.[^1]
+If a stream breaks, the documentation describes saving what arrived and sending a continuation request. For Claude 4.5 and earlier models the partial text becomes the start of an assistant message; for Claude 4.6 and later models it goes into a user message with an instruction to continue. Tool-use and thinking blocks cannot be partly recovered; resumption works from the most recent text block.[^1] A stream with structured outputs or strict tools that breaks on a model later than Claude 5.5 is not continued: the partial output is discarded and the request sent again.[^1]
 
 ## Example
 
-The following Node.js script parses an SSE stream that arrives in arbitrary chunks and rebuilds the message. It was run with Node.js 22 on a stream written in the documented event shapes, with a text block and a `tool_use` block, fed in chunks of seven characters; no API was called.
+The following Node.js script is complete as shown. It parses an SSE stream that arrives in arbitrary chunks and rebuilds the message. The stream is written into the script in the documented event shapes, with a text block and a `tool_use` block; no API is called. It was run with Node.js 22.
 
 ```js
 function sseParser(onEvent) {
@@ -135,9 +135,50 @@ function accumulator() {
     get message() { return message; },
   };
 }
+
+// A stream written in the documented event shapes (no API call).
+const events = [
+  ["message_start", { type: "message_start", message: { id: "msg_1", type: "message", role: "assistant", content: [], stop_reason: null, usage: { input_tokens: 472, output_tokens: 2 } } }],
+  ["content_block_start", { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } }],
+  ["ping", { type: "ping" }],
+  ["content_block_delta", { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "Checking" } }],
+  ["content_block_delta", { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: " the weather." } }],
+  ["content_block_stop", { type: "content_block_stop", index: 0 }],
+  ["content_block_start", { type: "content_block_start", index: 1, content_block: { type: "tool_use", id: "toolu_1", name: "get_weather", input: {} } }],
+  ["content_block_delta", { type: "content_block_delta", index: 1, delta: { type: "input_json_delta", partial_json: "{\"location\":" } }],
+  ["content_block_delta", { type: "content_block_delta", index: 1, delta: { type: "input_json_delta", partial_json: " \"San Francisc" } }],
+  ["content_block_delta", { type: "content_block_delta", index: 1, delta: { type: "input_json_delta", partial_json: "o, CA\"}" } }],
+  ["content_block_stop", { type: "content_block_stop", index: 1 }],
+  ["message_delta", { type: "message_delta", delta: { stop_reason: "tool_use", stop_sequence: null }, usage: { output_tokens: 89 } }],
+  ["message_stop", { type: "message_stop" }],
+];
+const wire = events.map(([name, data]) => `event: ${name}\ndata: ${JSON.stringify(data)}\n\n`).join("");
+
+function run(text, size) {                           // feed the stream in chunks of `size` characters
+  const acc = accumulator();
+  const feed = sseParser((name, data) => acc.onEvent(name, data));
+  for (let i = 0; i < text.length; i += size) feed(text.slice(i, i + size));
+  return acc.message;
+}
+
+const m = run(wire, 7);
+console.log(m.stop_reason, m.usage.output_tokens);
+console.log(m.content[0].text);
+console.log(m.content[1].name, JSON.stringify(m.content[1].input));
+const crlf = run(wire.replace(/\n/g, "\r\n"), 5);
+console.log("CRLF, 5-character chunks, same message:", JSON.stringify(crlf) === JSON.stringify(m));
 ```
 
-With `feed = sseParser((name, data) => acc.onEvent(name, data))`, the script printed `tool_use 89` (stop reason and output tokens), `Checking the weather.` and `get_weather {"location":"San Francisco, CA"}`. The same stream with CRLF line endings, fed in five-character chunks, produced an identical message. The `default` branch matters: Anthropic's versioning policy allows new event types to be added, and the streaming guide asks clients to handle unknown ones gracefully.[^5][^1]
+Saved as an `.mjs` file and run, it prints:
+
+```text
+tool_use 89
+Checking the weather.
+get_weather {"location":"San Francisco, CA"}
+CRLF, 5-character chunks, same message: true
+```
+
+The first run feeds the stream in chunks of seven characters, so lines and JSON values are split across chunks; the second converts every line ending to CRLF and uses five-character chunks, and rebuilds an identical message. The `default` branch matters: Anthropic's versioning policy allows new event types to be added, and the streaming guide asks clients to handle unknown ones gracefully.[^5][^1]
 
 ## Common mistakes
 

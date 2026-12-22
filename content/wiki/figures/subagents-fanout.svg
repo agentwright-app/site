@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 262">
+  <title>A lead agent at the top sends a task prompt down to each of three subagents. Each subagent works in its own context window with many tool calls. Each sends one short report back up to the lead agent, which combines the reports into the answer.</title>
+  <rect class="box-accent" x="58" y="4" width="140" height="40" rx="6"/>
+  <text class="t t-b t-mid" x="128" y="29">lead agent</text>
+  <path class="arrow" d="M90 44 L40 100"/>
+  <path class="arrow" d="M128 44 V100"/>
+  <path class="arrow" d="M166 44 L216 100"/>
+  <text class="t t-sm t-mid" x="40" y="72">task</text>
+  <rect class="box" x="4" y="104" width="72" height="96" rx="6"/>
+  <rect class="box" x="92" y="104" width="72" height="96" rx="6"/>
+  <rect class="box" x="180" y="104" width="72" height="96" rx="6"/>
+  <text class="t t-sm t-mid" x="40" y="124">subagent</text>
+  <text class="t t-sm t-mid" x="128" y="124">subagent</text>
+  <text class="t t-sm t-mid" x="216" y="124">subagent</text>
+  <rect class="fill-soft" x="14" y="134" width="52" height="8" rx="2"/>
+  <rect class="fill-soft" x="14" y="148" width="52" height="8" rx="2"/>
+  <rect class="fill-soft" x="14" y="162" width="52" height="8" rx="2"/>
+  <rect class="fill-soft" x="14" y="176" width="52" height="8" rx="2"/>
+  <rect class="fill-soft" x="102" y="134" width="52" height="8" rx="2"/>
+  <rect class="fill-soft" x="102" y="148" width="52" height="8" rx="2"/>
+  <rect class="fill-soft" x="102" y="162" width="52" height="8" rx="2"/>
+  <rect class="fill-soft" x="190" y="134" width="52" height="8" rx="2"/>
+  <rect class="fill-soft" x="190" y="148" width="52" height="8" rx="2"/>
+  <rect class="fill-soft" x="190" y="162" width="52" height="8" rx="2"/>
+  <rect class="fill-soft" x="190" y="176" width="52" height="8" rx="2"/>
+  <path class="arrow-accent" d="M40 200 V222 H118"/>
+  <path class="arrow-accent" d="M128 200 V218"/>
+  <path class="arrow-accent" d="M216 200 V222 H138"/>
+  <text class="t t-sm t-mid" x="128" y="244">reports only</text>
+</svg>

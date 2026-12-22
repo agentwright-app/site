@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340">
+  <title>Sequence between the main agent, two subagents and their tools. The main agent sends a task prompt to subagent A and to subagent B at the same time. Each subagent makes several tool calls and receives large results inside its own context. Each returns one short report. The main agent combines the two reports into its answer.</title>
+  <rect class="box-accent" x="2" y="1" width="120" height="36" rx="6"/>
+  <rect class="box" x="160" y="1" width="120" height="36" rx="6"/>
+  <rect class="box" x="318" y="1" width="120" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="62" y="24">Main agent</text>
+  <text class="t t-b t-mid" x="220" y="24">Subagent A</text>
+  <text class="t t-b t-mid" x="378" y="24">Subagent B</text>
+  <path class="line dashed" d="M62 37 V334 M220 37 V334 M378 37 V334"/>
+  <text class="t t-sm t-mid" x="141" y="62">task prompt</text>
+  <path class="arrow" d="M62 70 H216"/>
+  <text class="t t-sm" x="226" y="90">task prompt</text>
+  <path class="arrow" d="M62 98 H374"/>
+  <rect class="fill-soft stroke" x="190" y="112" width="60" height="140" rx="4"/>
+  <rect class="fill-soft stroke" x="348" y="122" width="60" height="110" rx="4"/>
+  <text class="t t-sm t-mid" x="220" y="140">tools</text>
+  <text class="t t-sm t-mid" x="220" y="160">tools</text>
+  <text class="t t-sm t-mid" x="220" y="180">tools</text>
+  <text class="t t-sm t-mid" x="220" y="200">tools</text>
+  <text class="t t-sm t-mid" x="378" y="150">tools</text>
+  <text class="t t-sm t-mid" x="378" y="170">tools</text>
+  <text class="t t-sm t-mid" x="378" y="190">tools</text>
+  <text class="t t-sm t-mid" x="300" y="268">contexts stay here</text>
+  <text class="t t-sm t-mid" x="141" y="272">report</text>
+  <path class="arrow-accent" d="M220 252 V280 H66"/>
+  <text class="t t-sm" x="72" y="306">report</text>
+  <path class="arrow-accent" d="M378 232 V314 H66"/>
+  <rect class="fill-accent" x="57" y="276" width="10" height="44"/>
+</svg>

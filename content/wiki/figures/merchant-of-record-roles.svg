@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 262">
+  <title>The customer pays the merchant of record, which is the legal seller: it charges the sales tax or VAT, issues the receipt and answers refunds and chargebacks. It remits the tax to the tax authorities, keeps its fee and pays the rest out to the software company, which supplies the product.</title>
+  <rect class="box" x="58" y="2" width="140" height="34" rx="6"/>
+  <text class="t t-b t-mid" x="128" y="24">Customer</text>
+  <path class="arrow" d="M128 36 V58"/>
+  <text class="t t-sm" x="134" y="52">pays price + tax</text>
+  <rect class="box-accent" x="4" y="62" width="248" height="80" rx="8"/>
+  <text class="t t-b t-mid" x="128" y="84">Merchant of record</text>
+  <text class="t t-sm t-mid" x="128" y="104">legal seller: tax, receipt,</text>
+  <text class="t t-sm t-mid" x="128" y="122">refunds, chargebacks</text>
+  <path class="arrow" d="M66 142 V176"/>
+  <path class="arrow" d="M190 142 V176"/>
+  <text class="t t-sm" x="72" y="164">tax</text>
+  <text class="t t-sm" x="196" y="164">payout</text>
+  <rect class="box" x="4" y="180" width="124" height="44" rx="6"/>
+  <text class="t t-mid" x="66" y="200">Tax</text>
+  <text class="t t-mid" x="66" y="217">authorities</text>
+  <rect class="box" x="134" y="180" width="118" height="44" rx="6"/>
+  <text class="t t-mid" x="193" y="200">Software</text>
+  <text class="t t-mid" x="193" y="217">company</text>
+  <text class="t t-sm t-mid" x="128" y="252">the fee stays with the reseller</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 250">
+  <title>Two tiers. Upper tier, small and fast: the context window of one request, which is lost when the request ends. Lower tier, large and slow: storage that the application controls, such as memory files, a database or logs, which persists across sessions. Notes are written down from the window and read back up into a later window.</title>
+  <rect class="box-accent" x="4" y="4" width="248" height="76" rx="8"/>
+  <text class="t t-b t-mid" x="128" y="28">context window</text>
+  <text class="t t-sm t-mid" x="128" y="48">one request; small, fast</text>
+  <text class="t t-sm t-mid" x="128" y="66">gone when it ends</text>
+  <path class="arrow" d="M84 80 V150"/>
+  <path class="arrow-accent" d="M172 152 V84"/>
+  <text class="t t-sm t-end" x="78" y="120">write</text>
+  <text class="t t-sm" x="178" y="120">read</text>
+  <rect class="box" x="4" y="154" width="248" height="76" rx="8"/>
+  <text class="t t-b t-mid" x="128" y="178">storage</text>
+  <text class="t t-sm t-mid" x="128" y="198">files, database, logs</text>
+  <text class="t t-sm t-mid" x="128" y="216">kept across sessions</text>
+  <text class="t t-sm t-mid" x="128" y="246">the application controls it</text>
+</svg>
