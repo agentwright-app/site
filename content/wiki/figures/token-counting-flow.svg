@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300">
+  <title>Sequence between an application, the count_tokens endpoint and the Messages API. 1: the application sends the request body without max_tokens to count_tokens. 2: it receives input_tokens. The application checks the number against the user's budget and the context window. 3: it sends the real request with max_tokens to the Messages API. 4: the response comes back with content and a usage object.</title>
+  <rect class="box" x="4" y="1" width="120" height="36" rx="6"/>
+  <rect class="box-accent" x="160" y="1" width="120" height="36" rx="6"/>
+  <rect class="box" x="316" y="1" width="120" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="64" y="24">Application</text>
+  <text class="t t-code t-mid" x="220" y="24">count_tokens</text>
+  <text class="t t-b t-mid" x="376" y="24">Messages API</text>
+  <path class="line dashed" d="M64 37 V292 M220 37 V292 M376 37 V292"/>
+  <text class="t t-sm t-mid" x="142" y="66">1. body, no max_tokens</text>
+  <path class="arrow" d="M64 74 H216"/>
+  <text class="t t-sm t-mid" x="142" y="102">2. input_tokens</text>
+  <path class="arrow dashed" d="M220 110 H68"/>
+  <rect class="box" x="8" y="126" width="196" height="44" rx="6"/>
+  <text class="t t-sm" x="18" y="144">within budget?</text>
+  <text class="t t-sm" x="18" y="161">input + max_tokens ≤ window?</text>
+  <text class="t t-sm t-mid" x="142" y="185">3. request</text>
+  <text class="t t-sm t-mid" x="142" y="200">with max_tokens</text>
+  <path class="arrow-accent" d="M64 208 H372"/>
+  <text class="t t-sm t-mid" x="298" y="244">4. content + usage</text>
+  <path class="arrow dashed" d="M376 252 H68"/>
+  <text class="t t-sm" x="232" y="102">free, own</text>
+  <text class="t t-sm" x="232" y="118">rate limit</text>
+</svg>

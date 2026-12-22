@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 236">
+  <title>Two request bodies go into the count_tokens endpoint and each comes back as one number of input tokens: 14 for a system prompt and a short message, 403 for a one-line question with one tool definition. The model is not run.</title>
+  <rect class="box" x="4" y="4" width="248" height="52" rx="6"/>
+  <text class="t t-sm" x="14" y="24">system + "Hello, Claude"</text>
+  <text class="t t-sm" x="14" y="44">question + 1 tool definition</text>
+  <path class="arrow" d="M128 56 V82"/>
+  <rect class="box-accent" x="30" y="86" width="196" height="44" rx="6"/>
+  <text class="t t-code t-mid" x="128" y="105">POST /v1/messages/</text>
+  <text class="t t-code t-mid" x="128" y="122">count_tokens</text>
+  <path class="arrow" d="M128 130 V156"/>
+  <rect class="box" x="4" y="160" width="120" height="44" rx="6"/>
+  <rect class="box" x="132" y="160" width="120" height="44" rx="6"/>
+  <text class="t t-b t-mid" x="64" y="181">14</text>
+  <text class="t t-sm t-mid" x="64" y="197">input_tokens</text>
+  <text class="t t-b t-mid" x="192" y="181">403</text>
+  <text class="t t-sm t-mid" x="192" y="197">input_tokens</text>
+  <text class="t t-sm t-mid" x="128" y="228">free; no output, model not run</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 214">
+  <title>Three prompts side by side as rows. Zero-shot: the task description and the new input. One-shot: the description, one demonstration and the new input. Few-shot: the description, three demonstrations and the new input. In each the model writes the answer after the input; its weights do not change.</title>
+  <text class="t t-sm" x="4" y="16">zero-shot</text>
+  <rect class="box" x="4" y="24" width="56" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="32" y="44">task</text>
+  <rect class="box-accent" x="200" y="24" width="52" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="226" y="44">input</text>
+  <text class="t t-sm" x="4" y="80">one-shot</text>
+  <rect class="box" x="4" y="88" width="56" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="32" y="108">task</text>
+  <rect class="fill-soft stroke-strong" x="66" y="88" width="40" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="86" y="108">ex</text>
+  <rect class="box-accent" x="200" y="88" width="52" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="226" y="108">input</text>
+  <text class="t t-sm" x="4" y="144">few-shot</text>
+  <rect class="box" x="4" y="152" width="56" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="32" y="172">task</text>
+  <rect class="fill-soft stroke-strong" x="66" y="152" width="40" height="30" rx="4"/>
+  <rect class="fill-soft stroke-strong" x="110" y="152" width="40" height="30" rx="4"/>
+  <rect class="fill-soft stroke-strong" x="154" y="152" width="40" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="86" y="172">ex</text>
+  <text class="t t-sm t-mid" x="130" y="172">ex</text>
+  <text class="t t-sm t-mid" x="174" y="172">ex</text>
+  <rect class="box-accent" x="200" y="152" width="52" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="226" y="172">input</text>
+  <text class="t t-sm t-mid" x="128" y="206">answer follows the input</text>
+</svg>

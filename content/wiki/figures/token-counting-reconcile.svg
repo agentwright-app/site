@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 214">
+  <title>Two bars of the same length. The upper bar is the estimate from count_tokens, 403 tokens. The lower bar is the usage of the real response, split into input_tokens 12, cache_creation_input_tokens 395 and cache_read_input_tokens 0, which add up to 407. Reading only input_tokens would compare 12 with 403.</title>
+  <text class="t t-sm" x="4" y="16">before: count_tokens</text>
+  <rect class="box-accent" x="4" y="24" width="396" height="34" rx="4"/>
+  <text class="t t-code t-mid" x="202" y="46">input_tokens 403</text>
+  <text class="t t-sm" x="4" y="90">after: usage of the response</text>
+  <rect class="box" x="4" y="98" width="40" height="34" rx="4"/>
+  <rect class="fill-soft stroke-strong" x="44" y="98" width="356" height="34" rx="4"/>
+  <text class="t t-code t-mid" x="24" y="120">12</text>
+  <text class="t t-code t-mid" x="222" y="120">cache_creation 395</text>
+  <text class="t t-sm" x="404" y="120">+ 0</text>
+  <path class="line" d="M24 136 V150"/>
+  <text class="t t-sm" x="4" y="166">input_tokens alone: 12</text>
+  <path class="line dashed" d="M4 180 H400"/>
+  <text class="t t-sm" x="4" y="200">input + cache_creation + cache_read = 407 ≈ 403</text>
+</svg>

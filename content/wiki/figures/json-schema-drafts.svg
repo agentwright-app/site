@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 300">
+  <title>A vertical timeline of JSON Schema drafts: Draft 4 in January 2013, Draft 6 in April 2017, Draft 7 in March 2018, Draft 2019-09 in September 2019, from which drafts are named by date, and Draft 2020-12, whose current documents were published in June 2022.</title>
+  <path class="line" d="M96 12 V280"/>
+  <text class="t t-sm t-end" x="84" y="30">Jan 2013</text>
+  <circle class="fill-ink" cx="96" cy="26" r="5"/>
+  <text class="t t-b" x="112" y="31">Draft 4</text>
+  <text class="t t-sm t-end" x="84" y="86">Apr 2017</text>
+  <circle class="fill-ink" cx="96" cy="82" r="5"/>
+  <text class="t t-b" x="112" y="87">Draft 6</text>
+  <text class="t t-sm t-end" x="84" y="136">Mar 2018</text>
+  <circle class="fill-ink" cx="96" cy="132" r="5"/>
+  <text class="t t-b" x="112" y="137">Draft 7</text>
+  <text class="t t-sm" x="112" y="154">last numbered draft</text>
+  <path class="line dashed" d="M4 172 H336"/>
+  <text class="t t-sm t-end" x="84" y="200">Sep 2019</text>
+  <circle class="accent" cx="96" cy="196" r="5"/>
+  <text class="t t-b" x="112" y="201">2019-09</text>
+  <text class="t t-sm" x="112" y="218">names become dates</text>
+  <text class="t t-sm t-end" x="84" y="256">Jun 2022</text>
+  <circle class="accent" cx="96" cy="252" r="5"/>
+  <text class="t t-b" x="112" y="257">2020-12</text>
+  <text class="t t-sm" x="112" y="274">current documents; latest</text>
+  <text class="t t-sm" x="112" y="290">meta-schema</text>
+</svg>

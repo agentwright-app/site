@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 262">
+  <title>Two nested regions. The outer region is JSON Schema 2020-12. The inner region is the subset accepted by Claude's structured outputs: basic types, enum and const, anyOf and allOf, $ref and $defs, required, and additionalProperties false. Outside the subset but inside the specification: oneOf, not, minimum, maximum and multipleOf, recursive references, and additionalProperties with a schema.</title>
+  <rect class="box" x="4" y="4" width="432" height="252" rx="10"/>
+  <text class="t t-b" x="18" y="28">JSON Schema 2020-12</text>
+  <rect class="box-accent" x="18" y="42" width="236" height="198" rx="8"/>
+  <text class="t t-b" x="32" y="66">structured outputs subset</text>
+  <text class="t t-code" x="32" y="94">type, enum, const</text>
+  <text class="t t-code" x="32" y="118">anyOf, allOf</text>
+  <text class="t t-code" x="32" y="142">$ref, $defs</text>
+  <text class="t t-code" x="32" y="166">required</text>
+  <text class="t t-code" x="32" y="190">additionalProperties:</text>
+  <text class="t t-code" x="32" y="210">  false (mandatory)</text>
+  <text class="t t-sm" x="268" y="66">rejected (400):</text>
+  <text class="t t-code" x="268" y="94">oneOf, not</text>
+  <text class="t t-code" x="268" y="118">minimum</text>
+  <text class="t t-code" x="268" y="142">maximum</text>
+  <text class="t t-code" x="268" y="166">multipleOf</text>
+  <text class="t t-sm" x="268" y="190">recursive $ref</text>
+  <text class="t t-sm" x="268" y="214">additionalProperties</text>
+  <text class="t t-sm" x="268" y="230">with a schema</text>
+</svg>

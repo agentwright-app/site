@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330">
+  <title>Sequence between the user, Claude and the application's memory storage. 1: the user asks for help with a ticket. 2: Claude calls the memory tool with view on /memories. 3: the application returns the directory listing. 4: Claude calls view on a guidelines file. 5: the application returns the file with line numbers. 6: Claude answers the user using the stored guidelines.</title>
+  <rect class="box" x="2" y="1" width="120" height="36" rx="6"/>
+  <rect class="box-accent" x="160" y="1" width="120" height="36" rx="6"/>
+  <rect class="box" x="318" y="1" width="120" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="62" y="24">User</text>
+  <text class="t t-b t-mid" x="220" y="24">Claude</text>
+  <text class="t t-b t-mid" x="378" y="24">Application</text>
+  <path class="line dashed" d="M62 37 V324 M220 37 V324 M378 37 V324"/>
+  <text class="t t-sm t-mid" x="141" y="66">1. help with ticket</text>
+  <path class="arrow" d="M62 74 H216"/>
+  <text class="t t-code t-mid" x="299" y="110">2. view /memories</text>
+  <path class="arrow-accent" d="M220 118 H374"/>
+  <text class="t t-sm t-mid" x="299" y="150">3. listing</text>
+  <path class="arrow dashed" d="M378 158 H224"/>
+  <text class="t t-code t-mid" x="299" y="190">4. view guide.xml</text>
+  <path class="arrow-accent" d="M220 198 H374"/>
+  <text class="t t-sm t-mid" x="299" y="230">5. numbered lines</text>
+  <path class="arrow dashed" d="M378 238 H224"/>
+  <text class="t t-sm t-mid" x="141" y="276">6. answer</text>
+  <path class="arrow dashed" d="M220 284 H66"/>
+  <rect class="fill-accent" x="373" y="118" width="10" height="120"/>
+</svg>

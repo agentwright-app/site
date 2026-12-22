@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 270">
+  <title>Three properties of a set of demonstrations and the risk attached to each. Balance: when one label dominates, answers lean towards it. Order: the labels nearest the end of the prompt pull answers towards them. Format: the model takes over the format and the label space of the examples, whether or not the labels are right.</title>
+  <rect class="box" x="4" y="4" width="332" height="76" rx="8"/>
+  <text class="t t-b" x="16" y="28">Balance</text>
+  <rect class="accent" x="120" y="16" width="90" height="16" rx="2"/>
+  <rect class="fill-ink" x="214" y="16" width="30" height="16" rx="2"/>
+  <rect class="muted" x="248" y="16" width="30" height="16" rx="2"/>
+  <text class="t t-sm" x="16" y="56">a majority label pulls answers</text>
+  <text class="t t-sm" x="16" y="72">towards itself</text>
+  <rect class="box" x="4" y="92" width="332" height="76" rx="8"/>
+  <text class="t t-b" x="16" y="116">Order</text>
+  <rect class="muted" x="120" y="104" width="30" height="16" rx="2"/>
+  <rect class="fill-ink" x="154" y="104" width="30" height="16" rx="2"/>
+  <rect class="accent" x="188" y="104" width="30" height="16" rx="2"/>
+  <rect class="accent" x="222" y="104" width="30" height="16" rx="2"/>
+  <text class="t t-sm" x="258" y="117">← end</text>
+  <text class="t t-sm" x="16" y="144">labels near the end of the prompt</text>
+  <text class="t t-sm" x="16" y="160">are favoured</text>
+  <rect class="box" x="4" y="180" width="332" height="84" rx="8"/>
+  <text class="t t-b" x="16" y="204">Format</text>
+  <text class="t t-code" x="120" y="204">&lt;label&gt;…&lt;/label&gt;</text>
+  <text class="t t-sm" x="16" y="232">label space, input style and format</text>
+  <text class="t t-sm" x="16" y="248">carry over, even with random labels</text>
+</svg>

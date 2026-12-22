@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300">
+  <title>Sequence between the cardholder, the card issuer and network, the merchant of record and the software company. 1: the cardholder disputes a charge with the issuer. 2: the issuer files the dispute on the network; the payment is reversed and fees are charged to the merchant side. 3: the merchant of record answers with evidence, or refunds. 4: it deducts the amount and its dispute fee from the software company's next payout.</title>
+  <rect class="box" x="2" y="1" width="100" height="36" rx="6"/>
+  <rect class="box" x="114" y="1" width="100" height="36" rx="6"/>
+  <rect class="box-accent" x="226" y="1" width="100" height="36" rx="6"/>
+  <rect class="box" x="338" y="1" width="100" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="52" y="24">Cardholder</text>
+  <text class="t t-b t-mid" x="164" y="24">Issuer</text>
+  <text class="t t-b t-mid" x="276" y="24">MoR</text>
+  <text class="t t-b t-mid" x="388" y="24">Seller</text>
+  <path class="line dashed" d="M52 37 V294 M164 37 V294 M276 37 V294 M388 37 V294"/>
+  <text class="t t-sm t-mid" x="108" y="66">1. dispute</text>
+  <path class="arrow" d="M52 74 H160"/>
+  <text class="t t-sm t-mid" x="220" y="104">2. reversed</text>
+  <text class="t t-sm t-mid" x="220" y="120">+ fees</text>
+  <path class="arrow-accent" d="M164 128 H272"/>
+  <text class="t t-sm t-mid" x="220" y="160">3. evidence</text>
+  <path class="arrow dashed" d="M276 168 H168"/>
+  <text class="t t-sm t-mid" x="332" y="206">4. amount +</text>
+  <text class="t t-sm t-mid" x="332" y="222">dispute fee</text>
+  <path class="arrow" d="M276 230 H384"/>
+  <text class="t t-sm t-end" x="380" y="262">next payout</text>
+  <text class="t t-sm t-end" x="380" y="278">is smaller</text>
+</svg>

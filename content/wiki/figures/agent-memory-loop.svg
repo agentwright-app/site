@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Two sessions and the storage between them. In session 1, the context window holds the system prompt, the conversation and a note the agent decides to keep; the note is written to storage. Session 1 ends and its context is gone. In session 2, a new context window starts with the system prompt and the new request, and the note is read back from storage into it.</title>
+  <rect class="box" x="4" y="4" width="180" height="168" rx="8"/>
+  <text class="t t-b" x="16" y="26">session 1</text>
+  <rect class="fill-soft stroke" x="16" y="38" width="156" height="28" rx="4"/>
+  <text class="t t-sm" x="26" y="57">system prompt</text>
+  <rect class="fill-soft stroke" x="16" y="72" width="156" height="28" rx="4"/>
+  <text class="t t-sm" x="26" y="91">conversation</text>
+  <rect class="box-accent" x="16" y="106" width="156" height="28" rx="4"/>
+  <text class="t t-sm" x="26" y="125">note: prefers EUR</text>
+  <text class="t t-sm" x="16" y="160">context discarded</text>
+  <rect class="box" x="216" y="4" width="180" height="168" rx="8"/>
+  <text class="t t-b" x="228" y="26">session 2</text>
+  <rect class="fill-soft stroke" x="228" y="38" width="156" height="28" rx="4"/>
+  <text class="t t-sm" x="238" y="57">system prompt</text>
+  <rect class="box-accent" x="228" y="72" width="156" height="28" rx="4"/>
+  <text class="t t-sm" x="238" y="91">note: prefers EUR</text>
+  <rect class="fill-soft stroke" x="228" y="106" width="156" height="28" rx="4"/>
+  <text class="t t-sm" x="238" y="125">new request</text>
+  <rect class="box" x="104" y="226" width="192" height="50" rx="8"/>
+  <text class="t t-b t-mid" x="200" y="248">storage</text>
+  <text class="t t-code t-mid" x="200" y="266">/memories/prefs.md</text>
+  <path class="arrow" d="M150 134 V222"/>
+  <path class="arrow-accent" d="M250 226 V176"/>
+  <text class="t t-sm" x="156" y="204">write</text>
+  <text class="t t-sm" x="256" y="204">read</text>
+</svg>

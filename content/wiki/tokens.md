@@ -5,7 +5,7 @@ summary: Tokens are the units into which a language model's tokenizer splits tex
 kind: term
 ring: 2
 category: Language models
-aliases: [tokenizer, tokenizers, tokenization, tokenisation, token count, token counts, token counting]
+aliases: [tokenizer, tokenizers, tokenization, tokenisation, token count, token counts]
 related: [context-window, prompt-caching, usage-metering, system-prompt, large-language-model]
 figure: tokens-split.svg
 figure_caption: A tokenizer turns text into a sequence of vocabulary pieces.

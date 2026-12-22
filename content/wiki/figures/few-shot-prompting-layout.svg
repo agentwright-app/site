@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 366">
+  <title>A prompt from top to bottom. The instruction names the labels billing, bug and feature. An examples block holds three example elements, each with a ticket and its label. The new ticket follows in the user message, and the model's answer, a single label, comes after it.</title>
+  <rect class="box" x="4" y="4" width="332" height="44" rx="6"/>
+  <text class="t t-sm" x="14" y="22">instruction</text>
+  <text class="t t-sm" x="14" y="39">labels: billing, bug, feature</text>
+  <rect class="box-accent" x="4" y="58" width="332" height="200" rx="6"/>
+  <text class="t t-code" x="14" y="78">&lt;examples&gt;</text>
+  <rect class="box" x="24" y="88" width="300" height="42" rx="4"/>
+  <text class="t t-code" x="34" y="106">&lt;ticket&gt; charged twice</text>
+  <text class="t t-code" x="34" y="123">&lt;label&gt; billing</text>
+  <rect class="box" x="24" y="136" width="300" height="42" rx="4"/>
+  <text class="t t-code" x="34" y="154">&lt;ticket&gt; export broken</text>
+  <text class="t t-code" x="34" y="171">&lt;label&gt; bug</text>
+  <rect class="box" x="24" y="184" width="300" height="42" rx="4"/>
+  <text class="t t-code" x="34" y="202">&lt;ticket&gt; add dark mode</text>
+  <text class="t t-code" x="34" y="219">&lt;label&gt; feature</text>
+  <text class="t t-sm" x="14" y="248">system prompt, same every request</text>
+  <rect class="box" x="4" y="268" width="332" height="40" rx="6"/>
+  <text class="t t-code" x="14" y="293">&lt;ticket&gt; card declined</text>
+  <text class="t t-sm t-end" x="328" y="293">user message</text>
+  <path class="arrow-accent" d="M170 308 V328"/>
+  <rect class="fill-soft stroke-strong dashed" x="110" y="332" width="120" height="30" rx="6"/>
+  <text class="t t-code t-mid" x="170" y="352">billing</text>
+</svg>

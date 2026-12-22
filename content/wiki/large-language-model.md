@@ -147,6 +147,6 @@ Always taking the most likely token gives the same sentence each time; a limit o
 |---|---|
 | June 2017 | "Attention Is All You Need" proposes the Transformer.[^2] |
 | January 2020 | "Scaling Laws for Neural Language Models" reports power-law relations between loss and size, data and compute.[^4] |
-| May 2020 | "Language Models are Few-Shot Learners" introduces GPT-3, 175 billion parameters, tested on tasks given only as a few examples in the prompt.[^3] |
+| May 2020 | "Language Models are Few-Shot Learners" introduces GPT-3, 175 billion parameters, tested on tasks given only as [[few-shot-prompting|a few examples in the prompt]].[^3] |
 | March 2022 | InstructGPT fine-tunes GPT-3 with demonstrations and RLHF to follow instructions.[^5] |
 | April 2022 | Anthropic publishes its RLHF work on helpful and harmless assistants.[^6] |

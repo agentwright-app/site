@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 238">
+  <title>Three columns. Direct merchant: the company is the seller and uses a payment processor. Sponsored merchant: the company is still the seller, and a payment facilitator contracts with the acquirer on its behalf. Merchant of record: a reseller is the seller and the company becomes its supplier. Brackets on top read: seller, the company (first two columns) and seller, the reseller (third). Below, tax, refunds and disputes fall to the company in the first two and to the reseller in the third.</title>
+  <path class="line dashed" d="M4 25 V19 H288 V25"/>
+  <path class="line dashed" d="M300 25 V19 H436 V25"/>
+  <text class="t t-sm t-mid" x="146" y="14">seller: the company</text>
+  <text class="t t-sm t-mid" x="368" y="14">seller: the reseller</text>
+  <rect class="box" x="4" y="28" width="136" height="44" rx="6"/>
+  <rect class="box" x="152" y="28" width="136" height="44" rx="6"/>
+  <rect class="box" x="300" y="28" width="136" height="44" rx="6"/>
+  <text class="t t-b t-mid" x="72" y="55">Direct</text>
+  <text class="t t-b t-mid" x="220" y="55">Sponsored</text>
+  <text class="t t-b t-mid" x="368" y="55">Reseller (MoR)</text>
+  <rect class="box-accent" x="4" y="84" width="136" height="40" rx="6"/>
+  <rect class="box-accent" x="152" y="84" width="136" height="40" rx="6"/>
+  <rect class="box" x="300" y="84" width="136" height="40" rx="6"/>
+  <text class="t t-mid" x="72" y="109">company sells</text>
+  <text class="t t-mid" x="220" y="109">company sells</text>
+  <text class="t t-mid" x="368" y="101">company supplies</text>
+  <text class="t t-sm t-mid" x="368" y="117">the reseller</text>
+  <path class="arrow" d="M72 124 V146"/>
+  <path class="arrow" d="M220 124 V146"/>
+  <path class="arrow" d="M368 124 V146"/>
+  <rect class="box" x="4" y="150" width="136" height="40" rx="6"/>
+  <rect class="box" x="152" y="150" width="136" height="40" rx="6"/>
+  <rect class="box-accent" x="300" y="150" width="136" height="40" rx="6"/>
+  <text class="t t-mid" x="72" y="175">processor</text>
+  <text class="t t-mid" x="220" y="175">facilitator</text>
+  <text class="t t-mid" x="368" y="175">reseller sells</text>
+  <text class="t t-sm t-mid" x="146" y="214">tax, refunds, disputes: the company</text>
+  <text class="t t-sm t-mid" x="368" y="214">all three: the reseller</text>
+  <text class="t t-sm t-mid" x="220" y="232">acquirer and card network behind every column</text>
+</svg>
