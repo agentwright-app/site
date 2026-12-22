@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude API Pricing Calculator: cost per request, per user and per month</title>
-<meta name="description" content="Free Claude API pricing calculator for Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5: enter tokens, requests and cache hit rate, get cost per request, per user and per month.">
+<meta name="description" content="Free Claude API pricing calculator for Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5: enter tokens, requests and cache hit rate, get cost per request, per user and per month.">
 <link rel="canonical" href="https://agentwright.app/tools/claude-api-cost-calculator/">
 <link rel="alternate" type="application/rss+xml" title="Agentwright blog" href="/feed.xml">
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Agentwright">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Claude API Cost Calculator">
-<meta property="og:description" content="Monthly, per-request and per-user cost for Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5, with prompt caching and Batch API. Official prices, shareable link.">
+<meta property="og:description" content="Monthly, per-request and per-user cost for Claude Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5, with prompt caching and Batch API. Official prices, shareable link.">
 <meta property="og:url" content="https://agentwright.app/tools/claude-api-cost-calculator/">
 <meta property="og:image" content="https://agentwright.app/og.png?v=3">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentwright.app/og.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Claude API Cost Calculator">
-<meta name="twitter:description" content="Monthly, per-request and per-user cost for Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5, with prompt caching and Batch API.">
+<meta name="twitter:description" content="Monthly, per-request and per-user cost for Claude Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5, with prompt caching and Batch API.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Claude API Cost Calculator","url":"https://agentwright.app/tools/claude-api-cost-calculator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Agentwright","url":"https://agentwright.app"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,7 +86,7 @@ footer a{color:inherit}
 <header><a class="logo" href="/">agentwright</a><nav><a href="/inside/">What's inside</a><a href="/#pricing">Pricing</a><a href="/docs/">Docs</a><a href="/tools/">Tools</a><a href="/wiki/">Wiki</a><a href="/blog/">Blog</a><a href="/faq/">FAQ</a></nav></header>
 <main>
 <h1>Claude API Cost Calculator</h1>
-<p class="lede">Estimate what a Claude-powered feature costs per month, per request and per user. Uses the official Claude API prices for Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5, including prompt caching and the Batch API discount. Change any input and the link updates, so you can share the result.</p>
+<p class="lede">Estimate what a Claude-powered feature costs per month, per request and per user. Uses the official Claude API prices for Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5, including prompt caching and the Batch API discount. Change any input and the link updates, so you can share the result.</p>
 
 <div class="layout">
 <form class="panel" id="f" onsubmit="return false">
@@ -124,7 +124,7 @@ footer a{color:inherit}
 <div class="panel" style="margin-top:20px">
 <h2>Same workload on each model</h2>
 <table><thead><tr><th>Model</th><th class="n">Monthly</th><th class="n">Per user</th><th class="n">Per request</th></tr></thead><tbody id="cmp"></tbody></table>
-<p class="note">Prices updated <strong id="updated"></strong> from the <a id="src" href="#" style="color:var(--link)">official pricing page</a>. Cache reads are billed at $0.20 (Fable 5.2 and Opus 5.5), $0.10 (Sonnet 5.5) and $0.01 (Haiku 5.5) per million tokens. Haiku 5.5 requests with a prompt over 100,000 tokens use the higher long-prompt tier automatically.</p>
+<p class="note">Prices updated <strong id="updated"></strong> from the <a id="src" href="#" style="color:var(--link)">official pricing page</a>. Cache reads are billed at $0.20 (Fable 5.2, Opus 5.6 and Opus 5.5), $0.10 (Sonnet 5.6 and Sonnet 5.5) and $0.01 (Haiku 5.5) per million tokens. Haiku 5.5 requests with a prompt over 100,000 tokens use the higher long-prompt tier automatically.</p>
 </div>
 </div>
 </div>
@@ -136,11 +136,11 @@ footer a{color:inherit}
 <h2>Current Claude API prices (USD per million tokens)</h2>
 <p>Each model also has its own page with worked examples: <a href="/pricing/claude/">Claude API pricing by model</a>.</p>
 <table id="priceTable"><thead><tr><th>Model</th><th class="n">Input</th><th class="n">Output</th><th class="n">Cache read</th><th class="n">Cache write (5m)</th><th class="n">Batch input</th><th class="n">Batch output</th></tr></thead><tbody></tbody></table>
-<p class="note">Haiku 5.5: prompts over 100,000 tokens are billed at $0.50 input / $2.50 output / $0.05 cache read. Prompt cache reads are 0.025× the input price on Fable 5.2, 0.05× on Opus 5.5 and Sonnet 5.5, and 0.1× on Haiku 5.5. The price table lives in <a href="pricing.json">pricing.json</a> and is checked against the official page on the date shown above.</p>
+<p class="note">Haiku 5.5: prompts over 100,000 tokens are billed at $0.50 input / $2.50 output / $0.05 cache read. Prompt cache reads are 0.025× the input price on Fable 5.2, 0.05× on Opus 5.6, Opus 5.5, Sonnet 5.6 and Sonnet 5.5, and 0.1× on Haiku 5.5. The price table lives in <a href="pricing.json">pricing.json</a> and is checked against the official page on the date shown above.</p>
 <h2>Three ways to lower the number</h2>
 <ul>
 <li><strong>Cache the prefix.</strong> Put the system prompt, tool definitions and long documents first, and the volatile question last. Cache reads cost 5–10% of the input price.</li>
-<li><strong>Route by task.</strong> Classification, extraction and short replies on Haiku 5.5; agentic coding and multi-step tool use on Sonnet 5.5; reserve Opus 5.5 for the work where quality visibly matters. Try the comparison table above with your real token counts.</li>
+<li><strong>Route by task.</strong> Classification, extraction and short replies on Haiku 5.5; agentic coding and multi-step tool use on Sonnet 5.6; reserve Opus 5.6 for the work where quality visibly matters. Try the comparison table above with your real token counts.</li>
 <li><strong>Batch what is not interactive.</strong> Nightly summaries, evals, backfills and reports can run through the Batch API at half price.</li>
 </ul>
 <p>To see actual per-user numbers instead of estimates, read <a href="/blog/meter-claude-api-costs-per-user-nextjs/">How to meter Claude API costs per user in a Next.js SaaS</a>. It walks through recording every call's token usage per user and converting it to dollars with the official per-token prices.</p>
@@ -154,7 +154,7 @@ footer a{color:inherit}
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var DEF = { model: "claude-sonnet-5-5", req: 100000, inp: 3000, out: 500, cache: 50, users: 1000, batch: 0 };
+  var DEF = { model: "claude-sonnet-5-6", req: 100000, inp: 3000, out: 500, cache: 50, users: 1000, batch: 0 };
   var ids = ["model", "req", "inp", "out", "cache", "users", "batch"];
   var P;
   try { P = JSON.parse($("pricing-data").textContent); } catch (e) { P = null; }

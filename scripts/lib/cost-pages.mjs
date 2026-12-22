@@ -179,7 +179,12 @@ export function buildCostPages({ page, esc, SITE, OUT, pricing, faqLd, crumbLd =
 
   // ---------- model-vs-model pages ----------
   const pairs = [];
-  for (let i = 0; i < models.length; i++) for (let j = i + 1; j < models.length; j++) pairs.push([models[i], models[j]]);
+  // A model that pricing.json marks `replacedBy` (same price as its successor) is only paired with models
+  // that replace nothing: no "Opus 5.6 vs Opus 5.5" page (identical prices) and no mixed-generation
+  // duplicates such as "Opus 5.6 vs Sonnet 5.5". Pages between older models stay, so their URLs keep working.
+  const replacing = new Set(models.map((m) => m.replacedBy).filter(Boolean));
+  const mixesGenerations = (a, b) => (a.replacedBy && replacing.has(b.id)) || (b.replacedBy && replacing.has(a.id));
+  for (let i = 0; i < models.length; i++) for (let j = i + 1; j < models.length; j++) if (!mixesGenerations(models[i], models[j])) pairs.push([models[i], models[j]]);
   for (const [a, b] of pairs) {
     // a is the more expensive model
     const ratioIn = a.input / b.input, ratioOut = a.output / b.output;
