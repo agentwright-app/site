@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300">
+  <title>A tree. Hallucination divides into factuality, meaning conflict with real-world facts, and faithfulness, meaning conflict with the input or with itself. Factuality has two kinds: factual contradiction and factual fabrication. Faithfulness has three: instruction, context and logical inconsistency.</title>
+  <rect class="box-accent" x="140" y="2" width="160" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="220" y="25">hallucination</text>
+  <path class="arrow" d="M180 38 V54 H107 V66"/>
+  <path class="arrow" d="M260 38 V54 H333 V66"/>
+  <rect class="box" x="4" y="70" width="206" height="52" rx="6"/>
+  <text class="t t-b t-mid" x="107" y="92">factuality</text>
+  <text class="t t-sm t-mid" x="107" y="110">against real-world facts</text>
+  <rect class="box" x="230" y="70" width="206" height="52" rx="6"/>
+  <text class="t t-b t-mid" x="333" y="92">faithfulness</text>
+  <text class="t t-sm t-mid" x="333" y="110">against input or itself</text>
+  <path class="line" d="M18 122 V210"/>
+  <path class="line" d="M18 156 H32"/>
+  <rect class="box" x="32" y="136" width="178" height="40" rx="6"/>
+  <text class="t t-sm t-mid" x="121" y="161">factual contradiction</text>
+  <path class="line" d="M18 210 H32"/>
+  <rect class="box" x="32" y="190" width="178" height="40" rx="6"/>
+  <text class="t t-sm t-mid" x="121" y="215">factual fabrication</text>
+  <path class="line" d="M244 122 V264"/>
+  <path class="line" d="M244 156 H258"/>
+  <rect class="box" x="258" y="136" width="178" height="40" rx="6"/>
+  <text class="t t-sm t-mid" x="347" y="161">instruction inconsistency</text>
+  <path class="line" d="M244 210 H258"/>
+  <rect class="box" x="258" y="190" width="178" height="40" rx="6"/>
+  <text class="t t-sm t-mid" x="347" y="215">context inconsistency</text>
+  <path class="line" d="M244 264 H258"/>
+  <rect class="box" x="258" y="244" width="178" height="40" rx="6"/>
+  <text class="t t-sm t-mid" x="347" y="269">logical inconsistency</text>
+</svg>

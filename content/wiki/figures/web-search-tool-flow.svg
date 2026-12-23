@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 292">
+  <title>Flow from top to bottom. A question arrives. Claude decides whether it needs current information. If yes, the API runs a web search and returns results, and Claude can search again. If no, or when it has enough, Claude writes the answer, with citations to the pages it used.</title>
+  <rect class="box" x="48" y="2" width="160" height="34" rx="6"/>
+  <text class="t t-b t-mid" x="128" y="24">question</text>
+  <path class="arrow" d="M128 36 V54"/>
+  <polygon class="box-accent" points="128,58 220,96 128,134 36,96"/>
+  <text class="t t-mid" x="128" y="101">search needed?</text>
+  <path class="arrow" d="M128 134 V162"/>
+  <text class="t t-sm" x="136" y="152">yes</text>
+  <rect class="box" x="28" y="166" width="200" height="50" rx="6"/>
+  <text class="t t-b t-mid" x="128" y="187">web search</text>
+  <text class="t t-sm t-mid" x="128" y="205">run by the API</text>
+  <path class="arrow" d="M28 191 H12 V96 H32"/>
+  <path class="arrow" d="M220 96 H244 V262 H212"/>
+  <text class="t t-sm t-mid" x="230" y="88">no</text>
+  <rect class="box" x="48" y="238" width="160" height="50" rx="6"/>
+  <text class="t t-b t-mid" x="128" y="259">answer</text>
+  <text class="t t-sm t-mid" x="128" y="277">with cited pages</text>
+  <text class="t t-sm" x="18" y="152">again</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 236">
+  <title>Two paths from search results to the context window. Basic search: every result goes into the context window. Dynamic filtering: code written by Claude filters the results first, and only the relevant parts go into the context window.</title>
+  <text class="t t-b" x="4" y="18">basic search</text>
+  <rect class="box" x="4" y="28" width="110" height="60" rx="6"/>
+  <text class="t t-mid" x="59" y="62">results</text>
+  <path class="arrow" d="M114 58 H302"/>
+  <text class="t t-sm t-mid" x="208" y="50">all of them</text>
+  <rect class="fill-soft stroke-strong" x="306" y="28" width="130" height="60" rx="6"/>
+  <text class="t t-sm t-mid" x="371" y="48">context window</text>
+  <rect class="accent" x="316" y="56" width="110" height="22" rx="2"/>
+  <text class="t t-b" x="4" y="136">dynamic filtering</text>
+  <rect class="box" x="4" y="146" width="110" height="60" rx="6"/>
+  <text class="t t-mid" x="59" y="180">results</text>
+  <path class="arrow" d="M114 176 H138"/>
+  <rect class="box-accent" x="142" y="146" width="130" height="60" rx="6"/>
+  <text class="t t-b t-mid" x="207" y="172">code filters</text>
+  <text class="t t-sm t-mid" x="207" y="191">written by Claude</text>
+  <path class="arrow" d="M272 176 H302"/>
+  <rect class="fill-soft stroke-strong" x="306" y="146" width="130" height="60" rx="6"/>
+  <text class="t t-sm t-mid" x="371" y="166">context window</text>
+  <rect class="accent" x="316" y="174" width="30" height="22" rx="2"/>
+  <text class="t t-sm t-mid" x="220" y="228">only filtered results reach the model</text>
+</svg>

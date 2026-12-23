@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290">
+  <title>Total price against usage up to 3 million tokens, with a first tier up to 1 million at 20 dollars per million and a second at 15. Graduated: a line that rises to 20 dollars at 1 million and then more slowly to 50 dollars at 3 million. Volume: the line rises to 20 dollars at 1 million, drops to 15 dollars just beyond it, and reaches 45 dollars at 3 million.</title>
+  <path class="line" d="M50 20 V230 H400"/>
+  <text class="t t-sm t-end" x="42" y="234">$0</text>
+  <path class="line" d="M46 230 H50"/>
+  <text class="t t-sm t-end" x="42" y="194">$10</text>
+  <path class="line" d="M46 190 H50"/>
+  <text class="t t-sm t-end" x="42" y="154">$20</text>
+  <path class="line" d="M46 150 H50"/>
+  <text class="t t-sm t-end" x="42" y="114">$30</text>
+  <path class="line" d="M46 110 H50"/>
+  <text class="t t-sm t-end" x="42" y="74">$40</text>
+  <path class="line" d="M46 70 H50"/>
+  <text class="t t-sm t-end" x="42" y="34">$50</text>
+  <path class="line" d="M46 30 H50"/>
+  <path class="line" d="M160 230 V235"/>
+  <text class="t t-sm t-mid" x="160" y="250">1M</text>
+  <path class="line" d="M270 230 V235"/>
+  <text class="t t-sm t-mid" x="270" y="250">2M</text>
+  <path class="line" d="M380 230 V235"/>
+  <text class="t t-sm t-mid" x="380" y="250">3M</text>
+  <text class="t t-sm t-mid" x="225" y="274">tokens used in the period</text>
+  <path class="stroke-strong no-fill" d="M50 230 L160 150 L380 30"/>
+  <path class="stroke-accent no-fill" d="M160 170 L380 50"/>
+  <path class="stroke-accent dashed no-fill" d="M160 150 V170"/>
+  <circle class="fill-ink" cx="160" cy="150" r="4"/>
+  <circle class="accent" cx="160" cy="170" r="4"/>
+  <text class="t t-b t-end" x="210" y="108">graduated</text>
+  <text class="t t-b" x="300" y="128">volume</text>
+  <text class="t t-sm" x="172" y="196">drops from $20 to $15</text>
+</svg>
