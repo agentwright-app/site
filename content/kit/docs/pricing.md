@@ -21,6 +21,8 @@ integer math. A row is never edited once usage points at it.
 id                                 model              min_prompt_tokens  effective_from
 claude-fable-5-2@2026-11-11        claude-fable-5-2   0                  2026-11-11
 claude-fable-5-1@2026-11-01        claude-fable-5-1   0                  2026-11-01
+claude-opus-5-6@2026-12-21         claude-opus-5-6    0                  2026-12-21
+claude-sonnet-5-6@2026-12-21       claude-sonnet-5-6  0                  2026-12-21
 claude-opus-5-5@2026-11-01         claude-opus-5-5    0                  2026-11-01
 claude-sonnet-5-5@2026-11-01       claude-sonnet-5-5  0                  2026-11-01
 claude-haiku-5-5@2026-11-01        claude-haiku-5-5   0                  2026-11-01
@@ -38,14 +40,17 @@ Rates per million tokens in the built-in catalog (cache write = 5-minute tier):
 |---|---|---|---|---|
 | `claude-fable-5-2` | $8 | $40 | $0.20 | $10 |
 | `claude-fable-5-1` | $10 | $50 | $0.25 | $12.50 |
+| `claude-opus-5-6` | $4 | $20 | $0.20 | $5 |
 | `claude-opus-5-5` | $4 | $20 | $0.20 | $5 |
+| `claude-sonnet-5-6` | $2 | $10 | $0.10 | $2.50 |
 | `claude-sonnet-5-5` | $2 | $10 | $0.10 | $2.50 |
 | `claude-haiku-5-5` (prompt up to 100,000 tokens) | $0.10 | $0.50 | $0.01 | $0.125 |
 | `claude-haiku-5-5` (prompt over 100,000 tokens) | $0.50 | $2.50 | $0.05 | $0.625 |
 
 The catalog lives in `BUILTIN_PRICES` in `lib/billing/pricing.ts`. Migration
 `0002_price_snapshots` inserts the rows that existed in 0.4.0, and `npm run db:seed`
-inserts any rows that are missing, such as `claude-fable-5-2` (added in 0.4.2). It never
+inserts any rows that are missing, such as `claude-fable-5-2` (added in 0.4.2) and
+`claude-opus-5-6` and `claude-sonnet-5-6` (added in 0.6.3). It never
 overwrites an existing id and warns if the code and the database disagree. The eval
 runner prices against `BUILTIN_PRICES` directly, without a database.
 
