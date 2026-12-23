@@ -12,7 +12,7 @@ figure_caption: A cache entry covers the request from its start up to a breakpoi
 sources:
   - title: Prompt caching - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
-    read: 2026-12-10
+    read: 2026-12-23
   - title: Pricing - Claude API Docs
     url: https://platform.claude.com/docs/en/about-claude/pricing
     read: 2026-12-10
@@ -22,7 +22,7 @@ sources:
   - title: Create a Message (response usage object) - Claude API Reference
     url: https://platform.claude.com/docs/en/api/messages/create
     read: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-23
 ---
 
 ## Overview
@@ -97,9 +97,12 @@ Some request settings are part of the cached prefix even though they are not tex
 |---|---|
 | Tool definitions (names, descriptions, parameters) | tools, system, messages |
 | Web search or citations toggled; speed setting changed | system, messages |
-| `tool_choice` changed | messages |
+| `tool_choice` changed (for example from `auto` to `any`) | messages |
 | Images added or removed anywhere | messages |
 | Thinking parameters changed | messages, and on some models tools and system too |
+| Effort level changed | possibly messages, and on some models tools and system too |
+
+The table lists what can be lost, not what every change costs. In a test on 22 December 2026, changing `tool_choice` from `auto` to `any` on Claude Haiku 5.5 rewrote the cached messages, while changing it from `auto` to `none` on Claude Haiku 5.5, Opus 5.5 and Opus 5.6 kept the whole cache.
 
 ## Common mistakes
 

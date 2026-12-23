@@ -28,7 +28,16 @@ sources:
   - title: "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (Wei and others, arXiv:2201.11903)"
     url: https://arxiv.org/abs/2201.11903
     read: 2026-12-15
-updated: 2026-12-18
+  - title: Thinking blocks (send thinking blocks back) - Claude API Docs
+    url: https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks
+    read: 2026-12-23
+  - title: Thinking with tool use - Claude API Docs
+    url: https://platform.claude.com/docs/en/build-with-claude/thinking/reference/tool-use
+    read: 2026-12-23
+  - title: Thinking context and caching - Claude API Docs
+    url: https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching
+    read: 2026-12-23
+updated: 2026-12-23
 publish: 2026-12-18
 ---
 
@@ -62,11 +71,11 @@ Each thinking block carries a `signature`, an encrypted copy of the full reasoni
 
 ### Tool use
 
-A tool-use loop counts as one assistant turn. When the application returns tool results, it must pass every thinking block from the assistant message back complete and unmodified; modified blocks are rejected with a 400 error.[^1] With adaptive thinking the model can also think between tool calls (*interleaved thinking*) without any header.[^1] Forced tool use (`tool_choice` of `any` or `tool`) does not work with manual mode, and on 15 December 2026 Claude Opus 5.5, Claude Sonnet 5.5 and several other models rejected it in any mode.[^1]
+A tool-use loop counts as one assistant turn. When the application returns tool results, it must pass every thinking block from the assistant message back complete and unmodified.[^1] The documentation states that editing, reordering or dropping part of a run of blocks returns a 400 error,[^7] and that dropping all of them loses the reasoning even when there is no error.[^8] Not every change is caught: in a test on 22 December 2026 with single thinking blocks, a changed or missing `signature` was rejected with a 400 error, but edited summary text beside an intact signature was accepted on Claude Opus 5.6, Sonnet 5.5 and Haiku 5.5. The application therefore has to preserve the blocks itself. With adaptive thinking the model can also think between tool calls (*interleaved thinking*) without any header.[^1] Forced tool use (`tool_choice` of `any` or `tool`) does not work with manual mode, and on 15 December 2026 Claude Opus 5.5, Claude Sonnet 5.5 and several other models rejected it in any mode.[^1]
 
 ### Cost, cache and context
 
-Changing the thinking mode, the budget or the top-level effort level between requests can invalidate prompt-cache breakpoints, because these settings are rendered into the prompt; the documentation advises keeping them stable for a conversation.[^1][^2] When thinking is active, the API also adds a system prompt of its own.[^2] Earlier turns' thinking blocks stay in the context window and are billed as input on newer models, and are stripped automatically on older ones.[^1]
+Changing the thinking mode, the budget or the top-level effort level between requests can invalidate prompt-cache breakpoints, because these settings are rendered into the prompt; the documentation advises keeping them stable for a conversation.[^1][^2] The effect of effort depends on the model: on Claude Opus 5, Sonnet 5 and Fable 5 and earlier models a change can lose the cached tools and system prompt as well as the messages, while on other models it can lose only the messages.[^9] When thinking is active, the API also adds a system prompt of its own.[^2] Earlier turns' thinking blocks stay in the context window and are billed as input on newer models, and are stripped automatically on older ones.[^1]
 
 ![A bar for one request's max_tokens: billed thinking tokens and billed answer tokens share it; underneath, what the response shows: an empty or summarized thinking block and the full answer](figure:extended-thinking-budget.svg "Thinking and answer share max_tokens; the bill counts all the reasoning, not what is shown.")
 

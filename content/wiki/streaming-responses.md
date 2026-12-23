@@ -12,7 +12,7 @@ figure_caption: An event is a few field lines ended by a blank line.
 sources:
   - title: Streaming messages - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/streaming
-    read: 2026-12-22
+    read: 2026-12-23
   - title: HTML Living Standard, section 9.2 Server-sent events - WHATWG
     url: https://html.spec.whatwg.org/multipage/server-sent-events.html
     read: 2026-12-22
@@ -25,7 +25,7 @@ sources:
   - title: API versions - Claude API Docs
     url: https://platform.claude.com/docs/en/api/versioning
     read: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 publish: 2026-12-16
 ---
 
@@ -50,7 +50,7 @@ The specification's own client, `EventSource`, accepts only a URL and a `withCre
 Every Claude stream follows the same order:[^1]
 
 1. `message_start`, with a message object whose `content` is empty;
-2. for each content block, a `content_block_start`, any number of `content_block_delta` events and a `content_block_stop`, all carrying the block's `index` in the final `content` array;
+2. for each content block, a `content_block_start`, any number of `content_block_delta` events and a `content_block_stop`, all carrying the block's `index` in the final `content` array (a tool call that is cut off can lack its `content_block_stop`, see below);
 3. one or more `message_delta` events with top-level changes, such as the [[stop-reason|stop reason]];
 4. a final `message_stop`.
 
@@ -67,7 +67,7 @@ Every Claude stream follows the same order:[^1]
 | `thinking_delta` | the `thinking` of a thinking block | append the string |
 | `signature_delta` | the thinking block's signature | store it; sent just before the block stops |
 
-The documentation lists these four on 22 December 2026.[^1] Tool input arrives as fragments of a JSON string, while the final `tool_use.input` is an object; by default the API buffers each key and value until it is complete and then emits it as several chunks.[^1] Some blocks, such as `redacted_thinking` and server-tool results, arrive whole with no deltas.[^1] On models later than Claude 5.5 the input of a strict tool call may arrive all at once at the end of the call, and its block can stay open with no `content_block_stop`; the documentation says to run tool calls only when the stop reason is `tool_use`.[^1]
+The documentation lists these four on 22 December 2026.[^1] Tool input arrives as fragments of a JSON string, while the final `tool_use.input` is an object; by default the API buffers each key and value until it is complete and then emits it as several chunks.[^1] Some blocks, such as `redacted_thinking` and server-tool results, arrive whole with no deltas.[^1] On models later than Claude 5.5 the input of a strict tool call may arrive all at once at the end of the call, and its block can stay open with no `content_block_stop`; the documentation says to run tool calls only when the stop reason is `tool_use`.[^1] An open block is not limited to that case: in a test on 22 December 2026, tool calls cut off by `max_tokens` ended without a `content_block_stop` on Claude Opus 5.5 and Sonnet 5.5 as well as on Opus 5.6 and Sonnet 5.6, and on the last two also without strict mode. A tool called without arguments may send only an empty `partial_json` string, in which case its input stays `{}`.
 
 ![Three input_json_delta fragments joined into one string, which becomes a valid JSON object only after content_block_stop, when it is parsed into the tool_use input](figure:streaming-tool-input.svg "Tool input is a string until its block closes.")
 
@@ -122,7 +122,8 @@ function accumulator() {
           break;
         }
         case "content_block_stop":
-          if (ev.index in partialJson) message.content[ev.index].input = JSON.parse(partialJson[ev.index]);
+          if (partialJson[ev.index])                     // empty for a tool called without arguments
+            message.content[ev.index].input = JSON.parse(partialJson[ev.index]);
           break;
         case "message_delta":
           Object.assign(message, ev.delta);
@@ -183,7 +184,7 @@ The first run feeds the stream in chunks of seven characters, so lines and JSON 
 ## Common mistakes
 
 - **Splitting on chunks instead of lines.** Network chunks can end in the middle of a line or of a JSON value; a parser has to buffer until a blank line.[^2]
-- **Parsing partial tool input early.** `partial_json` fragments are not valid JSON until the block ends.[^1]
+- **Parsing partial tool input early.** `partial_json` fragments are not valid JSON until the block ends.[^1] An empty string is not valid JSON either, so a call without arguments needs its own check.
 - **Adding up usage.** The counts in `message_delta` are cumulative.[^1]
 - **Checking only the HTTP status.** Errors can arrive as events after a 200.[^4]
 - **Failing on unknown events.** New event types can appear without a new API version.[^5]

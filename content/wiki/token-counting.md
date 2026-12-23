@@ -12,7 +12,7 @@ figure_caption: "One number comes back: the input tokens the request would use."
 sources:
   - title: Token counting - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/token-counting
-    read: 2026-12-22
+    read: 2026-12-23
   - title: Count tokens in a Message - Claude API Reference
     url: https://platform.claude.com/docs/en/api/messages/count_tokens
     read: 2026-12-22
@@ -21,7 +21,7 @@ sources:
     read: 2026-12-22
   - title: Context windows - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/context-windows
-    read: 2026-12-22
+    read: 2026-12-23
   - title: Claude Developer Platform release notes - Claude API Docs
     url: https://platform.claude.com/docs/en/release-notes/overview
     read: 2026-12-22
@@ -44,7 +44,7 @@ The endpoint is `POST /v1/messages/count_tokens`. It is free to use and has its 
 
 The request body is a Messages request without the generation settings: `model`, `messages`, and optionally `system`, `tools`, `tool_choice`, `thinking`, `output_config`, `cache_control` and `speed`. There is no `max_tokens`.[^2] The response holds a single field, `input_tokens`, described as the total across the messages, the system prompt and the tools.[^2]
 
-The guide's examples show the scale. A system prompt "You are a scientist" with the user message "Hello, Claude" counted 14 tokens on Claude Opus 5.6; a one-line question with a single small `get_weather` tool definition counted 403.[^1] Part of the difference is that, when `tools` is set, the API builds a special system prompt from the tool definitions, the tool configuration and the user's own system prompt.[^6]
+The guide's examples show the scale. For Claude Opus 5.6 it gives 14 tokens for the system prompt "You are a scientist" with the user message "Hello, Claude", and 403 for a one-line question with a single small `get_weather` tool definition.[^1] Published counts can drift from what the endpoint returns: the same two requests, sent to Claude Opus 5.6 on 22 December 2026, returned 22 and 400. Part of the gap between the two requests is that, when `tools` is set, the API builds a special system prompt from the tool definitions, the tool configuration and the user's own system prompt.[^6]
 
 ![Flow from top to bottom: the application builds a Messages request; it sends the same body without max_tokens to count_tokens and gets input_tokens; it checks budget and context window; then it sends the real request to the Messages API and records the usage figures from the response](figure:token-counting-flow.svg "Counting is a separate, free request; the real request reports its own usage.")
 
@@ -55,15 +55,18 @@ The guide's examples show the scale. A system prompt "You are a scientist" with 
 | system prompt, messages, client tool definitions | yes[^2] |
 | images and PDFs sent as base64 | yes[^1] |
 | images or documents with a `url` or `file` source | no: `invalid_request_error`[^1] |
-| server tools (web search, web fetch, code execution, tool search), except the advisor tool | no: `invalid_request_error`[^1] |
+| server tools (web search, web fetch, code execution, tool search), except the advisor tool | documented as no: `invalid_request_error`;[^1] accepted in a test (see below) |
+| the advisor tool | yes, for the first sampling call only[^1] |
 | the MCP connector | no: `invalid_request_error`[^1] |
 | thinking in the current assistant turn | yes[^1] |
 | thinking blocks of previous assistant turns | only on models that keep all prior turns[^1] |
 | the output the model will write | no; only input is counted[^2] |
 
+Server tools are a case where the documentation and the endpoint disagreed. In a test on 22 December 2026, count requests to Claude Opus 5.6 with web search, web fetch, code execution or tool search were accepted and returned counts that included the tool definitions; the MCP connector and `url` and `file` sources were refused as documented. Code that counts such requests should be ready for either result.
+
 For requests the endpoint refuses, the documentation points to the `usage` object of the real response instead.[^1] Token counting does not use prompt caching: `cache_control` may appear in the request, but caching happens only when a message is created.[^1]
 
-![Two columns. Counted: system prompt, messages, client tools, base64 images and PDFs, current thinking. Rejected with an error: server tools other than the advisor tool, the MCP connector, url and file sources. Below: the output is never part of the count](figure:token-counting-scope.svg "The count covers the request as sent, not the answer.")
+![Two columns. Counted: system prompt, messages, client tools, base64 images and PDFs, current thinking, and earlier thinking on some models. Rejected with an error: the MCP connector, and images or documents with a url or file source. Below them: server tools are documented as rejected but were accepted in a test; the output is never part of the count](figure:token-counting-scope.svg "The count covers the request as sent, not the answer.")
 
 ### An estimate, not a bill
 
@@ -75,15 +78,15 @@ After the request, `usage` splits the input into three fields. Total input is `i
 
 ### Context window checks
 
-The context window holds the whole request plus the output generated for it, including thinking.[^4] If the input alone exceeds the window, the API returns a 400 `invalid_request_error` ("prompt is too long"). On Claude 4.5 models and newer, a request whose input plus `max_tokens` exceeds the window is accepted, and generation that reaches the limit stops with `stop_reason: "model_context_window_exceeded"`; earlier models return a validation error instead, unless the request opts in to the new behaviour with a beta header.[^4] The guide recommends the token counting API for staying within these limits.[^4]
+The context window holds the whole request plus the output generated for it, including thinking.[^4] If the input alone exceeds the window, the API returns a 400 `invalid_request_error` ("prompt is too long"). On Claude 4.5 models and newer, a request whose input plus `max_tokens` exceeds the window is accepted, and generation that reaches the limit stops with `stop_reason: "model_context_window_exceeded"`; earlier models return a validation error instead, unless the request opts in to the new behaviour with a beta header.[^4] The guide recommends the token counting API for staying within these limits.[^4] That stop reason may not come exactly at the limit: in tests on 22 December 2026, Claude Haiku 4.5 (a 200,000-token window) accepted requests whose input plus `max_tokens` exceeded the window, and two answers ended normally with `end_turn` although input and output together came to slightly more than 200,000 tokens.
 
 ### Why counts differ between models
 
-Counts belong to a tokenizer, and the endpoint counts under the tokenizer of the `model` named in the request.[^1] As documented on 22 December 2026, Claude 4.7 and later models and Claude Mythos Preview use a newer tokenizer that produces roughly 30 percent more tokens for the same text than earlier models, with the exact increase depending on the content. Claude Fable 5.2, 5.1 and 5, and Claude Mythos 5.2, 5.1 and 5, share the tokenizer introduced with Claude Opus 4.7, so a prompt counts the same on all six.[^1] Usage and billing on these models follow that tokenizer, and the documentation advises recounting prompts with the model ID that will be used rather than reusing counts from an older model.[^1]
+Counts belong to a tokenizer, and the endpoint counts under the tokenizer of the `model` named in the request.[^1] As documented on 22 December 2026, Claude 4.7 and later models and Claude Mythos Preview use a newer tokenizer that produces roughly 30 percent more tokens for the same text than earlier models, with the exact increase depending on the content. Claude Fable 5.2, 5.1 and 5, and Claude Mythos 5.2, 5.1 and 5, share the tokenizer introduced with Claude Opus 4.7, and the documentation states that a prompt counts the same on all six.[^1] Small differences can remain: in a test on 22 December 2026, Claude Fable 5.2 and 5.1 gave equal counts, while Claude Fable 5 differed from them by one or two tokens. Usage and billing on these models follow that tokenizer, and the documentation advises recounting prompts with the model ID that will be used rather than reusing counts from an older model.[^1]
 
 ## Example
 
-The script below checks a request before it is sent and compares the estimate with the usage of the response. It runs offline: `countTokens` is a stub that returns the count the token counting guide shows for the same `get_weather` request (403), and the usage object is written in the documented shape rather than taken from a real response.[^1][^3] It was run with Node.js 22.
+The script below checks a request before it is sent and compares the estimate with the usage of the response. It runs offline: `countTokens` is a stub that returns the figure the token counting guide prints for the same `get_weather` request (403, not the 400 observed in the test above), and the usage object is written in the documented shape rather than taken from a real response.[^1][^3] It was run with Node.js 22.
 
 ```js
 // Stand-in for POST /v1/messages/count_tokens. The real endpoint takes the same body as a
@@ -144,7 +147,7 @@ The window of 1,000,000 tokens is the size the context window guide gives for mo
 - **Treating the count as exact.** It is an estimate and may differ slightly from the billed figure.[^1]
 - **Comparing with `input_tokens` only.** With prompt caching, the input is spread over three `usage` fields.[^3]
 - **Reusing counts across models.** Counts from a model before Claude Opus 4.7 understate the newer tokenizer's.[^1]
-- **Counting requests with server tools or URL sources.** These return an error; send files as base64, or use the response's `usage`.[^1]
+- **Counting requests with the MCP connector or URL sources.** These return an error; send files as base64, or use the response's `usage`. Server tools are documented to fail in the same way.[^1]
 - **Expecting cache effects.** Token counting ignores caching, so it cannot predict cache reads or writes.[^1]
 
 ## History
