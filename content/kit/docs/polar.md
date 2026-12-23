@@ -116,6 +116,7 @@ The kit looks at the **status** inside the event, not at the event's name:
 | `active`, `trialing` | The plan of the product (`POLAR_PRODUCT_<PLAN>`). |
 | `past_due` (a renewal payment failed, Polar is retrying) | `free`. The plan comes back when a retry succeeds. See "Failed payments". |
 | `paused` | `free` until the subscription resumes. |
+| `trial_ended` (a trial without a card ended and the customer has not added billing details) | `free`. The plan comes back when they add them in the customer portal and Polar charges them. |
 | `canceled`, `unpaid`, `incomplete_expired` | `free`. |
 | `incomplete`, or a status the kit does not know | Ignored. |
 

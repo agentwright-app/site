@@ -4,6 +4,32 @@ All notable changes to Agentwright Starter. Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.6.3] — 2026-12-22
+
+Price rows for Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6
+(`claude-sonnet-5-6`), released on 2026-12-21. Without a row the agent loop refuses these
+models with `MISSING_PRICE` before calling the API. Also: the Polar subscription status
+`trial_ended` now moves the user to `free`. No migration, no new dependency or environment
+variable.
+
+### Added
+- `BUILTIN_PRICES` rows `claude-opus-5-6@2026-12-21` ($4 input / $20 output / $0.20 cache
+  read / $5 cache write per million tokens) and `claude-sonnet-5-6@2026-12-21` ($2 / $10 /
+  $0.10 / $2.50), from the official pricing page, checked 2026-12-22. Both cost the same
+  as the 5.5 model they follow and have no long-context tier.
+
+### Fixed
+- Polar: a subscription in status `trial_ended` (a trial without a card ended and the
+  customer has not added billing details; Polar takes the benefits away) moved nobody to
+  `free`, because the kit ignored the status and the user kept the paid plan. It is now
+  recorded like `past_due` and `paused`: the user is on `free` until the customer adds the
+  details in the customer portal and the subscription is `active` again. Only an app that
+  sets a trial on its own Polar product sees this status.
+
+**Existing installs:** run `npm run db:seed` to add the two rows to `model_prices`, then
+set `AGENT_MODEL=claude-opus-5-6` or `claude-sonnet-5-6` if you want to switch. Nothing
+else changes: the default model stays `claude-sonnet-5-5`, and the 5.5 rows are kept.
+
 ## [0.6.2] — 2026-12-10
 
 Fixes the two defects that 0.6.1 documented for an app that moves from Lemon Squeezy to
