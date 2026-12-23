@@ -695,5 +695,134 @@
       "lib/billing/pricing.ts",
       "docs/pricing.md"
     ]
+  },
+  "cache-tool-results-across-users": {
+    "text": "Agentwright Starter runs every tool through one registry in lib/agent/tools.ts, which validates the input before run is called; that is where a scoped cache would go. It ships no tool cache.",
+    "files": [
+      "lib/agent/tools.ts",
+      "lib/agent/loop.ts"
+    ]
+  },
+  "overage-billing-soft-limits-ai-saas": {
+    "text": "Agentwright Starter checks the monthly token cap of the user's plan before every turn and refuses with CAP_REACHED unless the plan allows overage (overage_allowed in the plans table, set for the team plan in scripts/seed.ts). Its usage page warns at 90%. Charging for overage is not included.",
+    "files": [
+      "lib/billing/metering.ts",
+      "scripts/seed.ts",
+      "app/usage/page.tsx"
+    ]
+  },
+  "claude-outage-fallback-plan": {
+    "text": "Agentwright Starter makes every model call through runAgent in lib/agent/loop.ts with the SDK's default retries, and refuses any model without a price row before calling it (lib/billing/metering.ts), so a fallback model needs a row too.",
+    "files": [
+      "lib/agent/loop.ts",
+      "lib/billing/metering.ts",
+      "lib/billing/pricing.ts"
+    ]
+  },
+  "share-agent-conversations-public-links": {
+    "text": "Agentwright Starter stores each conversation per user as a JSON message history in the conversations table (lib/db/schema.ts), loaded only for the signed-in user in app/api/agent/route.ts. Sharing is not included.",
+    "files": [
+      "lib/db/schema.ts",
+      "app/api/agent/route.ts"
+    ]
+  },
+  "edit-regenerate-branching-conversations": {
+    "text": "Agentwright Starter stores a conversation as one JSON message history and saves each run's messages when the run ends (app/api/agent/route.ts), so history is a list. Edit, regenerate and a message tree are not included.",
+    "files": [
+      "app/api/agent/route.ts",
+      "lib/db/schema.ts",
+      "components/chat.tsx"
+    ]
+  },
+  "rich-ui-blocks-from-agent-tools": {
+    "text": "Agentwright Starter's agent route streams text, tool_call and tool_result events over SSE (app/api/agent/route.ts) to the chat component in components/chat.tsx. Display blocks would be one more event type on the same stream.",
+    "files": [
+      "app/api/agent/route.ts",
+      "components/chat.tsx"
+    ]
+  },
+  "admin-support-tools-ai-saas": {
+    "text": "Agentwright Starter has an admin page for licences (app/admin/licenses/page.tsx) protected by ADMIN_EMAILS (lib/auth/admin.ts), and a usage page per user (app/usage/page.tsx).",
+    "files": [
+      "app/admin/licenses/page.tsx",
+      "lib/auth/admin.ts",
+      "app/usage/page.tsx"
+    ]
+  },
+  "keep-secrets-away-from-agent-tools": {
+    "text": "Agentwright Starter's tools are server code registered with defineTool in lib/agent/tools.ts, so they read keys from the environment like any server module; its MCP clients in lib/agent/mcp.ts take their settings from MCP_SERVERS. Per-user connected accounts are not included.",
+    "files": [
+      "lib/agent/tools.ts",
+      "lib/agent/mcp.ts"
+    ]
+  },
+  "daily-cost-report-ai-saas-sql": {
+    "text": "Agentwright Starter writes one usage_events row per model call with input, output, cache-read and cache-write tokens and the cost in micro-USD (lib/db/schema.ts, lib/billing/metering.ts), which is all these queries need. The daily email is not included.",
+    "files": [
+      "lib/db/schema.ts",
+      "lib/billing/metering.ts"
+    ]
+  },
+  "screen-user-input-before-claude": {
+    "text": "Agentwright Starter validates the request body with zod and applies a per-plan rate limit before any model call (app/api/agent/route.ts, lib/ratelimit/index.ts), and turns the refusal stop reason into a clear error (AgentRefusedError in lib/agent/loop.ts).",
+    "files": [
+      "app/api/agent/route.ts",
+      "lib/ratelimit/index.ts",
+      "lib/agent/loop.ts"
+    ]
+  },
+  "api-keys-budgets-per-environment": {
+    "text": "Agentwright Starter reads its default model from AGENT_MODEL (lib/agent/loop.ts) and its keys from .env.local or .env, listed with comments in .env.example; npm run db:seed creates the plans and price rows, and its unit tests make no API calls.",
+    "files": [
+      ".env.example",
+      "lib/agent/loop.ts",
+      "scripts/seed.ts"
+    ]
+  },
+  "zero-downtime-migrations-drizzle-postgres": {
+    "text": "Agentwright Starter uses Drizzle with SQL migrations in drizzle/ (npm run db:generate, then npm run db:migrate), and its AGENTS.md tells coding agents never to edit an applied migration but to generate a new one.",
+    "files": [
+      "drizzle/0004_lemonsqueezy_subscriptions.sql",
+      "drizzle.config.ts",
+      "lib/db/schema.ts",
+      "AGENTS.md"
+    ]
+  },
+  "summarize-long-documents-claude-chunks": {
+    "text": "Agentwright Starter meters every model call made through runAgent (lib/agent/loop.ts, lib/billing/metering.ts) and has price rows for Haiku, Sonnet and Opus, so a pipeline that mixes models is metered per call. Document summaries are not included.",
+    "files": [
+      "lib/agent/loop.ts",
+      "lib/billing/metering.ts",
+      "lib/billing/pricing.ts"
+    ]
+  },
+  "slos-for-agent-endpoints": {
+    "text": "Agentwright Starter's agent route sends error events with a code (for example CAP_REACHED) and a done event at the end of each run (app/api/agent/route.ts), and lib/agent/loop.ts raises AgentRefusedError for refusals. Storing outcomes and alerting are not included.",
+    "files": [
+      "app/api/agent/route.ts",
+      "lib/agent/loop.ts"
+    ]
+  },
+  "tool-input-validation-errors-model-can-fix": {
+    "text": "Agentwright Starter's defineTool in lib/agent/tools.ts converts each zod schema to JSON Schema for Claude and parses the model's input with the same schema before run; lib/agent/loop.ts returns a thrown error to the model as an is_error tool result.",
+    "files": [
+      "lib/agent/tools.ts",
+      "lib/agent/loop.ts",
+      "tests/tools.test.ts"
+    ]
+  },
+  "free-trials-ai-saas-limits": {
+    "text": "Agentwright Starter maps Polar subscription statuses to plans in lib/billing/polar-events.ts; since 0.6.3 a subscription in status trial_ended moves the user to free until billing details are added. A dollar cap for trials is not included.",
+    "files": [
+      "lib/billing/polar-events.ts",
+      "lib/billing/polar.ts"
+    ]
+  },
+  "hosting-streaming-agent-routes": {
+    "text": "Agentwright Starter's agent route runs on the Node.js runtime with maxDuration = 300 (app/api/agent/route.ts), streams text/event-stream and passes the request's abort signal to the model call; docs/deploy.md covers hosting.",
+    "files": [
+      "app/api/agent/route.ts",
+      "docs/deploy.md"
+    ]
   }
 }

@@ -25,5 +25,13 @@
   {"slug": "tool-timeouts-slow-tools-agent-loop", "date": "2027-01-05", "tags": ["ai", "typescript", "llm", "performance"]},
   {"slug": "upgrade-ai-saas-nextjs-15-to-16", "date": "2027-01-08", "tags": ["nextjs", "typescript", "webdev", "react"]},
   {"slug": "magic-link-sign-in-authjs-resend", "date": "2027-01-10", "tags": ["nextjs", "authentication", "typescript", "webdev"]},
-  {"slug": "load-test-agent-endpoint-fake-claude", "date": "2027-01-12", "tags": ["ai", "performance", "testing", "nextjs"]}
+  {"slug": "load-test-agent-endpoint-fake-claude", "date": "2027-01-12", "tags": ["ai", "performance", "testing", "nextjs"]},
+  {"slug": "cache-tool-results-across-users", "date": "2027-01-15", "tags": ["ai", "typescript", "performance", "security"]},
+  {"slug": "postgres-row-level-security-multi-tenant-agent-saas", "date": "2027-01-17", "tags": ["postgres", "security", "saas", "ai"]},
+  {"slug": "edit-regenerate-branching-conversations", "date": "2027-01-19", "tags": ["ai", "postgres", "typescript", "nextjs"]},
+  {"slug": "keep-secrets-away-from-agent-tools", "date": "2027-01-22", "tags": ["ai", "security", "typescript", "llm"]},
+  {"slug": "find-most-expensive-users-sql", "date": "2027-01-24", "tags": ["postgres", "sql", "saas", "ai"]},
+  {"slug": "zero-downtime-migrations-drizzle-postgres", "date": "2027-01-26", "tags": ["postgres", "nextjs", "typescript", "devops"]},
+  {"slug": "tool-input-validation-errors-model-can-fix", "date": "2027-01-29", "tags": ["ai", "typescript", "llm", "zod"]},
+  {"slug": "per-user-spend-limits-in-dollars", "date": "2027-01-31", "tags": ["saas", "postgres", "ai", "typescript"]}
 ]

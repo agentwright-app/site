@@ -503,6 +503,108 @@
       "at": "2027-01-14T23:00:00+09:00",
       "text": "Changing prices in an AI product without breaking promises: versioned plans, what grandfathering covers, new prices for new signups only, notice with numbers and a date, and margin per plan version in SQL. Questions go in the comments on the post; we answer there.",
       "link": "https://agentwright.app/blog/grandfather-plans-price-change-ai-saas/"
+    },
+    {
+      "id": "b-toolcache-0115",
+      "at": "2027-01-15T23:00:00+09:00",
+      "text": "Caching agent tool results without leaking data: the scope in every cache key, tools that use a user's token, TTLs from how fast the source changes, and why errors and permission-based not-found results should not be cached. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/cache-tool-results-across-users/"
+    },
+    {
+      "id": "b-overage-0116",
+      "at": "2027-01-16T23:00:00+09:00",
+      "text": "When a paying customer hits the plan's cap: a hard stop done humanely, a cheaper model until the reset, overage billed per unit with a ceiling, or top-ups. Code for each, and limits in money shown as simple units. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/overage-billing-soft-limits-ai-saas/"
+    },
+    {
+      "id": "b-fallback-0117",
+      "at": "2027-01-17T23:00:00+09:00",
+      "text": "A fallback plan for API incidents in a Claude product: retries that stop in time, a fallback model order prepared in advance, a circuit breaker per model, honest messages, and requeueing background work. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/claude-outage-fallback-plan/"
+    },
+    {
+      "id": "b-share-0118",
+      "at": "2027-01-18T23:00:00+09:00",
+      "text": "Sharing an agent conversation by link: a frozen snapshot, unguessable ids, leaving out tool results and files, noindex by default, revoking links, and continuing a shared chat as your own. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/share-agent-conversations-public-links/"
+    },
+    {
+      "id": "b-branches-0119",
+      "at": "2027-01-19T23:00:00+09:00",
+      "text": "Edit and regenerate in an agent chat: messages as a tree with parent ids, the active path in one recursive query, whole tool runs as one unit, and what regenerating means for tools that already acted. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/edit-regenerate-branching-conversations/"
+    },
+    {
+      "id": "b-blocks-0120",
+      "at": "2027-01-20T23:00:00+09:00",
+      "text": "Tables, charts and cards in agent answers: tools that return a summary for the model and typed display blocks for the screen, streamed as their own events, so the numbers shown are exactly the tool's. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/rich-ui-blocks-from-agent-tools/"
+    },
+    {
+      "id": "b-admin-0121",
+      "at": "2027-01-21T23:00:00+09:00",
+      "text": "The small admin panel an AI product needs once support emails arrive: a user summary with billing webhooks, a run timeline, cost per conversation, expiring allowance grants, and resync from the billing provider. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/admin-support-tools-ai-saas/"
+    },
+    {
+      "id": "b-secrets-0122",
+      "at": "2027-01-22T23:00:00+09:00",
+      "text": "API keys and OAuth tokens in agent tools: injected by code so the model never sees them, encrypted per-user storage, minimal scopes, refresh inside the tool, and keeping secrets out of tool results and logs. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/keep-secrets-away-from-agent-tools/"
+    },
+    {
+      "id": "b-dailyemail-0123",
+      "at": "2027-01-23T23:00:00+09:00",
+      "text": "A daily cost and usage email for an AI product from five SQL queries: cost by model against last week and revenue, cost per active user, top users, cache read share, and errors and cap hits. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/daily-cost-report-ai-saas-sql/"
+    },
+    {
+      "id": "b-screening-0124",
+      "at": "2027-01-24T23:00:00+09:00",
+      "text": "Screening user input before it reaches Claude: size and file checks, repetition, a small classifier only for your own product rules, handling refusals, and refusing in a way that does not punish honest users. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/screen-user-input-before-claude/"
+    },
+    {
+      "id": "b-envkeys-0125",
+      "at": "2027-01-25T23:00:00+09:00",
+      "text": "Development, preview and production for an AI app: one API key and spend limit each, cheap default models outside production, previews with sign-in, their own database and sandbox billing. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/api-keys-budgets-per-environment/"
+    },
+    {
+      "id": "b-migrations-0126",
+      "at": "2027-01-26T23:00:00+09:00",
+      "text": "Database migrations without downtime for Next.js and Drizzle: expand and contract across releases, batched backfills, indexes built concurrently, lock timeouts, and the order of migrate and deploy. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/zero-downtime-migrations-drizzle-postgres/"
+    },
+    {
+      "id": "b-summaries-0127",
+      "at": "2027-01-27T23:00:00+09:00",
+      "text": "Summarizing long documents with Claude: when one request is fine, chunking on headings, parallel section summaries on a small model, combining with a stronger one, page references, and caching per version. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/summarize-long-documents-claude-chunks/"
+    },
+    {
+      "id": "b-slos-0128",
+      "at": "2027-01-28T23:00:00+09:00",
+      "text": "Service levels for a streaming agent endpoint: run outcomes instead of HTTP codes, time to first token, run success and completion, provider versus app errors, error budgets and burn-rate alerts. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/slos-for-agent-endpoints/"
+    },
+    {
+      "id": "b-validation-0129",
+      "at": "2027-01-29T23:00:00+09:00",
+      "text": "Tool input validation errors Claude can fix: strict zod schemas, messages that name the field and the allowed values, business-rule checks, limiting retries, and strict tool use where it helps. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/tool-input-validation-errors-model-can-fix/"
+    },
+    {
+      "id": "b-trials-0130",
+      "at": "2027-01-30T23:00:00+09:00",
+      "text": "Free trials for an AI product: limits by time and by model cost, card upfront or not, ending trials in the billing webhook handler, a first session that shows value, and cost per converted customer. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/free-trials-ai-saas-limits/"
+    },
+    {
+      "id": "b-hosting-0131",
+      "at": "2027-01-31T23:00:00+09:00",
+      "text": "Hosting a streaming agent route: maximum request duration, idle timeouts and heartbeats, buffering and compression, cold starts, paying for time spent waiting on the model, and moving long runs to a worker. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/hosting-streaming-agent-routes/"
     }
   ]
 }
