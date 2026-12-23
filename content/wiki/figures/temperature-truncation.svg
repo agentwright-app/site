@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 214">
+  <title>Bars for five candidate tokens at T = 1 with probabilities 65.7, 24.2, 8.9, 1.2 and 0.1 percent. A dashed line after the second token marks top_k = 2. A dashed line after the third marks top_p = 0.9, because the first three add up to more than 90 percent. Tokens to the right of a line are never drawn.</title>
+  <rect class="accent" x="20" y="58.3" width="56" height="111.7" rx="2"/>
+  <text class="t t-sm t-mid" x="48" y="190">blue</text>
+  <text class="t t-sm t-mid" x="48" y="52.3">65.7%</text>
+  <rect class="accent" x="104" y="128.9" width="56" height="41.1" rx="2"/>
+  <text class="t t-sm t-mid" x="132" y="190">clear</text>
+  <text class="t t-sm t-mid" x="132" y="122.9">24.2%</text>
+  <rect class="fill-ink" x="188" y="154.9" width="56" height="15.1" rx="2"/>
+  <text class="t t-sm t-mid" x="216" y="190">grey</text>
+  <text class="t t-sm t-mid" x="216" y="148.9">8.9%</text>
+  <rect class="fill-ink" x="272" y="168.0" width="56" height="2.0" rx="2"/>
+  <text class="t t-sm t-mid" x="300" y="190">falling</text>
+  <text class="t t-sm t-mid" x="300" y="162.0">1.2%</text>
+  <rect class="fill-ink" x="356" y="168.5" width="56" height="1.5" rx="2"/>
+  <text class="t t-sm t-mid" x="384" y="190">cheese</text>
+  <text class="t t-sm t-mid" x="384" y="162.5">0.1%</text>
+  <path class="line" d="M4 170 H436"/>
+  <path class="stroke-strong dashed no-fill" d="M174 52 V198"/>
+  <path class="stroke-strong dashed no-fill" d="M258 82 V198"/>
+  <text class="t t-sm t-mid" x="174" y="44">top_k = 2 stops here</text>
+  <text class="t t-sm" x="266" y="94">top_p = 0.9 stops here</text>
+</svg>

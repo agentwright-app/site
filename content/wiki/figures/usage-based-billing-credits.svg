@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 214">
+  <title>One customer uses 3 million tokens. The first 0.5 million are covered by included credits. The remaining 2.5 million are overage: 1 million at 20 dollars per million and 1.5 million at 15, together 42.50 dollars, which the cap limits to 40. With the 10 dollar base price the invoice is 50 dollars.</title>
+  <text class="t t-b" x="4" y="18">usage: 3.0M tokens</text>
+  <rect class="fill-soft stroke-strong" x="4" y="28" width="72" height="40" rx="4"/>
+  <rect class="box" x="76" y="28" width="144" height="40" rx="4"/>
+  <rect class="box" x="220" y="28" width="216" height="40" rx="4"/>
+  <text class="t t-mid" x="40" y="53">0.5M</text>
+  <text class="t t-mid" x="148" y="53">1.0M</text>
+  <text class="t t-mid" x="328" y="53">1.5M</text>
+  <text class="t t-sm" x="4" y="86">credits: $0</text>
+  <text class="t t-sm t-mid" x="148" y="86">$20 per 1M</text>
+  <text class="t t-sm t-mid" x="328" y="86">$15 per 1M</text>
+  <path class="line" d="M76 98 V104 H436 V98"/>
+  <text class="t t-sm t-mid" x="256" y="122">overage: $20.00 + $22.50 = $42.50</text>
+  <path class="arrow" d="M256 130 V148"/>
+  <rect class="box-accent" x="136" y="152" width="240" height="28" rx="4"/>
+  <text class="t t-mid" x="256" y="171">capped at $40.00</text>
+  <text class="t t-sm t-mid" x="256" y="204">+ $10.00 base = $50.00 on the invoice</text>
+</svg>

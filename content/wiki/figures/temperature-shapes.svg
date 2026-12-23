@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 318">
+  <title>The probabilities of four candidate tokens at three temperatures. At T = 0.5 the first token has 87 percent. At T = 1 it has 66 percent and the second 24. At T = 2 the four have 47, 28, 17 and 6 percent: a flatter distribution.</title>
+  <text class="t t-b" x="4" y="16">T = 0.5: sharper</text>
+  <text class="t t-sm t-end" x="50" y="35">blue</text>
+  <rect class="accent" x="56" y="24" width="138.6" height="14" rx="2"/>
+  <text class="t t-sm" x="200.6" y="35">87%</text>
+  <text class="t t-sm t-end" x="50" y="54">clear</text>
+  <rect class="fill-ink" x="56" y="43" width="18.8" height="14" rx="2"/>
+  <text class="t t-sm" x="80.8" y="54">12%</text>
+  <text class="t t-sm t-end" x="50" y="73">grey</text>
+  <rect class="fill-ink" x="56" y="62" width="2.5" height="14" rx="2"/>
+  <text class="t t-sm" x="64.5" y="73">2%</text>
+  <text class="t t-sm t-end" x="50" y="92">falling</text>
+  <rect class="fill-ink" x="56" y="81" width="1.5" height="14" rx="2"/>
+  <text class="t t-sm" x="63.5" y="92">0%</text>
+  <text class="t t-b" x="4" y="122">T = 1: as computed</text>
+  <text class="t t-sm t-end" x="50" y="141">blue</text>
+  <rect class="accent" x="56" y="130" width="105.1" height="14" rx="2"/>
+  <text class="t t-sm" x="167.1" y="141">66%</text>
+  <text class="t t-sm t-end" x="50" y="160">clear</text>
+  <rect class="fill-ink" x="56" y="149" width="38.7" height="14" rx="2"/>
+  <text class="t t-sm" x="100.7" y="160">24%</text>
+  <text class="t t-sm t-end" x="50" y="179">grey</text>
+  <rect class="fill-ink" x="56" y="168" width="14.2" height="14" rx="2"/>
+  <text class="t t-sm" x="76.2" y="179">9%</text>
+  <text class="t t-sm t-end" x="50" y="198">falling</text>
+  <rect class="fill-ink" x="56" y="187" width="1.9" height="14" rx="2"/>
+  <text class="t t-sm" x="63.9" y="198">1%</text>
+  <text class="t t-b" x="4" y="228">T = 2: flatter</text>
+  <text class="t t-sm t-end" x="50" y="247">blue</text>
+  <rect class="accent" x="56" y="236" width="74.8" height="14" rx="2"/>
+  <text class="t t-sm" x="136.8" y="247">47%</text>
+  <text class="t t-sm t-end" x="50" y="266">clear</text>
+  <rect class="fill-ink" x="56" y="255" width="45.3" height="14" rx="2"/>
+  <text class="t t-sm" x="107.3" y="266">28%</text>
+  <text class="t t-sm t-end" x="50" y="285">grey</text>
+  <rect class="fill-ink" x="56" y="274" width="27.5" height="14" rx="2"/>
+  <text class="t t-sm" x="89.5" y="285">17%</text>
+  <text class="t t-sm t-end" x="50" y="304">falling</text>
+  <rect class="fill-ink" x="56" y="293" width="10.1" height="14" rx="2"/>
+  <text class="t t-sm" x="72.1" y="304">6%</text>
+</svg>

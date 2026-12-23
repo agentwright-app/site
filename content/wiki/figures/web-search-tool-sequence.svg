@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330">
+  <title>Sequence between an application, the Claude API and web search. 1: the application sends one request with the web_search tool. 2: Claude issues a query. 3: results come back to Claude inside the API. The pair can repeat up to max_uses. 4: one response returns to the application with the query, the results and an answer with citations.</title>
+  <rect class="box" x="2" y="1" width="120" height="36" rx="6"/>
+  <rect class="box-accent" x="160" y="1" width="120" height="36" rx="6"/>
+  <rect class="box" x="318" y="1" width="120" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="62" y="24">Application</text>
+  <text class="t t-b t-mid" x="220" y="24">Claude API</text>
+  <text class="t t-b t-mid" x="378" y="24">Web search</text>
+  <path class="line dashed" d="M62 37 V322 M220 37 V322 M378 37 V322"/>
+  <text class="t t-sm t-mid" x="141" y="62">1. question + tool</text>
+  <path class="arrow" d="M62 70 H216"/>
+  <rect class="fill-soft stroke dashed" x="170" y="88" width="266" height="130" rx="8"/>
+  <text class="t t-sm" x="180" y="106">may repeat, up to max_uses</text>
+  <path class="line dashed" d="M220 116 V212 M378 116 V212"/>
+  <text class="t t-sm t-mid" x="299" y="134">2. query</text>
+  <path class="arrow-accent" d="M220 142 H374"/>
+  <text class="t t-sm t-mid" x="299" y="176">3. results</text>
+  <path class="arrow-accent dashed" d="M378 184 H224"/>
+  <text class="t t-sm t-mid" x="141" y="246">4. one response</text>
+  <path class="arrow dashed" d="M220 254 H66"/>
+  <rect class="box" x="4" y="268" width="206" height="50" rx="6"/>
+  <text class="t t-sm" x="14" y="289">server_tool_use, result,</text>
+  <text class="t t-sm" x="14" y="307">text with citations</text>
+</svg>

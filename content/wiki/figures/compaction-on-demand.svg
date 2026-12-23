@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 318">
+  <title>Sequence between an application and the Messages API. 1: the application sends its messages with compaction set to summarize. 2: the API returns one compaction block with stop_reason compaction and no reply. The application puts the block in place of the messages it sent. 3: the next request starts with the block, followed by the new user turn. 4: the API answers as usual.</title>
+  <rect class="box" x="10" y="1" width="140" height="36" rx="6"/>
+  <rect class="box-accent" x="290" y="1" width="140" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="80" y="24">Application</text>
+  <text class="t t-b t-mid" x="360" y="24">Messages API</text>
+  <path class="line dashed" d="M80 37 V312 M360 37 V312"/>
+  <text class="t t-sm t-mid" x="220" y="62">1. messages 1–8 + compaction</text>
+  <path class="arrow" d="M80 70 H356"/>
+  <text class="t t-sm t-mid" x="220" y="100">2. compaction block, no reply</text>
+  <path class="arrow-accent dashed" d="M360 108 H84"/>
+  <rect class="box" x="10" y="126" width="250" height="62" rx="6"/>
+  <text class="t t-b" x="22" y="146">swap in the history</text>
+  <text class="t t-sm" x="22" y="168">messages 1–8  →  block</text>
+  <text class="t t-sm t-mid" x="220" y="214">3. block, user message 9</text>
+  <path class="arrow" d="M80 222 H356"/>
+  <text class="t t-sm t-mid" x="220" y="262">4. ordinary reply</text>
+  <path class="arrow dashed" d="M360 270 H84"/>
+  <text class="t t-sm t-mid" x="220" y="300">every later request starts with the block</text>
+</svg>

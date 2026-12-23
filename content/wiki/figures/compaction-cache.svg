@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 234">
+  <title>Input tokens of three consecutive requests in a test, split into tokens read from the prompt cache and tokens written to it. Before clearing: 18,681 read, none written. The first request that clears tool results: 3,651 read and 4,032 written. The same request again: 7,683 read, none written.</title>
+  <text class="t t-b" x="4" y="18">before clearing</text>
+  <rect class="fill-ink" x="4" y="26" width="360.0" height="22" rx="2"/>
+  <text class="t t-sm" x="372.0" y="42">18,681</text>
+  <text class="t t-b" x="4" y="76">first request that clears</text>
+  <rect class="fill-ink" x="4" y="84" width="70.4" height="22" rx="2"/>
+  <rect class="accent" x="74.4" y="84" width="77.7" height="22" rx="2"/>
+  <text class="t t-sm" x="160.10000000000002" y="100">3,651 read + 4,032 written</text>
+  <text class="t t-b" x="4" y="134">the same request again</text>
+  <rect class="fill-ink" x="4" y="142" width="148.1" height="22" rx="2"/>
+  <text class="t t-sm" x="160.1" y="158">7,683 read</text>
+  <rect class="fill-ink" x="4" y="186" width="12" height="12" rx="2"/>
+  <text class="t t-sm" x="22" y="196">read from the cache</text>
+  <rect class="accent" x="170" y="186" width="12" height="12" rx="2"/>
+  <text class="t t-sm" x="188" y="196">written to the cache</text>
+  <text class="t t-sm" x="4" y="224">input tokens, tool result clearing on Claude Haiku 5.5</text>
+</svg>

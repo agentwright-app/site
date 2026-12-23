@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 284">
+  <title>A source text says that refunds are available within 30 days. Three statements in an answer are compared with it. Refunds within 30 days: supported. Refunds within 60 days: contradicts the source. Refunds arrive in 5 days: not in the source. The last two are hallucinations.</title>
+  <rect class="box" x="4" y="4" width="248" height="56" rx="6"/>
+  <text class="t t-sm" x="14" y="24">source</text>
+  <text class="t" x="14" y="46">Refunds within 30 days.</text>
+  <path class="arrow" d="M128 60 V82"/>
+  <rect class="box" x="4" y="86" width="248" height="56" rx="6"/>
+  <text class="t" x="14" y="109">“within 30 days”</text>
+  <text class="t t-sm" x="14" y="129">supported</text>
+  <rect class="box-accent" x="4" y="152" width="248" height="56" rx="6"/>
+  <text class="t" x="14" y="175">“within 60 days”</text>
+  <text class="t t-b" x="14" y="195">contradicts the source</text>
+  <rect class="box-accent" x="4" y="218" width="248" height="56" rx="6"/>
+  <text class="t" x="14" y="241">“paid out in 5 days”</text>
+  <text class="t t-b" x="14" y="261">not in the source</text>
+</svg>

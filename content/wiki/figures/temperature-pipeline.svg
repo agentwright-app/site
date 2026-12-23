@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 372">
+  <title>Steps for choosing one token, from top to bottom. The model gives a score, called a logit, to every token. The scores are divided by the temperature T. Softmax turns them into probabilities. Top-k or top-p drops the unlikely tokens and rescales the rest. One token is drawn at random, added to the text, and the next step starts.</title>
+  <rect class="box" x="50" y="2" width="200" height="48" rx="8"/>
+  <text class="t t-b t-mid" x="150" y="23">logits</text>
+  <text class="t t-sm t-mid" x="150" y="40">one score per token</text>
+  <path class="arrow" d="M150 50 V72"/>
+  <rect class="box-accent" x="50" y="76" width="200" height="48" rx="8"/>
+  <text class="t t-b t-mid" x="150" y="97">divide by T</text>
+  <text class="t t-sm t-mid" x="150" y="114">the temperature step</text>
+  <path class="arrow" d="M150 124 V146"/>
+  <rect class="box" x="50" y="150" width="200" height="48" rx="8"/>
+  <text class="t t-b t-mid" x="150" y="171">softmax</text>
+  <text class="t t-sm t-mid" x="150" y="188">probabilities that sum to 1</text>
+  <path class="arrow" d="M150 198 V220"/>
+  <rect class="box" x="50" y="224" width="200" height="48" rx="8"/>
+  <text class="t t-b t-mid" x="150" y="245">top-k / top-p</text>
+  <text class="t t-sm t-mid" x="150" y="262">drop the tail, rescale</text>
+  <path class="arrow" d="M150 272 V294"/>
+  <rect class="box" x="50" y="298" width="200" height="48" rx="8"/>
+  <text class="t t-b t-mid" x="150" y="319">draw one token</text>
+  <text class="t t-sm t-mid" x="150" y="336">weighted random choice</text>
+  <path class="arrow" d="M250 322 H292 V26 H254"/>
+  <text class="t t-sm t-mid" x="284" y="356">next token</text>
+</svg>

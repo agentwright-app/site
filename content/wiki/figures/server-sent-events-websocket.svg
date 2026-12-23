@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220">
+  <title>Two panels. Left, server-sent events: the client sends one HTTP request and the server sends a series of events back in the same response. Right, WebSocket: after an HTTP upgrade handshake, client and server both send messages at any time over one connection.</title>
+  <rect class="box" x="4" y="4" width="210" height="212" rx="8"/>
+  <text class="t t-b t-mid" x="109" y="28">SSE</text>
+  <text class="t t-sm t-mid" x="109" y="46">one HTTP response</text>
+  <text class="t t-sm t-mid" x="34" y="72">client</text>
+  <text class="t t-sm t-mid" x="182" y="72">server</text>
+  <path class="line dashed" d="M34 80 V206 M182 80 V206"/>
+  <rect class="box" x="226" y="4" width="210" height="212" rx="8"/>
+  <text class="t t-b t-mid" x="331" y="28">WebSocket</text>
+  <text class="t t-sm t-mid" x="331" y="46">two-way after upgrade</text>
+  <text class="t t-sm t-mid" x="256" y="72">client</text>
+  <text class="t t-sm t-mid" x="404" y="72">server</text>
+  <path class="line dashed" d="M256 80 V206 M404 80 V206"/>
+  <path class="arrow" d="M34 96 H178"/>
+  <text class="t t-sm t-mid" x="108" y="91">request</text>
+  <path class="arrow-accent" d="M182 124 H38"/>
+  <path class="arrow-accent" d="M182 146 H38"/>
+  <path class="arrow-accent" d="M182 168 H38"/>
+  <path class="arrow-accent" d="M182 190 H38"/>
+  <path class="arrow-both" d="M256 96 H400"/>
+  <text class="t t-sm t-mid" x="330" y="91">handshake</text>
+  <path class="arrow-accent" d="M404 124 H260"/>
+  <path class="arrow" d="M256 146 H400"/>
+  <path class="arrow-accent" d="M404 168 H260"/>
+  <path class="arrow" d="M256 190 H400"/>
+</svg>

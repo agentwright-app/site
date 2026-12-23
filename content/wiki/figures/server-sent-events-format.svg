@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 250">
+  <title>One server-sent event on the wire. The line id: 3 sets the last event ID. The line event: token names the event type. The line data: with a JSON object is the payload. An empty line ends the event and dispatches it. A line that starts with a colon is a comment.</title>
+  <rect class="box" x="4" y="4" width="248" height="242" rx="8"/>
+  <text class="t t-code" x="16" y="28">id: 3</text>
+  <text class="t t-sm" x="16" y="46">sent back on reconnection</text>
+  <text class="t t-code" x="16" y="74">event: token</text>
+  <text class="t t-sm" x="16" y="92">event type; default: message</text>
+  <text class="t t-code" x="16" y="120">data: {"text":" one"}</text>
+  <text class="t t-sm" x="16" y="138">payload; may repeat</text>
+  <rect class="fill-soft stroke dashed" x="16" y="154" width="60" height="14" rx="2"/>
+  <text class="t t-sm" x="16" y="186">blank line: dispatch the event</text>
+  <text class="t t-code" x="16" y="212">: ping</text>
+  <text class="t t-sm" x="16" y="230">comment, ignored</text>
+</svg>

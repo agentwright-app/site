@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 262">
+  <title>Two message lists. Before compaction: four older messages with tool results, then two recent turns, filling most of the window. After compaction: one summary block in place of the four older messages, followed by the same two recent turns, with free room below.</title>
+  <text class="t t-b t-mid" x="60" y="18">before</text>
+  <text class="t t-b t-mid" x="196" y="18">after</text>
+  <rect class="fill-soft stroke dashed" x="4" y="28" width="112" height="226" rx="6"/>
+  <rect class="fill-soft stroke dashed" x="140" y="28" width="112" height="226" rx="6"/>
+  <rect class="box" x="12" y="36" width="96" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="60" y="55">user turn</text>
+  <rect class="box" x="12" y="72" width="96" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="60" y="91">tool result</text>
+  <rect class="box" x="12" y="108" width="96" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="60" y="127">tool result</text>
+  <rect class="box" x="12" y="144" width="96" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="60" y="163">tool result</text>
+  <rect class="fill-soft stroke-strong" x="12" y="180" width="96" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="60" y="199">recent turn</text>
+  <rect class="fill-soft stroke-strong" x="12" y="216" width="96" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="60" y="235">recent turn</text>
+  <rect class="box-accent" x="148" y="36" width="96" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="196" y="55">summary</text>
+  <rect class="fill-soft stroke-strong" x="148" y="72" width="96" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="196" y="91">recent turn</text>
+  <rect class="fill-soft stroke-strong" x="148" y="108" width="96" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="196" y="127">recent turn</text>
+  <text class="t t-sm t-mid" x="196" y="190">free room</text>
+  <path class="arrow-accent" d="M108 51 H144"/>
+</svg>

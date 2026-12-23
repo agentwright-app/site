@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330">
+  <title>Sequence between a client and a server. The client sends a request. The server sends events with ids 1, 2 and 3. The connection breaks. The client waits for the retry time, then sends the request again with the header Last-Event-ID: 3. The server continues with ids 4, 5 and 6 and closes the stream.</title>
+  <rect class="box" x="10" y="1" width="120" height="36" rx="6"/>
+  <rect class="box" x="310" y="1" width="120" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="70" y="24">Client</text>
+  <text class="t t-b t-mid" x="370" y="24">Server</text>
+  <path class="line dashed" d="M70 37 V322 M370 37 V322"/>
+  <text class="t t-sm t-mid" x="220" y="60">request</text>
+  <path class="arrow" d="M70 68 H366"/>
+  <text class="t t-sm t-mid" x="220" y="92">id: 1</text>
+  <path class="arrow dashed" d="M370 98 H74"/>
+  <text class="t t-sm t-mid" x="220" y="116">id: 2</text>
+  <path class="arrow dashed" d="M370 122 H74"/>
+  <text class="t t-sm t-mid" x="220" y="140">id: 3</text>
+  <path class="arrow dashed" d="M370 146 H74"/>
+  <path class="stroke-strong no-fill" d="M210 158 L230 178 M230 158 L210 178"/>
+  <text class="t t-sm" x="242" y="172">connection lost</text>
+  <rect class="box" x="12" y="164" width="116" height="30" rx="4"/>
+  <text class="t t-sm t-mid" x="70" y="183">wait retry ms</text>
+  <text class="t t-sm t-mid" x="220" y="214">request + Last-Event-ID: 3</text>
+  <path class="arrow-accent" d="M70 222 H366"/>
+  <text class="t t-sm t-mid" x="220" y="247">id: 4</text>
+  <path class="arrow dashed" d="M370 254 H74"/>
+  <text class="t t-sm t-mid" x="220" y="275">id: 5</text>
+  <path class="arrow dashed" d="M370 282 H74"/>
+  <text class="t t-sm t-mid" x="220" y="303">id: 6</text>
+  <path class="arrow dashed" d="M370 310 H74"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290">
+  <title>Expected score of guessing against the chance that the guess is right, for three marking rules. With no penalty for a wrong answer the score is always above zero, so guessing always beats answering I do not know. With a threshold of 0.5 guessing pays only above 50 percent. With a threshold of 0.75 it pays only above 75 percent.</title>
+  <path class="line" d="M50 20 V240"/>
+  <path class="stroke-strong no-fill" d="M50 110 H396"/>
+  <text class="t t-sm t-end" x="40" y="34">1</text>
+  <path class="line" d="M46 30 H50"/>
+  <text class="t t-sm t-end" x="40" y="114">0</text>
+  <path class="line" d="M46 110 H50"/>
+  <text class="t t-sm t-end" x="40" y="194">−1</text>
+  <path class="line" d="M46 190 H50"/>
+  <path class="line" d="M135.0 240 V245"/>
+  <text class="t t-sm t-mid" x="135.0" y="260">25%</text>
+  <path class="line" d="M220.0 240 V245"/>
+  <text class="t t-sm t-mid" x="220.0" y="260">50%</text>
+  <path class="line" d="M305.0 240 V245"/>
+  <text class="t t-sm t-mid" x="305.0" y="260">75%</text>
+  <path class="line" d="M390 240 V245"/>
+  <text class="t t-sm t-mid" x="390" y="260">100%</text>
+  <path class="line" d="M50 240 H396"/>
+  <text class="t t-sm t-mid" x="220" y="282">chance that the guess is right</text>
+  <path class="stroke-accent no-fill" d="M50 110.0 L390 30"/>
+  <path class="stroke-strong no-fill" d="M50 190.0 L390 30"/>
+  <path class="stroke-strong dashed no-fill" d="M173.2 234.0 L390 30"/>
+  <text class="t t-sm" x="64" y="72">wrong costs 0</text>
+  <text class="t t-sm" x="130" y="186">wrong costs 1</text>
+  <text class="t t-sm" x="238" y="214">wrong costs 3</text>
+  <text class="t t-sm t-end" x="392" y="128">no answer = 0</text>
+</svg>

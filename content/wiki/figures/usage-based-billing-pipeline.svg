@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 306">
+  <title>Four steps from top to bottom. Usage events, one per request, go to a meter, which removes duplicates and sums per customer. Rating applies prices, tiers, credits and caps to the total. The invoice lists the resulting amounts and is charged at the end of the period.</title>
+  <rect class="box" x="20" y="2" width="216" height="52" rx="8"/>
+  <text class="t t-b t-mid" x="128" y="24">usage events</text>
+  <text class="t t-sm t-mid" x="128" y="43">one per request</text>
+  <path class="arrow" d="M128 54 V80"/>
+  <rect class="box-accent" x="20" y="84" width="216" height="52" rx="8"/>
+  <text class="t t-b t-mid" x="128" y="106">meter</text>
+  <text class="t t-sm t-mid" x="128" y="125">deduplicate, sum per customer</text>
+  <path class="arrow" d="M128 136 V162"/>
+  <rect class="box" x="20" y="166" width="216" height="52" rx="8"/>
+  <text class="t t-b t-mid" x="128" y="188">rating</text>
+  <text class="t t-sm t-mid" x="128" y="207">prices, tiers, credits, caps</text>
+  <path class="arrow" d="M128 218 V244"/>
+  <rect class="box" x="20" y="248" width="216" height="52" rx="8"/>
+  <text class="t t-b t-mid" x="128" y="270">invoice</text>
+  <text class="t t-sm t-mid" x="128" y="289">charged at period end</text>
+</svg>
