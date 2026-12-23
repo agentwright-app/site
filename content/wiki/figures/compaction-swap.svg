@@ -23,5 +23,6 @@
   <rect class="fill-soft stroke-strong" x="148" y="108" width="96" height="30" rx="4"/>
   <text class="t t-sm t-mid" x="196" y="127">recent turn</text>
   <text class="t t-sm t-mid" x="196" y="190">free room</text>
-  <path class="arrow-accent" d="M108 51 H144"/>
+  <path class="stroke-accent no-fill" d="M109 40 H112 V170 H109"/>
+  <path class="arrow-accent" d="M112 51 H144"/>
 </svg>

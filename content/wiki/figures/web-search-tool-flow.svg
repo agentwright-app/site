@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 310">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 292">
   <title>Flow from top to bottom. A question arrives. Claude decides whether it needs current information. If yes, the API runs a web search and returns results, and Claude can search again. If no, or when it has enough, Claude writes the answer, with citations to the pages it used.</title>
   <rect class="box" x="48" y="2" width="160" height="34" rx="6"/>
   <text class="t t-b t-mid" x="128" y="24">question</text>

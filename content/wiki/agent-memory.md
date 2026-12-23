@@ -73,7 +73,7 @@ The Claude API has a client-side tool for this, declared as `{"type": "memory_20
 
 ![Sequence. 1: the user asks for help with a ticket. 2: Claude calls the memory tool with view on /memories. 3: the application reads its storage and returns the directory listing. 4: Claude calls view on one file. 5: the application returns the file with line numbers. 6: Claude answers using the stored guidelines](figure:agent-memory-sequence.svg "The model only asks; the application reads and writes the storage.")
 
-The documentation pairs memory with the two ways of shrinking a context: context editing, which clears specific tool results on the client, and compaction, which summarises the conversation on the server when it nears the window's limit. Compaction keeps the active context small, and memory preserves what must survive the summary.[^1] For software projects spanning several sessions, it describes a deliberate layout: a first session sets up a progress log and a feature checklist, each later session starts by reading them, and each ends by updating the log.[^1]
+The documentation pairs memory with the two ways of shrinking a context: context editing, which clears specific tool results before the prompt reaches the model, and compaction, which summarises the conversation on the server when it nears the window's limit. Compaction keeps the active context small, and memory preserves what must survive the summary.[^1] For software projects spanning several sessions, it describes a deliberate layout: a first session sets up a progress log and a feature checklist, each later session starts by reading them, and each ends by updating the log.[^1]
 
 ### Other forms
 

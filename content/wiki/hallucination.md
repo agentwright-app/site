@@ -1,7 +1,7 @@
 ---
 title: Hallucination
 slug: hallucination
-summary: "A hallucination is output from a language model that reads as plausible but is false or not supported by its source. Hallucinations come from how models are trained and graded, and can be reduced and detected but not ruled out."
+summary: "A hallucination is output from a language model that reads as plausible but is false or not supported by its source. Researchers trace hallucinations partly to how models are trained and graded. Known techniques reduce and detect them but do not rule them out."
 kind: term
 ring: 2
 category: Language models
@@ -43,9 +43,9 @@ The word is borrowed from human perception, and the same paper notes that the ph
 
 ## Kinds of hallucination
 
-An early distinction comes from research on summaries, where the source is known. *Intrinsic* hallucinations misrepresent information in the source, and *extrinsic* ones add information that cannot be inferred from it. That study found hallucinations of one kind or the other in more than 70 percent of the single-sentence summaries it examined, which were written by models of 2020. It also noted that an addition can be true: a summary may correctly supply a year that the article omits. Over 90 percent of the extrinsic hallucinations were wrong, however.[^3]
+An early distinction comes from research on summaries, where the source is known. *Intrinsic* hallucinations misrepresent information in the source, and *extrinsic* ones add information that cannot be inferred from it. That study found hallucinations of one kind or the other in more than 70 percent of the single-sentence summaries it examined, which were written by neural models of the time. It also noted that an addition can be true: a summary may correctly supply a year that the article omits. Over 90 percent of the extrinsic hallucinations were wrong, however.[^3]
 
-A widely used survey of 2023 sorts the errors of general-purpose models by what they conflict with:[^2]
+A survey first published in 2023 sorts the errors of general-purpose models by what they conflict with:[^2]
 
 | Type | Subtype | Example |
 |---|---|---|
@@ -83,9 +83,9 @@ Anthropic's documentation lists prompt techniques and adds that they reduce hall
 | Restriction to the documents | the model is told not to use general knowledge[^4] |
 | Several runs compared | answers that disagree point to a guess[^4] |
 
-**Supplying the facts.** The most direct remedy for missing knowledge is to put it into the prompt. [[retrieval-augmented-generation|Retrieval-augmented generation]] searches a document collection and adds the passages it finds; [[tool-use|tool use]] lets a model query a database or the web. The OpenAI and Georgia Tech authors cite several studies in which search and retrieval reduce hallucinations, and add two limits: the incentive to guess returns whenever the search finds nothing, and search does not help with miscalculation.[^1]
+**Supplying the facts.** The most direct remedy for missing knowledge is to put it into the prompt. [[retrieval-augmented-generation|Retrieval-augmented generation]] searches a document collection and adds the passages it finds; [[tool-use|tool use]] lets a model query a database or the web. The OpenAI and Georgia Tech authors cite several studies in which search and retrieval reduce hallucinations, and add two limits: the incentive to guess remains whenever the search yields no confident answer, and search may not help with miscalculation.[^1]
 
-**Citations by the API.** A model that is merely asked for sources can invent those too. The citations feature of the Claude API extracts the cited text from the supplied documents itself, and the documentation guarantees that the pointers are valid.[^5] A valid pointer shows where a passage stands; whether the passage supports the claim is a separate question.
+**Citations by the API.** A model that is merely asked for sources can invent those too. The citations feature of the Claude API extracts the cited text from the supplied documents itself, and the documentation guarantees that the pointers are valid.[^5] In a small test for this entry on 23 December 2026, with Claude Haiku 5.5 and Claude Opus 5.6, all 12 citations matched the document at the stated positions. A valid pointer shows where a passage stands; whether the passage supports the claim is a separate question.
 
 ## Detecting hallucinations
 

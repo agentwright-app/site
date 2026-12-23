@@ -77,7 +77,7 @@ Events travel over a network, so some are sent twice. Both services let the send
 | Identifier field | `identifier` | `external_id` |
 | Effect of a repeat | uniqueness enforced within a rolling period of at least 24 hours[^7] | skipped and counted in `duplicates`[^9] |
 | Oldest accepted timestamp | 35 calendar days[^7] | any point in the past[^9] |
-| Correcting a wrong event | can be cancelled within 24 hours[^4] | events are immutable; offset with credits[^9] |
+| Correcting a wrong event | can be cancelled within 24 hours; a sum meter also accepts negative values[^4] | events are immutable; offset with credits[^9] |
 
 ### Metering
 
@@ -92,7 +92,7 @@ Rating applies the price to the metered quantity. The common models are:
 | Per unit | the same rate for every unit |
 | Volume tiers | the rate of the tier that the total falls in, for all units[^11] |
 | Graduated tiers | the rate of each tier for the units inside it, added up[^11] |
-| Fixed fee and overage | a base fee with included usage, then a rate for the excess[^2] |
+| Fixed fee and overage[^2] | a base fee, often with some usage included, then a rate for the excess |
 | Prepaid credits | in advance; usage draws the balance down[^12] |
 
 The two tier models are easily confused. Polar's example has a first tier of up to 1,000 units at $0.10 and a rate of $0.08 beyond it. For 1,400 units, volume pricing gives 1,400 × $0.08 = $112, and graduated pricing gives $100 + $32 = $132.[^11] With volume tiers the total can fall when usage rises past a boundary, as Stripe's documentation points out.[^3]
@@ -113,7 +113,7 @@ Credits turn the order around: the customer pays or is granted units first, and 
 
 ![One customer's 3 million tokens: 0.5 million covered by credits, then 1 million at $20 and 1.5 million at $15 per million, $42.50 in all, capped at $40. With the $10 base fee the invoice is $50](figure:usage-based-billing-credits.svg "Credits, overage and cap applied to one customer's usage, with the numbers of the example below.")
 
-A credit balance at the billing provider does not stop anyone. Polar states that events are always accepted and that the application must check the balance and refuse requests itself.[^12] Stripe says that customers can exceed their balance during the cycle with its basic billing credits, because these are reconciled at invoice time; it names Metronome, its other billing platform, for credits that are drawn down in real time.[^1] Stripe recommends Metronome for all new usage-based integrations and keeps the meters described here for existing ones.[^14]
+A credit balance at the billing provider does not stop anyone. Polar states that events are always accepted and that the application must check the balance and refuse requests itself.[^12] Stripe says that customers can exceed their balance during the cycle with its basic billing credits, because these are reconciled at invoice time; it names Metronome, which it calls its primary platform for usage-based billing, for credits that are drawn down in real time.[^1] Stripe recommends Metronome for all new usage-based integrations and keeps the meters described here for existing ones.[^14]
 
 ## Example
 
@@ -185,9 +185,9 @@ The repeated event `req-2` is counted once, so Ana has 3,000,000 tokens and not 
 
 ## Common mistakes
 
-- **Events without a stable identifier.** A retry then becomes a second charge.[^9]
+- **Events without a stable identifier.** A retry can then become a second charge.[^9]
 - **Rounding each event to cents.** Many small amounts round to zero; rounding belongs at the end, on the invoice line.
 - **Taking a credit balance or a price cap for a usage limit.** Neither blocks requests.[^11][^12]
 - **Mixing up volume and graduated tiers.** The same table of rates gives different totals.[^11]
 - **Reporting usage late.** Depending on the provider and the meter, it may never be billed.[^5][^9]
-- **Giving no view of the running total.** A customer who sees usage only on the invoice cannot react to it. With Stripe's basic meters, live totals during the cycle are not available from the billing system.[^1]
+- **Giving no view of the running total.** A customer who sees usage only on the invoice cannot react to it. Stripe's documentation says that its basic meters do not show live totals in the middle of a cycle; it does offer usage summaries, which are updated asynchronously.[^1]

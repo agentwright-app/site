@@ -5,7 +5,7 @@ summary: "The web search tool lets Claude search the web while it answers a requ
 kind: term
 ring: 1
 category: Claude API
-aliases: [web search, web searches, web_search, web_search_20250305, web_search_tool_result]
+aliases: [web search, web searches, web_search]
 related: [tool-use, stop-reason, prompt-injection, usage-metering, hallucination, agent-loop]
 figure: web-search-tool-flow.svg
 figure_caption: "Claude decides whether to search; the API does the searching."
@@ -38,7 +38,7 @@ It differs from ordinary [[tool-use|tool use]] in who does the work. With a clie
 
 ![Sequence between an application, the Claude API and web search. 1: a question and the tool. 2 and 3: query and results, which may repeat up to max_uses. 4: one response with the query, the results and text with citations](figure:web-search-tool-sequence.svg "The search loop runs inside the API; the application sees one request and one response.")
 
-Claude decides from the prompt whether to search. According to the documentation it does so for current or changing information and for explicit requests, and answers directly when the question draws on stable knowledge. The system prompt can shift this in either direction.[^1] In a test made for this entry on 23 December 2026, Claude Haiku 5.5 with the tool available answered "What is 17 times 3?" without a search, and ran two for a question about the latest release of Node.js 24.
+Claude decides from the prompt whether to search. According to the documentation it does so for current or changing information and for explicit requests, and answers directly when the question draws on stable knowledge. The system prompt can shift this in either direction.[^1] In tests made for this entry on 23 December 2026, Claude Haiku 5.5 and Claude Opus 5.6 with the tool available answered "What is 17 times 3?" without a search and ran one or two for a question about the latest release of Node.js 24. A system prompt that asked for a search every time, or for direct answers, reversed both results.
 
 The content of a response then holds these blocks:[^1]
 
@@ -46,9 +46,11 @@ The content of a response then holds these blocks:[^1]
 |---|---|
 | `server_tool_use` | the search query |
 | `web_search_tool_result` | a list of results with `url`, `title`, `page_age` and `encrypted_content`, or one error object |
-| `text` | the answer; its `citations` give `url`, `title` and `cited_text` for a statement |
+| `text` | the answer; its `citations` give `url`, `title` and `cited_text` for a statement, plus an `encrypted_index` |
 
-The text of the results is encrypted. The application can show addresses and titles, but the page content is meant for Claude. To continue the conversation, the blocks are sent back exactly as received; a missing or altered `encrypted_content` leads to a 400 error,[^1] which the tests confirmed for both cases.
+[[extended-thinking|Thinking]] blocks can stand between them.
+
+The text of the results is encrypted. The application can show addresses and titles, but the page content is meant for Claude. To continue the conversation, the blocks are sent back exactly as received; a missing or altered `encrypted_content` leads to a 400 error,[^1] which the tests confirmed for both cases. Leaving out a citation's `encrypted_index` was refused as well.
 
 ### Settings
 
@@ -71,13 +73,15 @@ The tool is declared with a dated type. As of 23 December 2026 there are three:[
 | `web_search_20260209` | dynamic filtering |
 | `web_search_20260318` | `response_inclusion`, which can leave consumed result blocks out of the response |
 
-In basic search every result enters the [[context-window|context window]], relevant or not. With *dynamic filtering*, Claude writes code that filters the results first. The API runs this code in its own code execution environment, without a charge beyond the tokens. Dynamic filtering needs Claude 4.6 or a later model.[^1]
+In basic search every result enters the [[context-window|context window]], relevant or not. With *dynamic filtering*, Claude writes code that filters the results first. The API runs this code in its own code execution environment, without a charge beyond the tokens. Dynamic filtering needs Claude 4.6 or a later model, or Claude Mythos Preview; models that cannot call tools from code, such as Claude Haiku 4.5 in the tests, get a 400 error unless the tool sets `allowed_callers` to `["direct"]`.[^1]
 
 ![Two paths. In basic search all results go into the context window. In dynamic filtering, code written by Claude filters the results, and a small part goes into the context window](figure:web-search-tool-filtering.svg "Filtering happens before the results reach the model.")
 
+The documentation says that filtering reduces token use on search-heavy requests.[^1] Short questions may not benefit. In tests on 23 December 2026, two questions were each asked three times per tool version, with `web_search_20250305` and `web_search_20260209`, on Claude Haiku 5.5 and Claude Opus 5.6. The average number of input tokens was higher with filtering in all four comparisons, by between about 7 percent and a factor of about three; in several runs Claude searched more often, or read the results in more than one step. These are small samples, and other tasks can turn out differently.
+
 ### Errors and pauses
 
-A failed search does not fail the request. The HTTP status stays 200, and the result block holds a `web_search_tool_result_error` with a code such as `max_uses_exceeded`, `too_many_requests` or `unavailable`. A search without hits is not an error; it returns an empty list.[^1]
+A failed search does not fail the request. The HTTP status stays 200, and the result block holds a `web_search_tool_result_error` with a code such as `max_uses_exceeded`, `too_many_requests` or `unavailable`. A search without hits is not an error; it returns an empty list.[^1] When a search started from filtering code goes over `max_uses`, the code run ends with an error instead.[^1]
 
 A long turn can end early with the [[stop-reason|stop reason]] `pause_turn`. The application continues it by sending the assistant message back unchanged.[^1] If Claude calls web search and one of the application's own tools in the same group, the stop reason is `tool_use`, and the search runs only after the client tool's results have been sent.[^1]
 
@@ -85,11 +89,11 @@ A long turn can end early with the [[stop-reason|stop reason]] `pause_turn`. The
 
 On the Claude API a web search costs $10 per 1,000 searches, in addition to tokens. A search counts once however many results it returns, and a failed one is not billed.[^1] The number appears in `usage.server_tool_use.web_search_requests`, where [[usage-metering|usage metering]] can pick it up.
 
-The tokens can matter more than the fee. Results count as input tokens, both during the turn and in every later turn that carries them.[^1] In the Node.js test above, a question of one line led to 22,033 input tokens after two searches. Limits on searches, narrow domain lists and dynamic filtering all act on this number.
+The tokens can matter more than the fee. Results count as input tokens, both during the turn and in every later turn that carries them.[^1] In the Node.js test above with Claude Haiku 5.5 and basic search, a question of one line led to about 12,800 input tokens after one search and 20,400 to 21,700 after two. `max_uses` limits this number by limiting the searches.
 
 ## Trust
 
-Search results are text written by strangers. A page can be outdated or wrong, and it can contain instructions aimed at a model, which is indirect [[prompt-injection|prompt injection]].[^4] Citations make an answer checkable, but they do not make its sources right. For sensitive topics, `allowed_domains` restricts the search to sources chosen in advance. The documentation warns of look-alike domain names that use non-ASCII characters and advises plain ASCII in such lists.[^2]
+Search results are text written by strangers. A page can be outdated or wrong, and it can contain instructions aimed at a model, which is indirect [[prompt-injection|prompt injection]].[^4] Citations make an answer checkable, but they do not make its sources right. For sensitive topics, `allowed_domains` restricts the search to sources chosen in advance. The documentation warns of look-alike domain names that use non-ASCII characters and advises plain ASCII in such lists.[^2] In a test, a list with such a name was accepted without an error, and the searches returned nothing.
 
 When answers are shown directly to end users, the documentation requires the citations to the original sources to be included.[^1]
 

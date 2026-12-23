@@ -66,7 +66,7 @@ Even at T = 1 a large vocabulary holds many very unlikely tokens, and over a lon
 | Setting | Keeps | Set size |
 |---|---|---|
 | top-k | the *k* most probable tokens[^3] | fixed |
-| top-p, or nucleus sampling | the most probable tokens whose probabilities together exceed *p*[^3] | grows and shrinks with the distribution[^3] |
+| top-p, or nucleus sampling | the smallest set of most probable tokens whose probabilities together reach *p*[^3] | grows and shrinks with the distribution[^3] |
 
 The paper that introduced nucleus sampling argues that a fixed *k* fits badly: in some contexts hundreds of continuations are reasonable, in others only one or two.[^3] Temperature reshapes the whole distribution, while the other two truncate it, and they can be combined.
 
@@ -78,7 +78,7 @@ Lower is not simply better. The same paper reports that lowering the temperature
 
 ### Temperature 0 is not a guarantee
 
-Greedy sampling is deterministic in theory, but hosted models are not in practice. The Claude glossary says that results are not fully deterministic even at temperature 0, and that identical inputs can give different outputs.[^1] One published study sampled an open model 1,000 times at temperature 0 with the same prompt and got 80 different completions. It traced the differences to batching: the result of a computation can depend slightly on how many other requests are processed with it, and that varies with the server's load.[^8]
+Greedy sampling is deterministic in theory, but hosted models are not in practice. The Claude glossary says that results are not fully deterministic even at temperature 0, and that identical inputs can give different outputs.[^1] One published study sampled an open model 1,000 times at temperature 0 with the same prompt and got 80 different completions. It traced the differences to batching: the result of a computation can depend slightly on how many other requests are processed with it, and that varies with the server's load.[^8] A small test may not show this: in one made for this entry on 23 December 2026, Claude Sonnet 4.6 at temperature 0 returned the same 1,000-token answer 20 times out of 20.
 
 Temperature 0 also says nothing about truth. The most probable answer can be a [[hallucination|hallucination]], and at low temperature the same wrong answer simply comes back more reliably.
 
@@ -91,7 +91,7 @@ Temperature 0 also says nothing about truth. The most probable answer can be a [
 
 The change covers `temperature`, `top_p` and `top_k`. In version `2026-10-21` even the default value is refused. Without the parameters a request samples with the defaults, including a temperature of 1.0, and the migration guide says that no other setting replaces a lowered temperature.[^5]
 
-Tests made for this entry on 23 December 2026 agree. Claude Opus 5.6 refused a temperature of 0.2 under the older version with the message "`temperature` is deprecated for this model", accepted 1, and refused even 1 under the newer version. Claude Sonnet 4.6 under the older version still showed the classic effect: asked 20 times to invent a name for a small coffee shop, it gave one name 20 times at temperature 0 and nine different names at temperature 1.
+Tests made for this entry on 23 December 2026 agree. Claude Opus 5.6 refused a temperature of 0.2 under the older version with the message "`temperature` is deprecated for this model", accepted 1, and refused even 1 under the newer version. For `top_p` it accepted 0.99 and refused 1. Claude Opus 4.7, Claude Sonnet 5.6 and Claude Haiku 5.5 behaved the same way. Claude Sonnet 4.6 under the older version still showed the classic effect: asked 20 times to invent a name for a small coffee shop, it gave one name 20 times at temperature 0, and between five and eight different names in each of four rounds at temperature 1.
 
 Where the setting is unavailable, the goals people used it for are reached in other ways. [[structured-outputs|Structured outputs]] fix the form of an answer, precise instructions and examples ([[few-shot-prompting|few-shot prompting]]) narrow its content, and a request for several different options produces variety within one answer.
 
@@ -137,7 +137,7 @@ function sample(probs, random) {
   return probs.length - 1;
 }
 
-const row = (label, values) => console.log(label.padEnd(18) + values.map((v) => String(v).padStart(9)).join(""));
+const row = (label, values) => console.log(label.padEnd(20) + values.map((v) => String(v).padStart(9)).join(""));
 row("", tokens);
 for (const T of [0.2, 0.5, 1, 2]) row(`T = ${T}`, softmax(logits, T).map((q) => q.toFixed(3)));
 row("T = 1, top_k = 2", truncate(softmax(logits, 1), { k: 2 }).map((q) => q.toFixed(3)));
@@ -153,16 +153,16 @@ for (const T of [0.2, 1, 2]) {
 Saved as an `.mjs` file and run, it prints:
 
 ```text
-                       blue    clear     grey  falling   cheese
-T = 0.2               0.993    0.007    0.000    0.000    0.000
-T = 0.5               0.867    0.117    0.016    0.000    0.000
-T = 1                 0.657    0.242    0.089    0.012    0.001
-T = 2                 0.467    0.283    0.172    0.063    0.014
-T = 1, top_k = 2      0.731    0.269    0.000    0.000    0.000
-T = 1, top_p = 0.9    0.665    0.245    0.090    0.000    0.000
-1000 draws, T = 0.2      992        8        0        0        0
-1000 draws, T = 1       626      264       97       12        1
-1000 draws, T = 2       425      308      182       70       15
+                         blue    clear     grey  falling   cheese
+T = 0.2                 0.993    0.007    0.000    0.000    0.000
+T = 0.5                 0.867    0.117    0.016    0.000    0.000
+T = 1                   0.657    0.242    0.089    0.012    0.001
+T = 2                   0.467    0.283    0.172    0.063    0.014
+T = 1, top_k = 2        0.731    0.269    0.000    0.000    0.000
+T = 1, top_p = 0.9      0.665    0.245    0.090    0.000    0.000
+1000 draws, T = 0.2       992        8        0        0        0
+1000 draws, T = 1         626      264       97       12        1
+1000 draws, T = 2         425      308      182       70       15
 ```
 
 At T = 0.2 the first token, "blue", is drawn in 992 of 1,000 cases. At T = 2 it is still the most frequent, but fewer than half the draws pick it, and "cheese" appears 15 times. In the top-k and top-p rows the removed tokens have probability 0 and the others have been scaled up to add to 1 again.
@@ -172,7 +172,7 @@ At T = 0.2 the first token, "blue", is drawn in 992 of 1,000 cases. At T = 2 it 
 - **Expecting identical output at 0.** Hosted inference can still vary.[^1][^8]
 - **Using a low temperature to make answers true.** It makes them more predictable, not more accurate.
 - **Sending the parameter to every model.** Recent Claude models and API versions answer with a 400 error.[^5]
-- **Changing temperature, top-p and top-k together.** Their effects overlap, so it is hard to tell which one helped. Claude Opus 4.1 accepted `temperature` or `top_p`, but not both.[^7]
+- **Changing temperature, top-p and top-k together.** Their effects overlap, so it is hard to tell which one helped. Claude Opus 4.1 accepted `temperature` or `top_p`, but not both.[^7] Claude Sonnet 4.6 and Claude Opus 4.6 refused the pair in the same way in the tests.
 - **Testing an application once.** With sampling, one good answer proves little; repeated runs show how often it is good.
 
 ## History

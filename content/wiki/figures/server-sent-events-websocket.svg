@@ -18,7 +18,7 @@
   <path class="arrow-accent" d="M182 146 H38"/>
   <path class="arrow-accent" d="M182 168 H38"/>
   <path class="arrow-accent" d="M182 190 H38"/>
-  <path class="arrow-both" d="M256 96 H400"/>
+  <path class="arrow-both" d="M260 96 H400"/>
   <text class="t t-sm t-mid" x="330" y="91">handshake</text>
   <path class="arrow-accent" d="M404 124 H260"/>
   <path class="arrow" d="M256 146 H400"/>

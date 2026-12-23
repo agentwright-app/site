@@ -19,5 +19,5 @@
   <rect class="fill-soft stroke-strong" x="306" y="146" width="130" height="60" rx="6"/>
   <text class="t t-sm t-mid" x="371" y="166">context window</text>
   <rect class="accent" x="316" y="174" width="30" height="22" rx="2"/>
-  <text class="t t-sm t-mid" x="220" y="228">fewer search tokens reach the model</text>
+  <text class="t t-sm t-mid" x="220" y="228">only filtered results reach the model</text>
 </svg>

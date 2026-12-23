@@ -6,7 +6,7 @@
   <text class="t t-b t-mid" x="62" y="24">Application</text>
   <text class="t t-b t-mid" x="220" y="24">Claude API</text>
   <text class="t t-b t-mid" x="378" y="24">Web search</text>
-  <path class="line dashed" d="M62 37 V322 M220 37 V322 M378 37 V322"/>
+  <path class="line dashed" d="M62 37 V290 M220 37 V322 M378 37 V322"/>
   <text class="t t-sm t-mid" x="141" y="62">1. question + tool</text>
   <path class="arrow" d="M62 70 H216"/>
   <rect class="fill-soft stroke dashed" x="170" y="88" width="266" height="130" rx="8"/>
@@ -18,7 +18,7 @@
   <path class="arrow-accent dashed" d="M378 184 H224"/>
   <text class="t t-sm t-mid" x="141" y="246">4. one response</text>
   <path class="arrow dashed" d="M220 254 H66"/>
-  <rect class="box" x="4" y="268" width="206" height="50" rx="6"/>
+  <rect class="box" x="4" y="268" width="160" height="50" rx="6"/>
   <text class="t t-sm" x="14" y="289">server_tool_use, result,</text>
   <text class="t t-sm" x="14" y="307">text with citations</text>
 </svg>

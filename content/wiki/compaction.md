@@ -34,6 +34,9 @@ sources:
   - title: "Claude Developer Platform release notes - Claude API Docs"
     url: https://platform.claude.com/docs/en/release-notes/overview
     read: 2026-12-23
+  - title: "Memory tool - Claude API Docs"
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool
+    read: 2026-12-23
 updated: 2026-12-25
 publish: 2026-12-25
 ---
@@ -67,21 +70,21 @@ The application sends the conversation as it stands, with the `compaction` param
 
 ![Sequence between an application and the Messages API. 1: messages 1 to 8 with the compaction parameter. 2: one compaction block comes back, no reply. The application swaps the block in for messages 1 to 8. 3: the block and user message 9. 4: an ordinary reply](figure:compaction-on-demand.svg "Asking for the summary is a request of its own; the block then stands in for the messages it covers.")
 
-The API checks the swap. In tests made for this entry on 23 December 2026, a request that left summarised messages in front of the block was refused with the error code `compaction_block_misplaced`, and one with an edited summary with `compaction_content_mismatch`; both are documented 400 errors.[^2] Two other mistakes pass silently, according to the documentation: leaving the block out of a later request, so that the model gets no summary, and leaving summarised messages after the block, so that they are sent again.[^2]
+The API checks the swap. In tests made for this entry on 23 December 2026 with Claude Haiku 5.5 and Claude Opus 5.6, a request that left summarised messages in front of the block was refused with the error code `compaction_block_misplaced`, and one with an edited summary with `compaction_content_mismatch`; both are documented 400 errors.[^2] Two other mistakes can pass without an error, according to the documentation: leaving the block out of a later request, so that the model gets no summary, and leaving summarised messages after the block, so that they are sent again.[^2] Both were accepted with status 200 in the same tests. Every later request that carries the block also needs the beta header.[^2]
 
 The conversation must still fit the window when the summary is requested, so compaction has to happen before the limit is reached. A tool call at the end of the conversation needs its result first.[^2]
 
 ### At a threshold
 
-With the threshold form, the application adds one setting to its ordinary requests. When the input reaches the trigger, 150,000 tokens by default and at least 50,000, the API writes the summary partway through the request and then answers from the shortened context. `pause_after_compaction` stops after the summary instead, so that recent messages can be put back before the model continues.[^3]
+With the threshold form, the application adds one setting to its ordinary requests. When the input reaches the trigger, 150,000 tokens by default and at least 50,000, the API writes the summary partway through the request and then answers from the shortened context. `pause_after_compaction` stops after the summary instead, so that recent messages can be put back before the model continues.[^3] In tests on 23 December 2026 with Claude Haiku 5.5, a trigger of 49,999 was refused with a 400 error; with the default trigger, a prompt of about 118,000 tokens was answered without a summary and one of about 164,000 was summarised first.
 
 ### Clearing with context editing
 
-Context editing works on the server before the prompt reaches the model, while the application keeps its full, unmodified history.[^4] Its strategy `clear_tool_uses_20250919` replaces the oldest tool results with placeholder text once the prompt passes a trigger, 100,000 input tokens by default. The newest three tool uses are kept by default, and `exclude_tools` names tools whose results are never cleared. A second strategy, `clear_thinking_20251015`, removes the [[extended-thinking|thinking blocks]] of earlier turns.[^4] The documentation presents server-side compaction as the primary strategy for long conversations and context editing as the finer tool for specific cases.[^4]
+Context editing works on the server before the prompt reaches the model, while the application keeps its full, unmodified history.[^4] The page on the memory tool says instead that context editing clears results "on the client".[^9] In a test on 23 December 2026 with Claude Haiku 5.5, the request carried five full results and the API itself cleared the two oldest and reported it in the response. The strategy `clear_tool_uses_20250919` replaces the oldest tool results with placeholder text once the prompt passes a trigger, 100,000 input tokens by default. The newest three tool uses are kept by default, and `exclude_tools` names tools whose results are never cleared. A second strategy, `clear_thinking_20251015`, removes the [[extended-thinking|thinking blocks]] of earlier turns.[^4] The documentation presents server-side compaction as the primary strategy for long conversations and context editing as the finer tool for specific cases.[^4]
 
 ## Trade-offs
 
-**Lost detail.** A summary keeps what its author thought important. The context-engineering article warns that overly aggressive compaction can lose subtle but critical context whose importance only shows later, and advises tuning the prompt first for recall, so that everything relevant is captured, and then for precision.[^7] In the Claude API, custom `instructions` replace the default summarising prompt entirely.[^2] Some things cannot be carried by a text at all: images, documents and fetched URLs inside the summarised messages are gone.[^2] Facts that must survive are safer outside the conversation, for example in [[agent-memory|agent memory]] files; the documentation suggests combining context editing with the memory tool for this reason.[^4]
+**Lost detail.** A summary keeps what its author thought important. The context-engineering article warns that overly aggressive compaction can lose subtle but critical context whose importance only shows later, and advises tuning the prompt first for recall, so that everything relevant is captured, and then for precision.[^7] In the Claude API, custom `instructions` replace the default summarising prompt entirely.[^2][^3] Some things cannot be carried by a text at all: images, documents and fetched URLs inside the summarised messages are gone.[^2] Facts that must survive are safer outside the conversation, for example in [[agent-memory|agent memory]] files; the documentation suggests combining context editing with the memory tool for this reason.[^4]
 
 **Cache invalidation.** [[prompt-caching|Prompt caching]] reuses an unchanged beginning of the prompt, and both techniques change it. Clearing tool results invalidates cached prefixes, so the documentation offers `clear_at_least`, a minimum that makes each clearing worth its cache write.[^4] After a compaction the summary is new content to be cached; a separate cache breakpoint at the end of the system prompt keeps that part readable from the cache.[^3]
 
@@ -183,7 +186,7 @@ When it was run for this entry, the response had `stop_reason` `"compaction"`, o
 - **Keeping the summarised messages after an on-demand block.** They are sent to the model a second time, without an error.[^2]
 - **Showing the summary to end users.** It can include confidential values from the conversation.[^2]
 - **Replacing the default prompt without saying what to keep.** Custom instructions replace it completely.[^2]
-- **Keeping old thinking after a home-made summary.** On models that check thinking blocks against the conversation that produced them, the thinking in turns kept after such a summary fails the check; the documentation says to remove it or let the API write the summary.[^6]
+- **Keeping old thinking after a home-made summary.** On models that check thinking blocks against the conversation that produced them, the thinking in turns kept after such a summary fails the check; the documentation says to remove it or let the API write the summary.[^6] Such a request returned a 400 error in tests with Claude Opus 5.6 and Claude Haiku 5.5, and was accepted once the thinking was removed.
 
 ## History
 

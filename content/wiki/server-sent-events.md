@@ -31,6 +31,9 @@ sources:
   - title: "API versions - Claude API Docs"
     url: https://platform.claude.com/docs/en/api/versioning
     read: 2026-12-23
+  - title: "Resumable Messages - Claude API Docs"
+    url: https://platform.claude.com/docs/en/build-with-claude/resumption
+    read: 2026-12-23
 updated: 2026-12-28
 publish: 2026-12-28
 ---
@@ -78,14 +81,14 @@ The browser also reconnects after a stream that ended normally. A server stops i
 | Reconnection, `Last-Event-ID` | built in[^1] | done by the client |
 | Reading an error response's body | no | yes |
 
-Repeating a GET that only reads events is harmless. Repeating a POST that starts a model call produces, and bills, a second answer, unless the server recognises the repeat, for instance by an [[idempotency|idempotency]] key. The Claude API's stream format does not use the resumption fields: a stream recorded for this entry on 23 December 2026 had `event` and `data` lines and a `ping` event, but no `id` or `retry`. Its documentation describes recovery at the level of the message instead, by keeping the text received so far and sending a new request that asks for the rest.[^2]
+Repeating a GET that only reads events is harmless. Repeating a POST that starts a model call produces, and bills, a second answer, unless the server recognises the repeat, for instance by an [[idempotency|idempotency]] key. The Claude API's stream format does not use the resumption fields: streams recorded for this entry on 23 December 2026 from Claude Haiku 5.5 and Claude Opus 5.6 had `event` and `data` lines and a `ping` event, but no `id` or `retry`. Its documentation describes recovery at the level of the message instead, by keeping the text received so far and sending a new request that asks for the rest.[^2] A separate beta feature, Resumable Messages, returns a token for continuing a response that stopped at a limit such as `max_tokens`.[^8] It works through a field in the message and not through `Last-Event-ID`.
 
 ## Proxies and buffering
 
 A stream is only live if every hop passes the bytes on at once. Two settings commonly interfere:
 
 - **Buffering.** nginx buffers responses from a proxied server by default. The tokens then arrive late and in lumps. `proxy_buffering off` disables it, and so does the response header `X-Accel-Buffering: no`, which the application can set itself.[^4]
-- **Idle timeouts.** nginx closes the connection when the proxied server sends nothing for 60 seconds by default (`proxy_read_timeout`).[^4] The HTML standard recommends a comment line about every 15 seconds against old proxies that drop quiet connections.[^1] The Claude API sends `ping` events, which a client should skip.[^2]
+- **Idle timeouts.** nginx closes the connection when the proxied server sends nothing for 60 seconds by default (`proxy_read_timeout`).[^4] The HTML standard recommends a comment line about every 15 seconds against old proxies that drop quiet connections.[^1] Streams of the Claude API can contain `ping` events, which carry no content.[^2]
 
 Browsers add a limit of their own. Over HTTP/1.1 they allow six connections per browser and domain, so six open tabs with a stream each can block a seventh. Over HTTP/2 the number of parallel streams is negotiated and defaults to 100.[^5]
 
