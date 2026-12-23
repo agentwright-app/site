@@ -419,6 +419,90 @@
       "at": "2026-12-22T16:00:00+09:00",
       "text": "Right: revoke stops new calls, the hashed row and its usage stay for the audit trail. The full table, hashing and revocation flow are here: https://agentwright.app/blog/api-keys-for-your-ai-saas-users/",
       "reply_to": "at://did:plc:uhu2pey3lt44nnr4rtxgpuoc/app.bsky.feed.post/3n56cnndjdo2z"
+    },
+    {
+      "id": "b-newmodel-0101",
+      "at": "2027-01-01T23:00:00+09:00",
+      "text": "Moving a Claude product to a new model: the price row first, evals on both models, counting your prompt on the new one, a per-user rollout you can change without a deploy, and comparing cost per run on real traffic. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/move-claude-product-to-new-model/"
+    },
+    {
+      "id": "b-timeouts-0102",
+      "at": "2027-01-02T23:00:00+09:00",
+      "text": "Slow tools in an agent loop: a timeout per tool that really stops the work, timeouts returned as tool results the model can act on, partial results, a deadline for the whole run, and progress events while a tool runs. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/tool-timeouts-slow-tools-agent-loop/"
+    },
+    {
+      "id": "b-language-0103",
+      "at": "2027-01-03T23:00:00+09:00",
+      "text": "Answering in the user's language with one cached prompt: a static language rule, the preference as a tag in the user turn, tools and search queries in English, UI strings outside the model, and evals per language. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/agent-reply-in-user-language/"
+    },
+    {
+      "id": "b-teams-0104",
+      "at": "2027-01-04T23:00:00+09:00",
+      "text": "Team plans for an AI product: usage rows that keep the user and gain a team id, deciding who pays per conversation, one monthly cap on the pool plus optional member caps, seats, and members who join or leave mid-month. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/team-plans-shared-usage-pool-postgres/"
+    },
+    {
+      "id": "b-handoff-0105",
+      "at": "2027-01-05T23:00:00+09:00",
+      "text": "When a support agent should hand over to a person: escalation as a tool with a reason and a summary, one open ticket per conversation, what the user is promised, and measuring escalations that were missing or not needed. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/agent-handoff-to-human-support/"
+    },
+    {
+      "id": "b-replay-0106",
+      "at": "2027-01-06T23:00:00+09:00",
+      "text": "Testing a streaming agent route without calling Claude: record real streams once, replay them through a fake client, assert events, tool results and usage rows, and hand-write fixtures for errors, max_tokens and disconnects. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/record-replay-claude-streams-tests/"
+    },
+    {
+      "id": "b-schedules-0107",
+      "at": "2027-01-07T23:00:00+09:00",
+      "text": "Scheduled agents per user: a schedules table with time zones, a worker that claims due rows with skip locked, spreading runs over the hour, skipping when nothing changed, a cost cap per run, and pausing after failures. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/scheduled-agents-per-user-timetable/"
+    },
+    {
+      "id": "b-next16-0108",
+      "at": "2027-01-08T23:00:00+09:00",
+      "text": "Notes from moving an AI SaaS to Next.js 16: Node 20.9, Turbopack builds, middleware renamed to proxy, async request APIs, next lint removed, next-env.d.ts out of git, and the AGENTS.md block next dev writes. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/upgrade-ai-saas-nextjs-15-to-16/"
+    },
+    {
+      "id": "b-refunds-0109",
+      "at": "2027-01-09T23:00:00+09:00",
+      "text": "Refunds in an AI product, where every request had a real cost: knowing the model cost per customer, a policy written in numbers, what the refund webhook changes, keeping usage history, and one query for refund abuse. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/refunds-ai-saas-usage-already-spent/"
+    },
+    {
+      "id": "b-noagent-0110",
+      "at": "2027-01-10T23:00:00+09:00",
+      "text": "When not to use an agent: fixed workflows, forms, one-shot transformations, lookups and exact values, what to build instead, and signs in your run data that an agent feature should be a single call. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/when-not-to-use-an-agent/"
+    },
+    {
+      "id": "b-events-0111",
+      "at": "2027-01-11T23:00:00+09:00",
+      "text": "Agents triggered by GitHub, Slack or your own webhooks: answer fast and queue the run, deduplicate by delivery id, map the event to a paying user, filter before any model call, and stop loops where the agent triggers itself. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/webhook-triggered-agent-runs/"
+    },
+    {
+      "id": "b-loadtest-0112",
+      "at": "2027-01-12T23:00:00+09:00",
+      "text": "Load testing an agent endpoint for free: a fake model server that streams real event shapes with your timing, the SDK pointed at it, a k6 script, and what to watch: connections, database pool and memory per stream. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/load-test-agent-endpoint-fake-claude/"
+    },
+    {
+      "id": "b-audit-0113",
+      "at": "2027-01-13T23:00:00+09:00",
+      "text": "An audit log for agent actions: what goes in, one append-only table your app cannot rewrite, the entry written with the action, logging in the tool runner, a readable log for customers, and retention. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/audit-log-agent-tool-actions/"
+    },
+    {
+      "id": "b-grandfather-0114",
+      "at": "2027-01-14T23:00:00+09:00",
+      "text": "Changing prices in an AI product without breaking promises: versioned plans, what grandfathering covers, new prices for new signups only, notice with numbers and a date, and margin per plan version in SQL. Questions go in the comments on the post; we answer there.",
+      "link": "https://agentwright.app/blog/grandfather-plans-price-change-ai-saas/"
     }
   ]
 }

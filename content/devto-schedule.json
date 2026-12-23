@@ -19,5 +19,11 @@
   {"slug": "large-tool-results-agent-token-costs", "date": "2026-12-22", "tags": ["ai", "llm", "typescript", "performance"]},
   {"slug": "agent-memory-across-conversations-claude", "date": "2026-12-25", "tags": ["ai", "postgres", "typescript", "llm"]},
   {"slug": "claude-effort-levels-per-route-cost", "date": "2026-12-27", "tags": ["ai", "llm", "typescript", "performance"]},
-  {"slug": "redact-personal-data-before-claude", "date": "2026-12-29", "tags": ["ai", "security", "privacy", "typescript"]}
+  {"slug": "redact-personal-data-before-claude", "date": "2026-12-29", "tags": ["ai", "security", "privacy", "typescript"]},
+  {"slug": "move-claude-product-to-new-model", "date": "2027-01-01", "tags": ["ai", "llm", "typescript", "saas"]},
+  {"slug": "deploy-nextjs-agent-saas-vercel-neon", "date": "2027-01-03", "tags": ["nextjs", "postgres", "webdev", "ai"]},
+  {"slug": "tool-timeouts-slow-tools-agent-loop", "date": "2027-01-05", "tags": ["ai", "typescript", "llm", "performance"]},
+  {"slug": "upgrade-ai-saas-nextjs-15-to-16", "date": "2027-01-08", "tags": ["nextjs", "typescript", "webdev", "react"]},
+  {"slug": "magic-link-sign-in-authjs-resend", "date": "2027-01-10", "tags": ["nextjs", "authentication", "typescript", "webdev"]},
+  {"slug": "load-test-agent-endpoint-fake-claude", "date": "2027-01-12", "tags": ["ai", "performance", "testing", "nextjs"]}
 ]

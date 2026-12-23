@@ -587,5 +587,113 @@
       "file": "lib/billing/polar-events.ts",
       "text": "The kit's lib/billing/polar-events.ts is a Polar handler of this kind, with its own polar_subscriptions table and event-time ordering; since version 0.6.2 it keeps Lemon Squeezy subscriptions in a table of their own (lemonsqueezy_subscriptions) and uses the Lemon Squeezy subscription id in subscription.migrated to find the user and record the take-over, which has not been run through a real switch: [see it on What's inside]."
     }
+  },
+  "move-claude-product-to-new-model": {
+    "text": "Agentwright Starter refuses a model without a price row before the API call (MISSING_PRICE in lib/billing/metering.ts), keeps every price as a dated row in lib/billing/pricing.ts and picks its default model from AGENT_MODEL. Version 0.6.3 added rows for Claude Opus 5.6 and Sonnet 5.6; the default stays Sonnet 5.5 until you switch.",
+    "files": [
+      "lib/billing/metering.ts",
+      "lib/billing/pricing.ts",
+      "lib/agent/loop.ts",
+      "evals/cases.ts"
+    ]
+  },
+  "tool-timeouts-slow-tools-agent-loop": {
+    "text": "Agentwright Starter's lib/agent/loop.ts runs every tool call of a turn in parallel and returns a failed tool as an is_error result, so one failure does not end the run. It has a 12-turn guard and passes the request's abort signal to the model call; per-tool timeouts are what this post adds.",
+    "files": [
+      "lib/agent/loop.ts",
+      "lib/agent/tools.ts"
+    ]
+  },
+  "agent-reply-in-user-language": {
+    "text": "Agentwright Starter keeps its system prompt in lib/agent/system-prompt.ts identical for every request, one of the rules in its AGENTS.md, so the cached prefix is shared by all users. Language settings and translated UI strings are not included.",
+    "files": [
+      "lib/agent/system-prompt.ts",
+      "AGENTS.md"
+    ]
+  },
+  "team-plans-shared-usage-pool-postgres": {
+    "text": "Agentwright Starter meters usage per user: every model call is a usage_events row with its cost in micro-USD, checked against the user's plan before each turn (lib/billing/metering.ts). It has no organizations or memberships; the team pool is what you would add on top.",
+    "files": [
+      "lib/billing/metering.ts",
+      "lib/db/schema.ts"
+    ]
+  },
+  "agent-handoff-to-human-support": {
+    "text": "Agentwright Starter defines tools with defineTool in lib/agent/tools.ts, with a zod schema checked before run is called, and stores conversations per user in Postgres. It ships no escalation tool or support tickets.",
+    "files": [
+      "lib/agent/tools.ts",
+      "lib/db/schema.ts"
+    ]
+  },
+  "record-replay-claude-streams-tests": {
+    "text": "Agentwright Starter's tests run without the Claude API: tests/tools.test.ts checks the tool definitions, and the database tests check metering against a real Postgres when TEST_DATABASE_URL is set. scripts/smoke-agent.ts is its one live check against the API, run by hand.",
+    "files": [
+      "tests/tools.test.ts",
+      "tests/metering.db.test.ts",
+      "scripts/smoke-agent.ts"
+    ]
+  },
+  "scheduled-agents-per-user-timetable": {
+    "text": "Agentwright Starter checks the user's plan cap before every agent turn and records each model call in usage_events (lib/billing/metering.ts), so a scheduled run built on its runAgent would be metered and capped like a chat request. It has no scheduler.",
+    "files": [
+      "lib/agent/loop.ts",
+      "lib/billing/metering.ts"
+    ]
+  },
+  "upgrade-ai-saas-nextjs-15-to-16": {
+    "text": "Agentwright Starter runs on Next.js 16 since version 0.5.0. Its docs/next16.md lists every change made in the kit and the steps to bring a project built on 0.4.x up to date; no file under app/, components/ or lib/ had to change.",
+    "files": [
+      "docs/next16.md",
+      "next.config.ts",
+      "package.json"
+    ]
+  },
+  "refunds-ai-saas-usage-already-spent": {
+    "text": "Agentwright Starter records the cost of every model call per user in usage_events (lib/billing/metering.ts) and changes a user's plan only from verified webhooks, with the same result when an event arrives twice or late (lib/billing/polar-events.ts).",
+    "files": [
+      "lib/billing/metering.ts",
+      "lib/billing/polar-events.ts",
+      "app/api/webhooks/polar/route.ts"
+    ]
+  },
+  "when-not-to-use-an-agent": {
+    "text": "Agentwright Starter has one agent route, POST /api/agent in app/api/agent/route.ts, built on the loop in lib/agent/loop.ts. Plan and usage are shown on their own pages (app/usage/page.tsx, app/pricing/page.tsx) instead of being asked of the model.",
+    "files": [
+      "app/api/agent/route.ts",
+      "lib/agent/loop.ts",
+      "app/usage/page.tsx"
+    ]
+  },
+  "webhook-triggered-agent-runs": {
+    "text": "Agentwright Starter verifies each billing webhook's signature on the raw body before parsing it and gives the same result when a delivery arrives twice (app/api/webhooks/polar/route.ts, lib/billing/polar-events.ts). Agent runs started by GitHub or Slack events are not included.",
+    "files": [
+      "app/api/webhooks/polar/route.ts",
+      "lib/billing/polar-events.ts",
+      "lib/billing/polar.ts"
+    ]
+  },
+  "load-test-agent-endpoint-fake-claude": {
+    "text": "Agentwright Starter streams each run over SSE from app/api/agent/route.ts and refuses a model without a price row before the API call (lib/billing/metering.ts), so a load test against a fake model needs a price row for it in the test database.",
+    "files": [
+      "app/api/agent/route.ts",
+      "lib/billing/metering.ts",
+      "lib/agent/loop.ts"
+    ]
+  },
+  "audit-log-agent-tool-actions": {
+    "text": "Agentwright Starter registers tools in one place (defineTool in lib/agent/tools.ts) and runs them from one loop (lib/agent/loop.ts), which is where an audit wrapper would go. It ships no audit log table.",
+    "files": [
+      "lib/agent/tools.ts",
+      "lib/agent/loop.ts"
+    ]
+  },
+  "grandfather-plans-price-change-ai-saas": {
+    "text": "Agentwright Starter keeps plans in a plans table with a monthly token cap and a per-minute request limit (lib/db/schema.ts, set by npm run db:seed), and its model prices are dated rows that are never edited (lib/billing/pricing.ts, docs/pricing.md).",
+    "files": [
+      "lib/db/schema.ts",
+      "scripts/seed.ts",
+      "lib/billing/pricing.ts",
+      "docs/pricing.md"
+    ]
   }
 }
