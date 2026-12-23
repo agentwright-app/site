@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-22",
   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
   "currency": "USD",
   "unit": "per million tokens",
@@ -15,13 +15,32 @@
       "cacheRead": 0.2
     },
     {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "input": 4,
+      "output": 20,
+      "cacheWrite5m": 5,
+      "cacheWrite1h": 8,
+      "cacheRead": 0.2
+    },
+    {
       "id": "claude-opus-5-5",
       "name": "Claude Opus 5.5",
       "input": 4,
       "output": 20,
       "cacheWrite5m": 5,
       "cacheWrite1h": 8,
-      "cacheRead": 0.2
+      "cacheRead": 0.2,
+      "replacedBy": "claude-opus-5-6"
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "input": 2,
+      "output": 10,
+      "cacheWrite5m": 2.5,
+      "cacheWrite1h": 4,
+      "cacheRead": 0.1
     },
     {
       "id": "claude-sonnet-5-5",
@@ -30,7 +49,8 @@
       "output": 10,
       "cacheWrite5m": 2.5,
       "cacheWrite1h": 4,
-      "cacheRead": 0.1
+      "cacheRead": 0.1,
+      "replacedBy": "claude-sonnet-5-6"
     },
     {
       "id": "claude-haiku-5-5",

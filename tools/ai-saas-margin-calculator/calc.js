@@ -1,6 +1,6 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var DEF = { price: 20, target: 70, feePct: 5, feeFix: 0.5, other: 0.5, model: "claude-sonnet-5-5", req: 300, inp: 4000, out: 600, cache: 60 };
+  var DEF = { price: 20, target: 70, feePct: 5, feeFix: 0.5, other: 0.5, model: "claude-sonnet-5-6", req: 300, inp: 4000, out: 600, cache: 60 };
   var ids = Object.keys(DEF);
   var P;
   try { P = JSON.parse($("pricing-data").textContent); } catch (e) { P = null; }

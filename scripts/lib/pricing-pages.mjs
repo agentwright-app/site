@@ -89,6 +89,12 @@ ${extra.hubHtml}
   urls.push(`${SITE}/pricing/claude/`);
 
   // ---------- one page per model ----------
+  const successorNote = (m) => {
+    const next = m.replacedBy && models.find((o) => o.id === m.replacedBy);
+    return next
+      ? `<p>A newer model, <a href="/pricing/claude/${next.id}/">${esc(next.name)}</a>, costs the same: $${next.input} / $${next.output} per million tokens. ${esc(m.name)} can still be called with its model id.</p>`
+      : "";
+  };
   for (const m of models) {
     const others = models.filter((o) => o.id !== m.id);
     const ex = EXAMPLES.map((e) => {
@@ -103,7 +109,7 @@ ${extra.hubHtml}
     const compare = others
       .map((o) => {
         const r = (o.input + o.output) / (m.input + m.output);
-        const word = r > 1 ? `${+r.toFixed(1)}× the price of ${esc(m.name.replace("Claude ", ""))}` : `${+(1 / r).toFixed(1)}× cheaper than ${esc(m.name.replace("Claude ", ""))}`;
+        const word = r === 1 ? `the same price as ${esc(m.name.replace("Claude ", ""))}` : r > 1 ? `${+r.toFixed(1)}× the price of ${esc(m.name.replace("Claude ", ""))}` : `${+(1 / r).toFixed(1)}× cheaper than ${esc(m.name.replace("Claude ", ""))}`;
         return `<li><a href="/pricing/claude/${o.id}/">${esc(o.name)}</a>: $${o.input} / $${o.output}, about ${word} for the same tokens.</li>`;
       })
       .join("");
@@ -130,6 +136,7 @@ ${extra.hubHtml}
 ${m.longPrompt ? `<tr><td>Prompts over ${m.longPrompt.thresholdTokens.toLocaleString("en-US")} tokens: input / output</td><td>$${m.longPrompt.input} / $${m.longPrompt.output}</td></tr>` : ""}
 </tbody></table>
 <p>Model id: <code>${m.id}</code></p>
+${successorNote(m)}
 <h2>What it costs in practice</h2>
 <table><thead><tr><th>Request</th><th>One request</th><th>1,000 requests</th><th>One request, Batch API</th></tr></thead><tbody>${ex}</tbody></table>
 <h2>Prompt caching example</h2>
