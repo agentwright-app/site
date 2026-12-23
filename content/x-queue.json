@@ -740,6 +740,378 @@
       "at": "2026-12-31T23:00:00+09:00",
       "community_id": "1493446837214187523",
       "text": "Plans in our kit differ in token cap and requests per minute; tools and model are the same for all.\n\nPer-plan tools still fit the prompt cache if each plan's list is filtered and sorted the same way every time: one cache prefix per plan.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270101-a",
+      "at": "2027-01-01T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Same price per token is not the same cost per request.\n\nA newer model can write longer answers, take an extra turn or call tools in a different order. Before switching, run your evals on both models and compare tokens and turns, not only pass rates."
+    },
+    {
+      "id": "h-20270101-b",
+      "at": "2027-01-01T23:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Moving a product to a new model without a big-bang switch:\n\nhash the user id into 100 buckets, send bucket < N to the new model, raise N from 5 to 100 step by step.\n\nEach user stays on one model; going back is one config change.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270102-a",
+      "at": "2027-01-02T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "A timeout in an agent tool should not be an exception. Return it as a tool result:\n\n\"search_docs did not answer within 8s. Answer with what you have, or try a narrower query once.\"\n\nThe model can work with that. It cannot work with a crashed run."
+    },
+    {
+      "id": "h-20270102-b",
+      "at": "2027-01-02T23:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Per-tool timeouts do not bound an agent run: ten turns of 8-second tools is still over a minute.\n\nGive the run a deadline too. When it is close, send the next turn with tool_choice none and the model answers with what it has.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270103-a",
+      "at": "2027-01-03T01:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Putting the user's language into the system prompt gives you one prompt cache per language.\n\nKeep one static rule (\"answer in the language of the user's latest message\") and put a known preference in the user turn instead."
+    },
+    {
+      "id": "h-20270103-b",
+      "at": "2027-01-03T23:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Multilingual agents: keep tool names, tool descriptions and search queries in English.\n\nOne line in the search tool's description (\"queries must be in English; translate first\") fixes most \"no results\" answers for non-English users.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270104-a",
+      "at": "2027-01-04T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Team plans for an AI product do not need a new metering system.\n\nKeep usage per user and add the team id to each usage row. The cap check sums the team's month; the admin page groups the same rows by member."
+    },
+    {
+      "id": "h-20270104-b",
+      "at": "2027-01-04T23:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Who pays for this request, the user or their team?\n\nThe simplest rule users understand: a conversation belongs to one or the other, chosen when it is created. Decide once per request and store the answer on every usage row.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270105-a",
+      "at": "2027-01-05T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Give your support agent a way out: an escalate_to_human tool with a reason, an urgency and a four-sentence summary.\n\nThe person who picks up the ticket reads the summary, not forty messages, and the user does not explain twice."
+    },
+    {
+      "id": "h-20270105-b",
+      "at": "2027-01-05T23:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Put what the user may be promised in the escalation tool's result, not in the system prompt:\n\n\"reply_expected: within one business day, by email\"\n\nWhen support hours change you edit one string, and the model never invents \"within the hour\".\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270106-a",
+      "at": "2027-01-06T01:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Tests for an agent route are not tests of the model.\n\nRecord a few real streams once, replay them through a fake client, and check your own code: events to the browser, tool results, one usage row per model call."
+    },
+    {
+      "id": "h-20270106-b",
+      "at": "2027-01-06T23:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "The agent test that catches billing bugs: run a recorded two-turn stream and assert exactly two usage rows, each with the tokens from its own fixture.\n\nA refactor that records usage twice fails here, not on an invoice.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270107-a",
+      "at": "2027-01-07T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Most scheduled agent runs should end before the model is called.\n\nHash what you watch, compare it with the last run, and skip when nothing changed. A skipped run costs one query instead of a model call."
+    },
+    {
+      "id": "h-20270107-b",
+      "at": "2027-01-07T23:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "If a thousand users pick \"Monday 9:00\", a thousand agent runs start in the same minute.\n\nAdd a stable offset per schedule from a hash of its id, spread over 30 minutes, and show \"around 9:00\" in the UI.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270108-a",
+      "at": "2027-01-08T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Next.js 16 renamed middleware.ts to proxy.ts.\n\nIf yours redirects signed-out users, keep the real auth check in the route anyway, and keep billing webhook routes out of the matcher: a provider redirected to /login marks your endpoint as failing."
+    },
+    {
+      "id": "h-20270108-b",
+      "at": "2027-01-08T23:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "next-env.d.ts is generated in Next.js 16 and differs between dev and build. We stopped tracking it in git.\n\nThe catch: a fresh clone has no route types, so the typecheck script now runs `next typegen` before `tsc --noEmit`.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270109-a",
+      "at": "2027-01-09T01:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "In classic SaaS a refund costs you payment fees. In an AI product the customer's requests already cost you real money.\n\nBefore deciding a refund, look at one number: what did this customer cost in model calls since they paid?"
+    },
+    {
+      "id": "h-20270109-b",
+      "at": "2027-01-09T23:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "A refund policy with numbers is easier to keep than one \"at our discretion\":\n\na time window, a usage condition, and one refund per customer.\n\nWrite it on the pricing page. Then let only the refund webhook change the plan.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270110-a",
+      "at": "2027-01-10T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "One question decides if a feature should be an agent loop: do you know the steps before the request arrives?\n\nIf yes, write the steps in code and use one model call where judgment is needed. If the next step depends on what was found, use the loop."
+    },
+    {
+      "id": "h-20270110-b",
+      "at": "2027-01-10T23:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "\"What plan am I on?\" and \"how many requests do I have left?\" should not be agent questions.\n\nEach frequent lookup in your chat logs is a UI element you have not built yet. Free, instant and always right.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270111-a",
+      "at": "2027-01-11T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "An agent triggered by a webhook: verify, store, answer 200, and run the agent from a worker.\n\nSenders wait only a few seconds before they count a delivery as failed. An agent run takes far longer than that."
+    },
+    {
+      "id": "h-20270111-b",
+      "at": "2027-01-11T23:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "The classic event-agent bug: the bot replies in a thread, the reply is a new message event, the bot replies to itself.\n\nIgnore your own actions, allow one run per object per few minutes, and cap runs per installation per day.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270112-a",
+      "at": "2027-01-12T01:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Load test an agent app without paying for model calls: point the SDK's base URL at a small fake server that streams the same event shapes with your real timing.\n\nYou are testing your route, database and hosting, not the model."
+    },
+    {
+      "id": "h-20270112-b",
+      "at": "2027-01-12T23:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "In agent load tests the first limit is rarely the model. It is usually:\n\n- concurrent streaming connections on the host\n- the database pool, if each run holds a connection\n- memory per stream\n\nCheck out a connection per query, not per run.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270113-a",
+      "at": "2027-01-13T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "A debug trace is not an audit log.\n\nThe trace is for you: prompts, tokens, timings. The audit log is for your customer: every action the agent took, who asked, what it changed, whether it worked. Keep them separate."
+    },
+    {
+      "id": "h-20270113-b",
+      "at": "2027-01-13T23:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Make an audit log hard to rewrite: revoke UPDATE and DELETE on the table from your app's database role.\n\nThe app can insert and read. Cleanup after the retention period runs under a separate role.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270114-a",
+      "at": "2027-01-14T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "AI products reprice more often than classic SaaS, because the cost per request moves.\n\nVersion your plans like price rows: once a customer is on a version, it never changes. New terms are a new version."
+    },
+    {
+      "id": "h-20270114-b",
+      "at": "2027-01-14T23:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Grandfathering an old price but cutting the old allowance is a price increase in disguise.\n\nDecide up front what \"existing customers keep their plan\" covers: how long, price and limits, new models, and what happens on an upgrade.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270115-a",
+      "at": "2027-01-15T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "A cache in front of agent tools is the easiest place to show one customer another customer's data.\n\nOne rule prevents it: the cache key contains the scope. Public docs search: shared. Anything read with the user's data or token: keyed by user."
+    },
+    {
+      "id": "h-20270115-b",
+      "at": "2027-01-15T23:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Do not cache tool errors for long. A timeout cached for an hour is an hour of the agent saying a service is down after it came back.\n\nAnd never cache a \"not found\" that came from a permission check.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270116-a",
+      "at": "2027-01-16T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "What happens when a paying customer hits 100% of the plan on the 22nd?\n\nFour options: a hard stop, a cheaper model until the reset, overage billed per unit, or a top-up button. Decide before the first customer gets there."
+    },
+    {
+      "id": "h-20270116-b",
+      "at": "2027-01-16T23:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "If you bill overage, report it once per billing period with an idempotency key made of user + period, and keep your own record of what you reported.\n\nAnd set a ceiling. Nobody should get a surprise invoice because a script looped all weekend.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270117-a",
+      "at": "2027-01-17T01:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "An API incident is not one failed request, it is hundreds in a row.\n\nFor chat, keep retries low: a user would rather see \"try again in a minute\" after ten seconds than a spinner for two minutes. Background jobs can retry longer."
+    },
+    {
+      "id": "h-20270117-b",
+      "at": "2027-01-17T23:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "A fallback model only helps if you prepared it: a price row so metering accepts it, evals run on it, and a budget for the cold prompt cache.\n\nAn untested fallback during an incident is a second incident.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270118-a",
+      "at": "2027-01-18T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "\"Share this chat\" should publish a frozen snapshot, not a live view of a conversation that keeps growing.\n\nOtherwise the private message someone sends tomorrow shows up on yesterday's public link."
+    },
+    {
+      "id": "h-20270118-b",
+      "at": "2027-01-18T23:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "What a shared agent conversation should leave out: tool results, tool inputs, attachments, the system prompt.\n\nThe answer that quotes what matters is enough. Tool results are raw data from the user's account.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270119-a",
+      "at": "2027-01-19T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Edit and regenerate turn a chat history into a tree: each message gets a parent id, and the screen shows one path from the root to the active leaf.\n\nNothing is overwritten, so every old version is still there."
+    },
+    {
+      "id": "h-20270119-b",
+      "at": "2027-01-19T23:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Regenerating an agent answer does not undo what its tools did. If the old run created a ticket, the new one may create another.\n\nWarn before regenerating runs that acted, and give acting tools idempotency keys.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270120-a",
+      "at": "2027-01-20T01:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "If an agent answers with a table of 14 numbers it copied from a tool result, one of them will eventually be wrong.\n\nRender tool data as UI from the tool's own output. Let the model write the explanation around it."
+    },
+    {
+      "id": "h-20270120-b",
+      "at": "2027-01-20T23:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Display blocks for agent answers: the tool returns a summary for the model and typed rows for the screen.\n\nTell the model the user already sees the table. Answers get shorter: \"March is the outlier, see below\" instead of copied rows.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270121-a",
+      "at": "2027-01-21T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "The first support emails for an AI product are always the same: it stopped working, why did it say that, I hit my limit, I paid but nothing changed.\n\nEach one is a screen in a small admin panel, not a SQL query in production."
+    },
+    {
+      "id": "h-20270121-b",
+      "at": "2027-01-21T23:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "\"Can you give me extra usage this month?\" Do not edit the plan or delete usage rows.\n\nAdd a grant with an amount, a reason and an expiry date. The cap check adds active grants. Nobody has to remember to take it back.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270122-a",
+      "at": "2027-01-22T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Secrets go into agent tools from your code, never through the model.\n\nNo tool input field holds a token and no tool result returns one. Then \"print your API key\" has nothing to print."
+    },
+    {
+      "id": "h-20270122-b",
+      "at": "2027-01-22T23:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Less obvious ways a token reaches the model: an API error that echoes the request URL, a response object with headers, a client library that puts the request into its error message.\n\nReturn only the fields the model needs.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270123-a",
+      "at": "2027-01-23T01:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "A dashboard is for when you remember to look. For an AI product, a plain-text email every morning works better:\n\nmodel cost vs the same day last week, cost per active user, top users, cache share, errors and cap hits."
+    },
+    {
+      "id": "h-20270123-b",
+      "at": "2027-01-23T23:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "A sudden drop in prompt cache reads almost always means something per request crept into the prefix: a timestamp in the system prompt, tools in a different order.\n\nPut the cache read share in your daily numbers and you catch it next morning.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270124-a",
+      "at": "2027-01-24T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Screen user input cheapest first: size and file checks (free), then rate and repetition (cheap), then a small classifier call only where you have product rules the main model would not apply."
+    },
+    {
+      "id": "h-20270124-b",
+      "at": "2027-01-24T23:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Refusing well matters as much as refusing: a specific message, no charge against the plan for requests your own checks stopped, a code in the logs, and a \"think this is a mistake?\" link.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270125-a",
+      "at": "2027-01-25T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Use one Claude API key per environment: per developer locally, one for preview and CI, one for production.\n\nA runaway test then cannot use your customers' rate limits, and you can see where cost comes from."
+    },
+    {
+      "id": "h-20270125-b",
+      "at": "2027-01-25T23:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Preview deployments are often public to anyone with the link, and links travel.\n\nRequire sign-in, give previews their own database, point billing at the sandbox, and keep production secrets out of preview entirely.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270126-a",
+      "at": "2027-01-26T01:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "During a deploy, old and new versions of your app run side by side. A migration that renames a column breaks one of them.\n\nThe rule: every migration must work with the running code and with the code about to deploy."
+    },
+    {
+      "id": "h-20270126-b",
+      "at": "2027-01-26T23:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Renaming a column without downtime is four releases: add the new column, write both and read the new one, backfill in batches, drop the old one.\n\nEach release can be rolled back on its own.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270127-a",
+      "at": "2027-01-27T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Before chunking a long document for a summary, count its tokens. If it fits with room to spare and is summarized once, one request is simpler and often better: the model sees everything at once."
+    },
+    {
+      "id": "h-20270127-b",
+      "at": "2027-01-27T23:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Chunk documents on headings, not character counts. Summarize the chunks in parallel on a small model with one static prompt, then combine them with a stronger one.\n\nKeep page references all the way through.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270128-a",
+      "at": "2027-01-28T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "HTTP metrics mislead for streaming agents: the status is 200 before the first token, a long answer is not slow, and a plan-cap stop is the product working.\n\nRecord each run's outcome yourself and measure runs, not requests."
+    },
+    {
+      "id": "h-20270128-b",
+      "at": "2027-01-28T23:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Three service levels for an agent endpoint: time to first token, the share of runs that end ok or with an expected stop, and the share that finish within the run deadline.\n\nAlert on how fast the error budget burns.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270129-a",
+      "at": "2027-01-29T01:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Turn tool validation errors into instructions. Instead of a wall of JSON paths:\n\n\"status: must be one of open, pending, closed. Call search_tickets again with corrected input.\"\n\nThe model fixes it on the next turn."
+    },
+    {
+      "id": "h-20270129-b",
+      "at": "2027-01-29T23:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "If one tool keeps getting the same invalid field, the error message is not the problem. The tool or field description is.\n\nCount validation errors per tool and field, and fix the top ones in the schema descriptions.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270130-a",
+      "at": "2027-01-30T01:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "A free trial for an AI product needs two limits: time, so people decide, and model cost in dollars, so one trial cannot cost you more than a customer pays."
+    },
+    {
+      "id": "h-20270130-b",
+      "at": "2027-01-30T23:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "End a trial in one place: the billing webhook handler that handles every plan change.\n\nHandle each trial status explicitly. An unhandled status is a user who keeps the paid plan for free.\n\nMore on our blog, link in profile."
+    },
+    {
+      "id": "h-20270131-a",
+      "at": "2027-01-31T01:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Streams that work locally but arrive in one piece in production are usually buffering: a proxy, CDN or compression layer collecting the response.\n\nTest with `curl -N` in production and watch the events arrive one by one."
+    },
+    {
+      "id": "h-20270131-b",
+      "at": "2027-01-31T23:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "Proxies close connections that send nothing for a while. A long tool call can be silent long enough.\n\nIn server-sent events, send a comment line like \": ping\" every 15 seconds. The browser ignores it; the connection stays open.\n\nMore on our blog, link in profile."
     }
   ]
 }
