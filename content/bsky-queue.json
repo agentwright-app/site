@@ -605,6 +605,12 @@
       "at": "2027-01-31T23:00:00+09:00",
       "text": "Hosting a streaming agent route: maximum request duration, idle timeouts and heartbeats, buffering and compression, cold starts, paying for time spent waiting on the model, and moving long runs to a worker. Questions go in the comments on the post; we answer there.",
       "link": "https://agentwright.app/blog/hosting-streaming-agent-routes/"
+    },
+    {
+      "id": "r-20261224-1",
+      "at": "2026-12-24T16:00:00+09:00",
+      "text": "Agreed, both belong in the tests: a call with the revoked key gets a 401, and the usage query for that key id still returns its rows and cost. How those usage rows are written: https://agentwright.app/blog/meter-claude-api-costs-per-user-nextjs/",
+      "reply_to": "at://did:plc:uhu2pey3lt44nnr4rtxgpuoc/app.bsky.feed.post/3n5dxtkyosz2i"
     }
   ]
 }
