@@ -688,6 +688,12 @@
       "text": "The tool list our kit sends to Claude is sorted by name on every request.\n\nWhy: the prompt cache is a byte-exact prefix match. An MCP server listing its tools in a different order would quietly turn every cache read into a full-price write."
     },
     {
+      "id": "t-20261227-1",
+      "at": "2026-12-27T01:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Effort is a price setting, not only a quality setting.\n\nOpus 5.6 output is $20 per million tokens. Say a task uses 6,000 output tokens on low effort and 25,000 on max (a hypothetical):\n\nlow: $0.12\nmax: $0.50\n\nSet effort per step. Keep max for steps your evals show need it."
+    },
+    {
       "id": "h-20261227-b",
       "at": "2026-12-27T23:00:00+09:00",
       "community_id": "1670204079619055616",
@@ -698,6 +704,12 @@
       "at": "2026-12-28T01:00:00+09:00",
       "community_id": "1838763245567369450",
       "text": "Thinking tokens are billed as output, even when you never show them.\n\nOn Sonnet 5.5 that's $10 per million. A 400-token answer after 3,000 tokens of thinking pays for 3,400.\n\nSet effort per route and compare cost per passed task, not per call."
+    },
+    {
+      "id": "t-20261228-1",
+      "at": "2026-12-28T02:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "Our kit never estimates tokens. Each turn’s cost comes from the usage block the API returns: input, output, cache read, cache write.\n\nFour numbers, times the price row for that model and date, stored as one usage row.\n\nIf a dashboard and the API disagree, the API wins."
     },
     {
       "id": "h-20261228-b",
@@ -722,6 +734,12 @@
       "at": "2026-12-30T01:00:00+09:00",
       "community_id": "1493446837214187523",
       "text": "Our kit's /api/agent stops the Claude run when the browser disconnects: the request's abort signal goes straight into the loop.\n\nSimple and cheap. The trade-off: a dropped mobile connection loses the answer, and the user asks again."
+    },
+    {
+      "id": "t-20261230-1",
+      "at": "2026-12-30T02:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "A new model with your old prompt is not a fair test.\n\nRules written to fix an older model’s habits can make the new one worse, and you pay for them every turn.\n\nRun your evals twice: old prompt, then with those rules removed. Keep only lines that still change a result."
     },
     {
       "id": "h-20261230-b",
