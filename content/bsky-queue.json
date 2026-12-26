@@ -611,6 +611,12 @@
       "at": "2026-12-24T16:00:00+09:00",
       "text": "Agreed, both belong in the tests: a call with the revoked key gets a 401, and the usage query for that key id still returns its rows and cost. How those usage rows are written: https://agentwright.app/blog/meter-claude-api-costs-per-user-nextjs/",
       "reply_to": "at://did:plc:uhu2pey3lt44nnr4rtxgpuoc/app.bsky.feed.post/3n5dxtkyosz2i"
+    },
+    {
+      "id": "r-20261226-1",
+      "at": "2026-12-26T16:00:00+09:00",
+      "text": "Agreed. Effort mostly moves output tokens, so the useful number is cost per passed eval case. A lower effort that fails more often and needs a retry can end up costing more per finished task than the higher setting it replaced.",
+      "reply_to": "at://did:plc:rzczjdkrayhkpbwxkdo7bnec/app.bsky.feed.post/3n5isjx54vg2d"
     }
   ]
 }
