@@ -46,7 +46,7 @@ When a request reaches a breakpoint, the API looks for an entry for that exact p
 
 **Lifetime.** An entry lives for five minutes by default, and each read refreshes it at no extra cost. A one-hour lifetime is requested with `"ttl": "1h"`. The lifetime counts from the start of the request that writes or reads the entry, so time spent generating a long answer uses part of it.[^1]
 
-**Minimum size.** A prefix shorter than a model-specific minimum is processed without caching, and no error is returned. On 26 December 2026 the documentation listed 512 [[tokens|tokens]] for Claude Opus 5.6 and 5.5, Claude Sonnet 5.6 and 5.5, and Claude Haiku 5.5, and between 1,024 and 4,096 tokens for several older models.[^1]
+**Minimum size.** A prefix shorter than a model-specific minimum is processed without caching, and no error is returned. On 26 December 2026 the documentation listed 512 [[tokens|tokens]] for models including Claude Opus 5.6 and 5.5, Sonnet 5.6 and 5.5, Haiku 5.5 and Fable 5.2, and between 1,024 and 4,096 tokens for several older models.[^1]
 
 **Isolation.** Different organizations never share cache entries, even for identical prompts. On the Claude API, entries are also separated by workspace.[^1]
 

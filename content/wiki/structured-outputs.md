@@ -34,6 +34,9 @@ sources:
   - title: Troubleshooting structured outputs - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting
     read: 2026-12-26
+  - title: Structured outputs SDK helpers - Claude API Docs
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers
+    read: 2026-12-26
 updated: 2026-12-26
 publish: 2026-12-20
 ---
@@ -57,13 +60,13 @@ They can be combined in one request, for an agent that needs valid tool calls al
 
 The schema follows [[json-schema|JSON Schema]], restricted to a documented subset. The API compiles it, so the first request with a new schema has extra latency. On Claude 5.5 and earlier models the result is a grammar, cached for 24 hours from its last use; changing the schema's structure, or the set of tools when both features are used, invalidates that cache, while editing only `description` fields does not.[^7] On later models any change to a JSON output schema, a `description` included, compiles it again.[^6] The API also adds a system prompt describing the format, which costs input tokens, and changing `output_config.format` invalidates the prompt cache for the conversation.[^1]
 
-The grammar covers only the model's direct output. Thinking and tool calls are not held to the response format, and the grammar state resets between sections.[^1]
+The response format covers only the model's direct output; thinking and tool calls are not held to it.[^1] On Claude 5.5 and earlier models the grammar state resets between these sections.[^7]
 
 ![A response with three parts: a thinking block, unconstrained; a tool_use block whose input follows the tool's schema when strict is true; and a text block that follows output_config.format](figure:structured-outputs-scope.svg "Each feature constrains its own part of the response.")
 
 ### The subset
 
-As documented on 23 December 2026, supported features include all basic types, `enum` and `const`, `anyOf` and `allOf` (with exceptions), `$ref` and `$defs`, `required`, a list of string formats such as `date`, `email` and `uuid`, and `minItems` of 0 or 1. Every object needs `additionalProperties: false`. Not supported: recursive schemas, `oneOf`, `not`, numerical constraints (`minimum`, `maximum`, `multipleOf`), array constraints other than that `minItems`, and external `$ref`. An unsupported feature returns a 400 error. `minLength` and `maxLength` are accepted but not enforced, so string lengths have to be checked in code.[^6] On models later than Claude 5.5, most keywords that are not part of JSON Schema, such as `nullable`, also return a 400 error.[^6] Most SDK helpers work around the gaps by removing such constraints and copying them into the field description, and the helpers that validate responses check them against the original schema.[^1]
+As documented on 26 December 2026, supported features include all basic types, `enum` and `const`, `anyOf` and `allOf` (with exceptions), `$ref` and `$defs`, `required`, a list of string formats such as `date`, `email` and `uuid`, and `minItems` of 0 or 1. Every object needs `additionalProperties: false`. Not supported: recursive schemas through `$defs` or `definitions`, `oneOf`, `not`, numerical constraints (`minimum`, `maximum`, `multipleOf`), array constraints other than that `minItems`, and external `$ref`. An unsupported feature returns a 400 error. A reference to the root schema (`"$ref": "#"`) is accepted, although recursion is not supported. `minLength` and `maxLength` are accepted but not enforced, so string lengths have to be checked in code.[^6] On models later than Claude 5.5, most keywords that are not part of JSON Schema, such as `nullable`, also return a 400 error.[^6] Most SDK helpers work around the gaps by removing such constraints and copying them into the field description, and the helpers that validate responses check them against the original schema.[^9]
 
 There are also complexity limits per request. On Claude 5.5 and earlier models they are 20 strict tools, 24 optional parameters and 16 parameters with union types, counted across all strict schemas together; on later models the only fixed limit is 256 strict tools.[^6][^7] On all models, schemas that pass these limits can still exceed internal size limits, and the request then fails with "Schema is too complex for compilation."[^6]
 
@@ -72,7 +75,7 @@ There are also complexity limits per request. On Claude 5.5 and earlier models t
 | Situation | Signal | Output |
 |---|---|---|
 | Normal completion | `end_turn` | matches the schema |
-| Safety refusal | `stop_reason: "refusal"`, HTTP 200 | may not match; tokens billed |
+| Safety refusal | `stop_reason: "refusal"`, HTTP 200 | may not match; generated tokens billed |
 | Output limit | `stop_reason: "max_tokens"` | may be cut off; retry with a higher limit |
 | No matching output (models later than Claude 5.5) | `stop_reason: "schema_enforcement_failed"` | does not match; tokens billed[^8] |
 | `enum` or `const` strings (Claude 5.5 and earlier) | none | capitalization can differ, usually after a space[^7] |
@@ -156,7 +159,7 @@ The first schema would be rejected; the fixed one moves the minimum into the des
 ## Common mistakes
 
 - **Parsing before checking `stop_reason`.** Refusals and truncated responses are documented exceptions to the guarantee, and so is `schema_enforcement_failed` on later models.[^8]
-- **Relying on constraints that are not enforced.** A `minimum` moved into a description guides the model but does not bind it,[^1] and `minLength` and `maxLength` are accepted without effect;[^6] validation stays in code.
+- **Relying on constraints that are not enforced.** A `minimum` moved into a description guides the model but does not bind it,[^9] and `minLength` and `maxLength` are accepted without effect;[^6] validation stays in code.
 - **Exact string comparison of enum values.** On Claude 5.5 and earlier models, casing can differ.[^7]
 - **Maps with unknown keys.** With `additionalProperties: false`, an object without listed properties can only come back as `{}`; the documentation suggests an array of key–value items.[^6]
 - **Marking every tool strict.** On Claude 5.5 and earlier models, optional parameters and unions count against shared limits;[^7] the documentation advises making only critical tools strict.[^8]

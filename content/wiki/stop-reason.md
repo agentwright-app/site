@@ -86,9 +86,9 @@ Two more values belong to beta features and appear in the beta API reference.[^9
 
 **Refusals.** On a refusal, `stop_details.category` names the policy area. The categories listed on 26 December 2026 were `cyber`, `cryptanalysis`, `bio`, `frontier_llm`, `reasoning_extraction` and `general_harms`, and the category may also be `null`.[^2][^7] At that date, a refusal before any output was billed only for the `bio`, `frontier_llm` and `reasoning_extraction` categories,[^8] but counted against rate limits either way.[^3] The documentation advises branching on `stop_reason` itself rather than on the inner fields, which can be `null`.[^3]
 
-**Schema failures.** `schema_enforcement_failed` was introduced on 21 December 2026, together with Claude Opus 5.6 and Claude Sonnet 5.6.[^11] It can occur on models later than Claude 5.5 when a request uses [[structured-outputs|structured outputs]] or strict tools, and the documentation calls it rare.[^1] The response has status 200 and is billed, `stop_details` is `null`, and `content` can be empty or cut short. The documented recovery is to discard the response, keep it out of the conversation history and send the request again; if that fails too, to check that the prompt and the schema ask for the same thing.[^6]
+**Schema failures.** `schema_enforcement_failed` was introduced on 21 December 2026, together with Claude Opus 5.6 and Claude Sonnet 5.6.[^11] It can occur on models later than Claude 5.5 when a request uses [[structured-outputs|structured outputs]] or strict tools, and the documentation calls it rare.[^1] On the Claude API the response has status 200 and is billed, `stop_details` is `null`, and `content` can be empty or cut short. The documented recovery is to discard the response, keep it out of the conversation history and send the request again; if that fails too, to check that the prompt and the schema ask for the same thing.[^6]
 
-For testing, the documentation gives a schema in which every object must contain another one, so that no finite JSON can match.[^6] In tests on 26 December 2026, Claude Opus 5.6 and Sonnet 5.6 returned `schema_enforcement_failed` in all 12 requests that used this schema, as an output format or as the input of a strict tool. When a valid call to another tool came first, that call was still in `content`.
+For testing, the documentation gives a schema in which every object must contain another one, so that no finite JSON can match.[^6] In tests on 26 December 2026, Claude Opus 5.6 and Sonnet 5.6 returned `schema_enforcement_failed` in all 24 requests in which this schema was the output format or belonged to the only strict tool. In 24 more requests that asked for a valid call to another strict tool first, 22 ended the same way, and the other two ended with `tool_use` and only the valid call. The valid call was still in `content` in either case.
 
 **Streaming.** In a streamed response `stop_reason` is `null` in the opening `message_start` event and arrives in the `message_delta` event near the end; in a non-streamed response it is never `null`.[^2][^4]
 
@@ -149,7 +149,7 @@ schema_enforcement_failed -> discard-and-resend
 some_future_value         -> unknown stop_reason some_future_value: log and stop
 ```
 
-The two `max_tokens` samples show why the last block matters: the same stop reason calls for a retry in one case and a continuation in the other. The `schema_enforcement_failed` sample contains a complete tool call that must not be run.
+The two `max_tokens` samples show why the last block matters: the same stop reason calls for a retry in one case and a continuation in the other. With strict tools the guide advises the retry in both cases.[^1] The `schema_enforcement_failed` sample contains a complete tool call that must not be run.
 
 ## Common mistakes
 
