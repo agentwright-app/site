@@ -30,11 +30,11 @@ sources:
     read: 2026-12-11
   - title: Models overview - Claude API Docs
     url: https://platform.claude.com/docs/en/about-claude/models/overview
-    read: 2026-12-11
+    read: 2026-12-26
   - title: API versions - Claude API Docs
     url: https://platform.claude.com/docs/en/api/versioning
     read: 2026-12-11
-updated: 2026-12-13
+updated: 2026-12-26
 publish: 2026-12-13
 ---
 
@@ -67,7 +67,7 @@ The glossary notes that a pretrained model on its own is not inherently good at 
 ### Properties that matter in applications
 
 - **No memory between requests.** The model works from its context window, which the glossary calls its working memory and distinguishes from the training data.[^1] In chat-style APIs, a conversation continues because the application sends the earlier turns again with each request.
-- **A knowledge cutoff.** What the model knows comes from training data up to a date. The current Claude models listed on 11 December 2026 (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5) gave June 2026 as their reliable knowledge cutoff.[^7] Later facts reach the model only through the prompt or tools.
+- **A knowledge cutoff.** What the model knows comes from training data up to a date. On 26 December 2026 the documentation gave a reliable knowledge cutoff of October 2026 for Claude Opus 5.6 and Sonnet 5.6, and of June 2026 for Claude Fable 5.2 and Haiku 5.5.[^7] Later facts reach the model only through the prompt or tools.
 - **Variable output.** Choosing tokens involves sampling. The glossary states that outputs are not fully deterministic even at temperature 0.[^1] The Claude API version `2026-10-21` removed the `temperature`, `top_p` and `top_k` request parameters altogether; a request that sends them under that version is rejected with a 400 error.[^8]
 - **Fluent errors.** The glossary's description of an honest model, one that does not hallucinate or confabulate and acknowledges its uncertainty, names a failure that training aims to reduce:[^1] generated text can read as confident and still be wrong.
 

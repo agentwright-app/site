@@ -12,7 +12,7 @@ figure_caption: Everything in a request, and the reply, shares one token budget.
 sources:
   - title: Context windows - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/context-windows
-    read: 2026-12-10
+    read: 2026-12-26
   - title: Glossary (Context window) - Claude API Docs
     url: https://platform.claude.com/docs/en/about-claude/glossary
     read: 2026-12-10
@@ -28,7 +28,10 @@ sources:
   - title: Handle tool calls - Claude API Docs
     url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
     read: 2026-12-10
-updated: 2026-12-10
+  - title: Models overview - Claude API Docs
+    url: https://platform.claude.com/docs/en/about-claude/models/overview
+    read: 2026-12-26
+updated: 2026-12-26
 ---
 
 ## Overview
@@ -49,7 +52,7 @@ Prompt caching does not free space. Cached prefixes still occupy the window; cac
 
 ### Sizes
 
-On the Claude API, the current models listed as of 10 December 2026 (among them Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5) have a 1M-token context window, and other Claude models have 200k. A single request to a 1M-token model can generate up to 128k output tokens.[^1] Large attachments can hit separate request-size limits before the token limit is reached.[^1]
+As of 26 December 2026, the models the documentation lists as latest (Claude Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5) have a 1M-token context window on the Claude API, as do the other models from Claude 4.6 on; the Claude 4.5 models have 200k. A single request to a 1M-token model can generate up to 128k output tokens.[^7] Large attachments can hit separate request-size limits before the token limit is reached.[^1]
 
 ### What happens at the limit
 

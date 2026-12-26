@@ -12,7 +12,7 @@ figure_caption: The schema is compiled into a grammar that limits what the model
 sources:
   - title: Structured outputs - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
-    read: 2026-12-23
+    read: 2026-12-26
   - title: Strict tool use - Claude API Docs
     url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use
     read: 2026-12-15
@@ -27,14 +27,14 @@ sources:
     read: 2026-12-15
   - title: Structured outputs schema rules - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules
-    read: 2026-12-23
-  - title: Structured outputs on later models - Claude API Docs
-    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models
-    read: 2026-12-23
+    read: 2026-12-26
+  - title: Structured outputs on Claude 5.5 and earlier - Claude API Docs
+    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models
+    read: 2026-12-26
   - title: Troubleshooting structured outputs - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting
-    read: 2026-12-23
-updated: 2026-12-23
+    read: 2026-12-26
+updated: 2026-12-26
 publish: 2026-12-20
 ---
 
@@ -55,7 +55,7 @@ They can be combined in one request, for an agent that needs valid tool calls al
 
 ### Schema to grammar
 
-The schema follows [[json-schema|JSON Schema]], restricted to a documented subset. The API compiles it, so the first request with a new schema has extra latency. On Claude 5.5 and earlier models the result is a grammar, cached for 24 hours from its last use; changing the schema's structure, or the set of tools when both features are used, invalidates that cache, while editing only `description` fields does not.[^6] On later models any change to a JSON output schema, a `description` included, compiles it again.[^7] The API also adds a system prompt describing the format, which costs input tokens, and changing `output_config.format` invalidates the prompt cache for the conversation.[^1]
+The schema follows [[json-schema|JSON Schema]], restricted to a documented subset. The API compiles it, so the first request with a new schema has extra latency. On Claude 5.5 and earlier models the result is a grammar, cached for 24 hours from its last use; changing the schema's structure, or the set of tools when both features are used, invalidates that cache, while editing only `description` fields does not.[^7] On later models any change to a JSON output schema, a `description` included, compiles it again.[^6] The API also adds a system prompt describing the format, which costs input tokens, and changing `output_config.format` invalidates the prompt cache for the conversation.[^1]
 
 The grammar covers only the model's direct output. Thinking and tool calls are not held to the response format, and the grammar state resets between sections.[^1]
 
@@ -63,9 +63,9 @@ The grammar covers only the model's direct output. Thinking and tool calls are n
 
 ### The subset
 
-As documented on 23 December 2026, supported features include all basic types, `enum` and `const`, `anyOf` and `allOf` (with exceptions), `$ref` and `$defs`, `required`, a list of string formats such as `date`, `email` and `uuid`, and `minItems` of 0 or 1. Every object needs `additionalProperties: false`. Not supported: recursive schemas, `oneOf`, `not`, numerical constraints (`minimum`, `maximum`, `multipleOf`), array constraints other than that `minItems`, and external `$ref`. An unsupported feature returns a 400 error. `minLength` and `maxLength` are accepted but not enforced, so string lengths have to be checked in code.[^6] On models later than Claude 5.5, most keywords that are not part of JSON Schema, such as `nullable`, also return a 400 error.[^7] Most SDK helpers work around the gaps by removing such constraints and copying them into the field description, and the helpers that validate responses check them against the original schema.[^1]
+As documented on 23 December 2026, supported features include all basic types, `enum` and `const`, `anyOf` and `allOf` (with exceptions), `$ref` and `$defs`, `required`, a list of string formats such as `date`, `email` and `uuid`, and `minItems` of 0 or 1. Every object needs `additionalProperties: false`. Not supported: recursive schemas, `oneOf`, `not`, numerical constraints (`minimum`, `maximum`, `multipleOf`), array constraints other than that `minItems`, and external `$ref`. An unsupported feature returns a 400 error. `minLength` and `maxLength` are accepted but not enforced, so string lengths have to be checked in code.[^6] On models later than Claude 5.5, most keywords that are not part of JSON Schema, such as `nullable`, also return a 400 error.[^6] Most SDK helpers work around the gaps by removing such constraints and copying them into the field description, and the helpers that validate responses check them against the original schema.[^1]
 
-There are also complexity limits per request. On Claude 5.5 and earlier models they are 20 strict tools, 24 optional parameters and 16 parameters with union types, counted across all strict schemas together; on later models the only fixed limit is 256 strict tools. On all models, schemas that pass these limits can still exceed internal size limits, and the request then fails with "Schema is too complex for compilation."[^6]
+There are also complexity limits per request. On Claude 5.5 and earlier models they are 20 strict tools, 24 optional parameters and 16 parameters with union types, counted across all strict schemas together; on later models the only fixed limit is 256 strict tools.[^6][^7] On all models, schemas that pass these limits can still exceed internal size limits, and the request then fails with "Schema is too complex for compilation."[^6]
 
 ### What is not guaranteed
 
@@ -74,14 +74,14 @@ There are also complexity limits per request. On Claude 5.5 and earlier models t
 | Normal completion | `end_turn` | matches the schema |
 | Safety refusal | `stop_reason: "refusal"`, HTTP 200 | may not match; tokens billed |
 | Output limit | `stop_reason: "max_tokens"` | may be cut off; retry with a higher limit |
-| No matching output (models later than Claude 5.5) | `stop_reason: "schema_enforcement_failed"` | does not match; tokens billed[^7] |
-| `enum` or `const` strings (Claude 5.5 and earlier) | none | capitalization can differ, usually after a space[^8] |
+| No matching output (models later than Claude 5.5) | `stop_reason: "schema_enforcement_failed"` | does not match; tokens billed[^8] |
+| `enum` or `const` strings (Claude 5.5 and earlier) | none | capitalization can differ, usually after a space[^7] |
 
-The table follows the documentation's list of invalid outputs.[^1] On later models `enum` and `const` values match the schema exactly.[^7]
+The table follows the documentation's list of invalid outputs.[^8] On later models `enum` and `const` values match the schema exactly.[^6]
 
-Property order also depends on the model. Claude 5.5 and earlier models write properties in the order the schema lists them, required or not; they can skip an optional property, and cannot return to it after writing a later one.[^6] On later models an optional property can appear in any position in JSON outputs, and strict tool inputs can have any order.[^7] Marking every property as required and allowing `null`, or listing optional properties last, avoids lost values.[^6]
+Property order also depends on the model. Claude 5.5 and earlier models write properties in the order the schema lists them, required or not; they can skip an optional property, and cannot return to it after writing a later one.[^7] On later models an optional property can appear in any position in JSON outputs, and strict tool inputs can have any order.[^6] Marking every property as required and allowing `null`, or listing optional properties last, avoids lost values.[^7]
 
-![Flow after a response: if stop_reason is refusal or max_tokens, do not trust the shape; otherwise parse the JSON, then compare enum values without regard to case](figure:structured-outputs-check.svg "The guarantee holds for completed responses; the stop reason, and on some models enum casing, still need code.")
+![Flow after a response: if stop_reason is refusal, max_tokens or schema_enforcement_failed, do not trust the shape; otherwise parse the JSON, then compare enum values without regard to case](figure:structured-outputs-check.svg "The guarantee holds for completed responses; the stop reason, and on some models enum casing, still need code.")
 
 ### Relation to forced tool use
 
@@ -155,11 +155,11 @@ The first schema would be rejected; the fixed one moves the minimum into the des
 
 ## Common mistakes
 
-- **Parsing before checking `stop_reason`.** Refusals and truncated responses are documented exceptions to the guarantee,[^1] and so is `schema_enforcement_failed` on later models.[^7]
+- **Parsing before checking `stop_reason`.** Refusals and truncated responses are documented exceptions to the guarantee, and so is `schema_enforcement_failed` on later models.[^8]
 - **Relying on constraints that are not enforced.** A `minimum` moved into a description guides the model but does not bind it,[^1] and `minLength` and `maxLength` are accepted without effect;[^6] validation stays in code.
-- **Exact string comparison of enum values.** On Claude 5.5 and earlier models, casing can differ.[^8]
+- **Exact string comparison of enum values.** On Claude 5.5 and earlier models, casing can differ.[^7]
 - **Maps with unknown keys.** With `additionalProperties: false`, an object without listed properties can only come back as `{}`; the documentation suggests an array of key–value items.[^6]
-- **Marking every tool strict.** On Claude 5.5 and earlier models, optional parameters and unions count against shared limits;[^6] the documentation advises making only critical tools strict.[^1]
+- **Marking every tool strict.** On Claude 5.5 and earlier models, optional parameters and unions count against shared limits;[^7] the documentation advises making only critical tools strict.[^8]
 - **Combining with citations or prefill.** Both are documented as incompatible with JSON outputs.[^1]
 - **Changing the schema per request.** Each new structure compiles a new grammar and breaks the prompt cache.[^1]
 

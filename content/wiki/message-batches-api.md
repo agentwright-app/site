@@ -12,7 +12,7 @@ figure_caption: A batch is in progress, possibly canceling, then ended; each req
 sources:
   - title: Batch processing - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/batch-processing
-    read: 2026-12-15
+    read: 2026-12-26
   - title: Retrieve Message Batch results - Claude API Reference
     url: https://platform.claude.com/docs/en/api/messages/batches/results
     read: 2026-12-15
@@ -28,7 +28,7 @@ sources:
   - title: Claude Developer Platform release notes - Claude API Docs
     url: https://platform.claude.com/docs/en/release-notes/api
     read: 2026-12-15
-updated: 2026-12-22
+updated: 2026-12-26
 publish: 2026-12-22
 ---
 
@@ -69,7 +69,7 @@ Results are typed as in the batch guide and results reference;[^1][^2] a failed 
 
 All batch usage, input and output, costs half the standard price. On the pricing page read on 15 December 2026, Claude Sonnet 5.5 cost $2 and $10 per million input and output tokens normally, and $1 and $5 in a batch.[^3] The discount stacks with prompt caching, but cache hits in batches are best effort, because requests run concurrently and in any order; the guide reports typical hit rates of 30 to 98 percent and suggests the one-hour cache lifetime for shared context.[^1]
 
-Batches have rate limits of their own, shared across models: requests per minute to the batch endpoints and a cap on batch requests waiting in the processing queue, by usage tier. Anthropic's October 2024 announcement said batches do not affect the standard API rate limits.[^5] With the `output-300k-2026-03-24` beta header, batch requests on several current models may set `max_tokens` up to 300,000, which the synchronous API does not allow.[^1]
+Batches have rate limits of their own, shared across models: requests per minute to the batch endpoints and a cap on batch requests waiting in the processing queue, by usage tier. Anthropic's October 2024 announcement said batches do not affect the standard API rate limits.[^5] With the `output-300k-2026-03-24` beta header, batch requests on several models, including Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5, may set `max_tokens` up to 300,000, which the synchronous API does not allow. Claude Opus 5.6 and Sonnet 5.6 stay at 128,000 even with the header, and the error may show only when the batch ends.[^1] In a test on 26 December 2026, a batch that asked these two for 200,000 was accepted, and both requests came back as `errored`.
 
 | | Messages API | Message Batches API |
 |---|---|---|
@@ -77,7 +77,7 @@ Batches have rate limits of their own, shared across models: requests per minute
 | Price | standard | 50 % of standard[^3] |
 | Rate limits | per model, per minute | separate batch limits[^4] |
 | Streaming | yes | no[^1] |
-| Output limit | standard `max_tokens` cap | up to 300,000 with a beta header[^1] |
+| Output limit | standard `max_tokens` cap | up to 300,000 with a beta header, on some models[^1] |
 
 ## Example
 
