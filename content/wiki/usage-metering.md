@@ -18,17 +18,17 @@ sources:
     read: 2026-12-10
   - title: Pricing - Claude API Docs
     url: https://platform.claude.com/docs/en/about-claude/pricing
-    read: 2026-12-10
+    read: 2026-12-26
   - title: Prompt caching - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
-    read: 2026-12-10
+    read: 2026-12-26
   - title: Usage and Cost API - Claude API Docs
     url: https://platform.claude.com/docs/en/manage-claude/usage-cost-api
     read: 2026-12-10
   - title: Rate limits (spend limits) - Claude API Docs
     url: https://platform.claude.com/docs/en/api/rate-limits
     read: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 ## Overview
@@ -52,7 +52,7 @@ Usage metering closes that gap inside the application. It is what makes per-user
 
 The total input of a request is the sum of the three input fields.[^1] `output_tokens` is the billed total, and an optional `output_tokens_details.thinking_tokens` shows how much of it was spent on reasoning.[^1]
 
-**From tokens to money.** Cost is each count multiplied by its price. On the pricing page read on 10 December 2026, a five-minute cache write cost 1.25 times the base input price, a one-hour write 2 times and a cache read 0.1 times on most models (0.05 times on Claude Opus 5.5 and Claude Sonnet 5.5, 0.025 times on Claude Fable 5.2, Fable 5.1, Mythos 5.2 and Mythos 5.1); the Batch API halved input and output prices; and US-only inference through `inference_geo` cost 1.1 times, on Claude 4.6 and later models. These multipliers stack.[^3][^4] Some prices also depend on the request itself: Claude Haiku 5.5, for instance, had a higher price for every token of a request whose prompt exceeded 100,000 tokens, cache reads included.[^3]
+**From tokens to money.** Cost is each count multiplied by its price. On the pricing page read on 26 December 2026, a five-minute cache write cost 1.25 times the base input price, a one-hour write 2 times and a cache read 0.1 times on most models (0.05 times on Claude Opus 5.6 and 5.5 and Claude Sonnet 5.6 and 5.5, 0.025 times on Claude Fable 5.2, Fable 5.1, Mythos 5.2 and Mythos 5.1); the Batch API halved input and output prices; and US-only inference through `inference_geo` cost 1.1 times, on Claude 4.6 and later models. These multipliers stack.[^3][^4] Some prices also depend on the request itself: Claude Haiku 5.5, for instance, had a higher price for every token of a request whose prompt exceeded 100,000 tokens, cache reads included.[^3]
 
 **Where to record.** Metering usually sits in the one place through which all model calls pass, so that no call goes unrecorded. Each response becomes one row: user id, a run or request id, model, the token counts, the price used and the computed cost. Totals per user and period are sums over those rows.
 

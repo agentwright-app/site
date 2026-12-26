@@ -12,17 +12,17 @@ figure_caption: A cache entry covers the request from its start up to a breakpoi
 sources:
   - title: Prompt caching - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
-    read: 2026-12-23
+    read: 2026-12-26
   - title: Pricing - Claude API Docs
     url: https://platform.claude.com/docs/en/about-claude/pricing
-    read: 2026-12-10
+    read: 2026-12-26
   - title: Rate limits - Claude API Docs
     url: https://platform.claude.com/docs/en/api/rate-limits
     read: 2026-12-10
   - title: Create a Message (response usage object) - Claude API Reference
     url: https://platform.claude.com/docs/en/api/messages/create
     read: 2026-12-10
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 ## Overview
@@ -46,17 +46,17 @@ When a request reaches a breakpoint, the API looks for an entry for that exact p
 
 **Lifetime.** An entry lives for five minutes by default, and each read refreshes it at no extra cost. A one-hour lifetime is requested with `"ttl": "1h"`. The lifetime counts from the start of the request that writes or reads the entry, so time spent generating a long answer uses part of it.[^1]
 
-**Minimum size.** A prefix shorter than a model-specific minimum is processed without caching, and no error is returned. On 10 December 2026 the documentation listed 512 [[tokens|tokens]] for Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5, and between 1,024 and 4,096 tokens for several older models.[^1]
+**Minimum size.** A prefix shorter than a model-specific minimum is processed without caching, and no error is returned. On 26 December 2026 the documentation listed 512 [[tokens|tokens]] for models including Claude Opus 5.6 and 5.5, Sonnet 5.6 and 5.5, Haiku 5.5 and Fable 5.2, and between 1,024 and 4,096 tokens for several older models.[^1]
 
 **Isolation.** Different organizations never share cache entries, even for identical prompts. On the Claude API, entries are also separated by workspace.[^1]
 
-**Price and rate limits.** Cache writes cost more than ordinary input and reads cost less. The pricing page read on 10 December 2026 gave these multipliers of the base input price:[^2]
+**Price and rate limits.** Cache writes cost more than ordinary input and reads cost less. The pricing page read on 26 December 2026 gave these multipliers of the base input price:[^2]
 
 | Operation | Multiplier |
 |---|---|
 | Write, 5-minute lifetime | 1.25 × |
 | Write, 1-hour lifetime | 2 × |
-| Read (hit) | 0.1 × on most models; 0.05 × on Claude Opus 5.5 and Claude Sonnet 5.5; 0.025 × on Claude Fable 5.2, Fable 5.1, Mythos 5.2 and Mythos 5.1 |
+| Read (hit) | 0.1 × on most models; 0.05 × on Claude Opus 5.6 and 5.5 and Claude Sonnet 5.6 and 5.5; 0.025 × on Claude Fable 5.2, Fable 5.1, Mythos 5.2 and Mythos 5.1 |
 
 By the same page, a five-minute write pays for itself after one read and a one-hour write after two. Under the default rate limits, tokens read from the cache do not count toward the input-tokens-per-minute limit, while tokens written to it do.[^3]
 

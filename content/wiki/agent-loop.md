@@ -16,9 +16,9 @@ sources:
   - title: Handle tool calls - Claude API Docs
     url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
     read: 2026-12-10
-  - title: Handling stop reasons - Claude API Docs
+  - title: Stop reasons and fallback - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons
-    read: 2026-12-10
+    read: 2026-12-26
   - title: Building effective agents - Anthropic
     url: https://www.anthropic.com/engineering/building-effective-agents
     read: 2026-12-10
@@ -28,7 +28,7 @@ sources:
   - title: Tool runner (SDK) - Claude API Docs
     url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner
     read: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 ## Overview
@@ -48,7 +48,7 @@ The documented shape is a `while` loop keyed on the response's `stop_reason`:[^1
 
 ![Flowchart: send, append the assistant turn, test stop_reason; on tool_use run tools, append results and loop back; otherwise or at the turn limit, return](figure:agent-loop-flow.svg "The loop exits on any stop reason other than tool_use, or when the turn limit is hit.")
 
-**Stop reasons.** The value of `stop_reason` tells the loop what to do next. The values listed in the documentation on 10 December 2026 are below, with their documented meaning and a typical way for a loop to handle each:[^3]
+**Stop reasons.** The value of `stop_reason` tells the loop what to do next. The values listed in the documentation on 26 December 2026 are below, except those that belong to beta features, with their documented meaning and a typical way for a loop to handle each:[^3]
 
 | `stop_reason` | Meaning | Usual handling in a loop |
 |---|---|---|
@@ -59,6 +59,7 @@ The documented shape is a `while` loop keyed on the response's `stop_reason`:[^1
 | `pause_turn` | a server-tool loop hit its iteration limit | send the history back unchanged to let it continue |
 | `refusal` | the model declined | return and report the refusal |
 | `model_context_window_exceeded` | the response filled the context window | shorten the history or stop |
+| `schema_enforcement_failed` | the output did not match the output schema or a strict tool's schema (models later than Claude 5.5) | discard the response, run none of its tool calls, and send the request again or stop |
 
 **Limits.** A loop that runs until the model stops can run for a long time, and a tool that keeps failing can be called again and again. The documentation advises capping retries after `is_error` results,[^2] and the engineering article notes that agents commonly carry stopping conditions such as a maximum number of iterations.[^4] A loop may also cap spend per run or check for cancellation between turns.
 
@@ -122,7 +123,7 @@ Run with Node.js 22, this prints `end_turn 2 4`: two model calls and four messag
 ## Common mistakes
 
 - **No turn limit.** Without a cap, a model that keeps calling a failing tool keeps the loop, and the bill, running.
-- **Treating every stop as success.** `max_tokens`, `refusal` and `pause_turn` each need their own handling; returning them as finished answers hides truncation and refusals.
+- **Treating every stop as success.** `max_tokens`, `refusal`, `pause_turn` and `schema_enforcement_failed` each need their own handling; returning them as finished answers hides truncation, refusals and invalid output.
 - **Losing the assistant turn.** Appending only the text of a response drops the `tool_use` blocks, and the next request then fails because its results answer calls that are not in the history.[^2]
 - **One message per result.** Results for parallel calls belong together in a single user message.[^2]
 - **Unbounded history.** The history grows each turn until it no longer fits the [[context-window|context window]]; long-running loops trim or summarise it.

@@ -28,16 +28,16 @@ sources:
   - title: Prompting best practices (thinking and reasoning) - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
     read: 2026-12-15
-  - title: Refusals and fallback (keep reasoning in thinking blocks) - Claude API Docs
-    url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback
-    read: 2026-12-15
+  - title: Refusal categories (reasoning extraction) - Claude API Docs
+    url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories
+    read: 2026-12-26
   - title: Thinking - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/thinking
     read: 2026-12-15
   - title: Claude 3.7 Sonnet and Claude Code - Anthropic (24 February 2025)
     url: https://www.anthropic.com/news/claude-3-7-sonnet
     read: 2026-12-15
-updated: 2026-12-19
+updated: 2026-12-26
 publish: 2026-12-19
 ---
 
@@ -68,7 +68,7 @@ A written chain of thought is not necessarily the process that produced the answ
 
 ### In current APIs
 
-On Claude, reasoning has moved out of the response text. The prompting guide describes manual chain-of-thought prompting as a fallback for when thinking is off: ask the model to work through the problem first and to put the final answer in `<answer>` tags so that code can extract it.[^6] It also advises that a general instruction such as "think thoroughly" often produces better reasoning than a hand-written step-by-step plan.[^6] Asking for the reasoning itself in the output can now be refused: as documented on 15 December 2026, prompts that request a `<thinking>` or scratchpad section, or a `reasoning` field in JSON output or tool input, may end in a refusal with the category `reasoning_extraction` on several current models, including Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5. The documented alternative is to read the thinking blocks, or to ask for a short explanation instead.[^7]
+On Claude, reasoning has moved out of the response text. The prompting guide describes manual chain-of-thought prompting as a fallback for when thinking is off: ask the model to work through the problem first and to put the final answer in `<answer>` tags so that code can extract it.[^6] It also advises that a general instruction such as "think thoroughly" often produces better reasoning than a hand-written step-by-step plan.[^6] Asking for the reasoning itself in the output can now be refused: as documented on 26 December 2026, prompts that request a `<thinking>` or scratchpad section, or a `reasoning` field in JSON output or tool input, may end in a refusal with the category `reasoning_extraction` on several models, including Claude Opus 5.6, Sonnet 5.6 and Haiku 5.5. The documented alternative is to read the thinking blocks, or to ask for a short explanation instead.[^7]
 
 | | Prompted chain of thought | Trained thinking (Claude) |
 |---|---|---|

@@ -27,10 +27,7 @@ sources:
     read: 2026-12-22
   - title: Structured outputs schema rules - Claude API Docs
     url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules
-    read: 2026-12-22
-  - title: Structured outputs on later models - Claude API Docs
-    url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models
-    read: 2026-12-22
+    read: 2026-12-26
   - title: Model Context Protocol specification 2026-07-28, Overview (JSON Schema usage)
     url: https://modelcontextprotocol.io/specification/2026-07-28/basic
     read: 2026-12-22
@@ -48,9 +45,9 @@ publish: 2026-12-27
 
 The core specification introduces JSON Schema as a JSON media type for defining the structure of JSON data, intended for validation, documentation, hyperlink navigation and interaction control.[^1] A schema is itself a JSON object whose keywords make assertions about an instance: that it is an object, that certain properties exist, that a value is one of a fixed list. A validator applies the schema to an instance and reports whether it is valid and, if not, where.
 
-The specification is published in two parts, Core and Validation. Core defines the basic foundation, such as references between schemas and how a schema declares its dialect; Validation defines the validation keywords.[^10] Meta-schemas, schemas that validate other schemas, describe each dialect and validate themselves.[^10]
+The specification is published in two parts, Core and Validation. Core defines the basic foundation, such as references between schemas and how a schema declares its dialect; Validation defines the validation keywords.[^9] Meta-schemas, schemas that validate other schemas, describe each dialect and validate themselves.[^9]
 
-In applications built on language models, JSON Schema is the usual way to tell a model, and the code around it, what shape data must have. A Claude tool definition carries an `input_schema`, a JSON Schema object for the tool's parameters,[^5] and the API turns tool definitions into a system prompt that lists them "in JSONSchema format".[^5] The [[model-context-protocol|Model Context Protocol]] describes each tool's `inputSchema`, and an optional `outputSchema`, as JSON Schema.[^9] [[structured-outputs|Structured outputs]] constrain a model's response, or its tool input, to a schema.[^6]
+In applications built on language models, JSON Schema is the usual way to tell a model, and the code around it, what shape data must have. A Claude tool definition carries an `input_schema`, a JSON Schema object for the tool's parameters,[^5] and the API turns tool definitions into a system prompt that lists them "in JSONSchema format".[^5] The [[model-context-protocol|Model Context Protocol]] describes each tool's `inputSchema`, and an optional `outputSchema`, as JSON Schema.[^8] [[structured-outputs|Structured outputs]] constrain a model's response, or its tool input, to a schema.[^6]
 
 ![A schema at the top lists the properties title, priority and assignee, all required, and allows no other keys. Three documents below are checked against it: one passes, one fails because assignee is missing, one fails because of an extra key, due](figure:json-schema-validate.svg "The same schema accepts one document and rejects two, each for a named reason.")
 
@@ -64,11 +61,11 @@ JSON Schema has been published as a series of IETF Internet-Drafts. Up to Draft 
 | Draft 6 | 21 April 2017 | |
 | Draft 7 | 19 March 2018 | |
 | Draft 2019-09 | 17 September 2019 | formerly called Draft 8[^3] |
-| Draft 2020-12 | 16 June 2022 (current documents) | the latest meta-schema[^3][^10] |
+| Draft 2020-12 | 16 June 2022 (current documents) | the latest meta-schema[^3][^9] |
 
 The dates are those of the specification-links page.[^3] Draft 2020-12 replaced the tuple form of `items` with `prefixItems`, so that `items` now always describes the remaining array elements, and replaced `$recursiveRef` and `$recursiveAnchor` with `$dynamicRef` and `$dynamicAnchor`.[^4]
 
-A schema names its dialect with `$schema`, whose value is a URI; the keyword identifies both the dialect and the meta-schema that describes valid schemas of that dialect.[^1] Protocols that carry schemas need a default: the Model Context Protocol treats a schema without `$schema` as JSON Schema 2020-12, allows another dialect to be named explicitly, and requires implementations to support at least 2020-12.[^8]
+A schema names its dialect with `$schema`, whose value is a URI; the keyword identifies both the dialect and the meta-schema that describes valid schemas of that dialect.[^1] Protocols that carry schemas need a default: the Model Context Protocol treats a schema without `$schema` as JSON Schema 2020-12, allows another dialect to be named explicitly, and requires implementations to support at least 2020-12.[^7]
 
 ![Timeline: Draft 4 in January 2013, Draft 6 in April 2017, Draft 7 in March 2018, 2019-09 in September 2019 when names became dates, and 2020-12, whose current documents date from June 2022](figure:json-schema-drafts.svg "Draft numbers gave way to dates with 2019-09.")
 
@@ -96,7 +93,7 @@ Two defaults surprise authors of tool contracts. First, without `required`, ever
 
 ## Subsets in model APIs
 
-A model API that enforces a schema during generation cannot support every keyword. Claude's structured outputs, and strict tool use, which shares their limitations, accept a documented subset; as of 22 December 2026:[^6]
+A model API that enforces a schema during generation cannot support every keyword. Claude's structured outputs, and strict tool use, which shares their limitations, accept a documented subset; as of 26 December 2026:[^6]
 
 | Supported | Rejected with a 400 error |
 |---|---|
@@ -107,11 +104,11 @@ A model API that enforces a schema during generation cannot support every keywor
 | string formats such as `date-time`, `email`, `uri`, `uuid` | `minimum`, `maximum`, `multipleOf` |
 | `pattern`, without backreferences, lookaround or `\b` | array constraints beyond `minItems` of 0 or 1 |
 
-`minLength` and `maxLength` are accepted but not enforced, so string lengths have to be checked in code.[^6] On models later than Claude 5.5, most keywords that are not part of JSON Schema, such as OpenAPI's `nullable`, return an error naming the keyword; the documentation recommends a type list with `null`, such as `"type": ["string", "null"]`, instead.[^7] Because `additionalProperties` must be `false`, an object can only return the keys the schema lists; for maps with unknown keys the documentation suggests an array of key–value items.[^6]
+`minLength` and `maxLength` are accepted but not enforced, so string lengths have to be checked in code.[^6] On models later than Claude 5.5, most keywords that are not part of JSON Schema, such as OpenAPI's `nullable`, return an error naming the keyword; the documentation recommends a type list with `null`, such as `"type": ["string", "null"]`, instead.[^6] Because `additionalProperties` must be `false`, an object can only return the keys the schema lists; for maps with unknown keys the documentation suggests an array of key–value items.[^6]
 
 ![Nested regions: JSON Schema 2020-12 as a whole; inside it, the subset accepted by structured outputs, holding types, enum, anyOf, $ref, required and additionalProperties false. Outside the subset but inside JSON Schema: oneOf, not, minimum and maximum, recursive $ref](figure:json-schema-subset.svg "A schema valid under the specification can still be rejected by a model API.")
 
-Protocols add rules of their own. The MCP specification says clients should validate a tool's structured results against its `outputSchema`, and that implementations must not automatically dereference a `$ref` that resolves to a network URI.[^9][^8]
+Protocols add rules of their own. The MCP specification says clients should validate a tool's structured results against its `outputSchema`, and that implementations must not automatically dereference a `$ref` that resolves to a network URI.[^8][^7]
 
 ## Example
 
@@ -166,7 +163,7 @@ wrongEnum invalid  /priority must be equal to one of the allowed values; /labels
 open schema accepts the extra key: true
 ```
 
-`assignee` is required but may be `null`, the pattern the Claude documentation recommends for values the input might lack.[^7] `enum` comparison is exact, so "Urgent" fails. The last line shows the second default above: the same document with an unexpected `due` key passes once `additionalProperties: false` is removed. Running such a check on every tool call before executing it catches malformed or unexpected arguments, including ones produced after [[prompt-injection|prompt injection]], although a valid shape says nothing about whether the values are safe to act on.
+`assignee` is required but may be `null`, the pattern the Claude documentation recommends for values the input might lack.[^6] `enum` comparison is exact, so "Urgent" fails. The last line shows the second default above: the same document with an unexpected `due` key passes once `additionalProperties: false` is removed. Running such a check on every tool call before executing it catches malformed or unexpected arguments, including ones produced after [[prompt-injection|prompt injection]], although a valid shape says nothing about whether the values are safe to act on.
 
 ## Common mistakes
 
@@ -174,6 +171,6 @@ open schema accepts the extra key: true
 - **Forgetting `required`.** Listed properties are optional by default.[^2]
 - **Relying on `format`.** It is an annotation unless the validator is told to assert it.[^2]
 - **Combining `allOf` with `additionalProperties: false`.** The keyword cannot see properties declared in sibling subschemas.[^1]
-- **Using OpenAPI's `nullable`.** It is not a JSON Schema keyword; use a type list with `null`.[^7]
+- **Using OpenAPI's `nullable`.** It is not a JSON Schema keyword; use a type list with `null`.[^6]
 - **Assuming a model API supports the whole specification.** Unsupported keywords are rejected or silently not enforced.[^6]
 - **Mixing drafts.** Tuple `items` from Draft 7 means something else in 2020-12.[^4]
