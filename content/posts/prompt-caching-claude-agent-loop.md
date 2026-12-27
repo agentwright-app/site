@@ -2,14 +2,14 @@
 title: "Claude prompt caching not working? Where the breakpoints go and what silently breaks them"
 description: "How Claude prompt caching works as a prefix match, where to put cache_control in a tool-using agent, the cost math with Claude 5.5 prices, the usage fields that prove it works, and the five changes that quietly drop your hit rate to zero."
 date: 2026-11-07
-updated: 2026-12-10
+updated: 2026-12-26
 slug: prompt-caching-claude-agent-loop
 tags: [claude, caching, agents, typescript]
 ---
 
 <p class="lede">An agent sends the same tool definitions and system prompt on every turn, plus a conversation that only grows. That is the best case for prompt caching, and it is also easy to get silently wrong: nothing errors, the bill is just higher. This post covers where to put the cache markers in an agent loop, what it saves, and how to check that it is working.</p>
 
-Prices and limits below were checked against Anthropic's prompt caching and pricing documentation on 2026-11-04. Code uses `@anthropic-ai/sdk` in TypeScript.
+Prices and limits below were checked against Anthropic's prompt caching and pricing documentation on 2026-11-04. Updated on 2026-12-26 with the minimum cacheable length on Claude Opus 5.6 and Sonnet 5.6 and with tests of `tool_choice` changes from December 2026. Code uses `@anthropic-ai/sdk` in TypeScript.
 
 ## The mental model: a prefix match
 
@@ -121,13 +121,13 @@ Store the three numbers per request too. If you meter usage per user, you alread
 
 **3. A tool list that varies per request.** Showing different tools to different plans is reasonable, but each distinct list is its own cache entry, and adding a tool mid-conversation invalidates everything after the tools. Prefer a fixed list per plan, or keep the tool available and refuse inside it.
 
-**4. Changing thinking or effort settings per request.** These are part of the cache key for the messages layer. Pick them per route (chat, background job) rather than per message.
+**4. Changing thinking or effort settings per request.** These are part of the cache key for the messages layer. Pick them per route (chat, background job) rather than per message. `tool_choice` is listed among the changes that can invalidate the messages layer as well, but not every change did in tests on 22 December 2026: on Claude Haiku 5.5, switching from `auto` to `any` rewrote the cached messages, while switching from `auto` to `none` kept the whole cache on Haiku 5.5, Opus 5.5, Opus 5.6 and Sonnet 4.6. If your agent turns tools off for a final answer, `none` is the cheap way to do it; forcing a call with `any` costs a fresh write of the conversation.
 
 **5. Rewriting history.** Trimming old messages, editing an earlier turn or re-summarising the conversation in place changes the prefix. Compaction is sometimes worth it; just know each rewrite costs a fresh write. Append-only histories cache best.
 
 Two more facts that explain a low hit rate when the code looks right:
 
-- **Below the minimum length nothing is cached**, with no error, just `cache_creation_input_tokens: 0`. The minimum depends on the model (512 tokens on the current 5.5 models at the time of writing, and 1,024 to 4,096 on several older ones), so check the table in the docs for the model you use.
+- **Below the minimum length nothing is cached**, with no error, just `cache_creation_input_tokens: 0`. The minimum depends on the model (512 tokens on the 5.5 models and on Claude Opus 5.6 and Sonnet 5.6, as documented on 26 December 2026, and 1,024 to 4,096 on several older ones), so check the table in the docs for the model you use. A December test on the 5.6 models matched the documented 512: a prefix of about 517 tokens was cached, one of about 509 was not.
 - **Caches are scoped.** They are separate per model and per workspace. Splitting the same traffic across two API workspaces, or routing it across two models, means two caches that each warm up separately.
 
 ## Long agent turns

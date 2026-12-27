@@ -2,13 +2,14 @@
 title: "Count tokens before you call Claude: price checks, upload limits and model routing with count_tokens"
 description: "Claude's token counting endpoint is free and accepts the same input as a real request. When it is worth an extra round trip (uploads, budgets, routing, context limits), when the previous response's usage is the better estimate, what it cannot count, and why other tokenizers give the wrong answer."
 date: 2026-11-24
+updated: 2026-12-26
 slug: count-tokens-before-sending-claude
 tags: [claude, ai, typescript, saas]
 ---
 
 <p class="lede">Most cost controls in an AI app look backwards: the response arrives, you read <code>usage</code>, you record what it cost. That is the right place to bill. But a few decisions have to be made before the request: will this 300-page PDF fit, can this user afford this request, should it go to the small model or the big one? For those, Claude has a token counting endpoint. It is free, and it is often skipped because people assume a local tokenizer is good enough. It is not.</p>
 
-Endpoint behaviour, limits and prices below were checked against Anthropic's token counting and pricing documentation on 2026-11-05.
+Endpoint behaviour, limits and prices below were checked against Anthropic's token counting and pricing documentation on 2026-11-05. Updated on 2026-12-26: in real requests on 22 December 2026, server tools that the documentation lists as not countable were counted, so the list of rejected inputs now says what the documentation says and what the endpoint returned.
 
 ## What the endpoint does
 
@@ -30,9 +31,9 @@ Things worth knowing before you build on it:
 
 - **It is free**, with its own requests-per-minute limit (5,000 RPM on the lowest usage tier), separate from your Messages rate limit.
 - **It is an estimate.** The real request can differ by a small amount, and the count may include tokens Anthropic adds for its own purposes, which you are not billed for. Treat it as accurate to within a few percent, not to the token.
-- **It is per model.** Claude Opus 4.7 and later models use a newer tokenizer that produces roughly 30% more tokens for the same text than earlier models. Count with the model you will actually call.
+- **It is per model.** Claude Opus 4.7 and later models use a newer tokenizer that produces roughly 30% more tokens for the same text than earlier models. Count with the model you will actually call. Even models documented as sharing a tokenizer can differ slightly: in a test on 22 December 2026, Claude Fable 5 counted one or two tokens differently from Fable 5.2 and 5.1 for the same prompt.
 - **It ignores caching.** The count is the full input; it does not tell you how much would be a cache read.
-- **Some inputs are rejected:** server tools such as web search and code execution, the MCP connector, and image or document blocks that use a `url` or `file` source. Send images and PDFs as base64 to count them.
+- **Some inputs are rejected.** The MCP connector and image or document blocks that use a `url` or `file` source return an `invalid_request_error`; send images and PDFs as base64 to count them. The documentation says server tools such as web search and code execution are rejected too, but in a test on 22 December 2026 the endpoint accepted web search, web fetch, code execution and tool search on Claude Opus 5.6 (and web search on Claude Haiku 5.5, Opus 5.5, Sonnet 5.6 and Opus 4.6) and returned counts that included them. One test is not a guarantee, so write the code for both answers: if the count fails, skip the pre-check and rely on the `usage` of the real response.
 
 ## Why not a local tokenizer
 
@@ -110,7 +111,7 @@ It is tempting to show users "this will cost 1,234 tokens". Do not. Users do not
 - Count with the exact model you will call; Claude's newer tokenizer gives about 30% more tokens than older ones, and non-Claude tokenizers are wrong by an unpredictable amount.
 - Good uses: rejecting oversized uploads with a clear message, worst-case budget checks before large requests, size-based routing.
 - In an agent loop, estimate from the last response's `usage` (including cache fields) instead of counting every turn.
-- Server tools, the MCP connector and `url`/`file` sources cannot be counted.
+- The MCP connector and `url`/`file` sources cannot be counted. Server tools are documented as not countable but were counted in a December 2026 test; handle both outcomes.
 
 <!-- site-only -->
 

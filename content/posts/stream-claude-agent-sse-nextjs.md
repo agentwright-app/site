@@ -2,13 +2,14 @@
 title: "Stream a tool-using Claude agent to the browser with SSE in Next.js"
 description: "A typed server-sent events protocol for an agent that calls tools: a Next.js route handler that streams text, tool calls, tool results and usage, a 30-line client parser over fetch(), cancellation, and the headers that stop proxies from buffering."
 date: 2026-11-06
+updated: 2026-12-26
 slug: stream-claude-agent-sse-nextjs
 tags: [claude, nextjs, streaming, typescript]
 ---
 
 <p class="lede">Streaming a chat answer token by token is the easy part. An agent also pauses to call tools, sometimes several in parallel, runs for many seconds, and costs money on every turn. This post shows a small event protocol that carries all of that from a Next.js route handler to a React client, and the handful of details that make it work behind real proxies.</p>
 
-The code uses the official `@anthropic-ai/sdk`, the Next.js App Router and no streaming library on either side. Server-sent events are just lines of text, so you can read every byte that crosses the wire.
+The code uses the official `@anthropic-ai/sdk`, the Next.js App Router and no streaming library on either side. Server-sent events are just lines of text, so you can read every byte that crosses the wire. Updated on 2026-12-26 with two details of Claude's own stream that showed up in tests on the Claude 5.5 and 5.6 models in December 2026: tool calls without arguments, and tool calls cut off by `max_tokens`.
 
 ## Why SSE, and why not `EventSource`
 
@@ -104,6 +105,30 @@ export async function runAgent(opts: {
 Two things worth copying even if your loop looks different. All tool results from one turn go back in **one** user message; splitting them across messages makes Claude stop calling tools in parallel. And a failed tool returns a `tool_result` with `is_error: true` rather than throwing, so the model can read the error and try something else.
 
 `stream.on("text")` fires for text deltas only. Tool inputs arrive complete in `finalMessage()`, which is all the UI needs for a "calling tool X" line.
+
+### Run tools only on `stop_reason: "tool_use"`
+
+The loop above runs tools only when the stop reason is `tool_use`, and that check is doing real work. A tool call cut off by `max_tokens` is an incomplete `tool_use` block, and its stream may never send the block's `content_block_stop`: in tests on 22 December 2026 that happened on Claude Opus 5.5, Sonnet 5.5, Opus 5.6 and Sonnet 5.6. Code that runs a tool as soon as its block looks finished, or that runs every `tool_use` block in the final message whatever the stop reason, can run a call with half its arguments. Anthropic's streaming documentation gives the same rule for strict tools on the newer models: run tool calls only when the stop reason is `tool_use`.
+
+In the loop above, a cut-off call ends the run with an assistant turn that has no `tool_result` after it. Do not save that turn as it is, or the next request with this history fails; the [stop reasons post](/blog/handle-claude-stop-reasons-agent/) shows how to drop it and retry with a higher limit.
+
+### If you assemble tool input yourself
+
+To show a tool's arguments while they stream, you collect the `input_json_delta` events yourself. Two rules: parse the buffer only when the block has ended, because fragments are not valid JSON before that, and treat an empty buffer as `{}`. A tool called without arguments can send a single delta with `partial_json: ""`, and `JSON.parse("")` throws.
+
+```ts
+const buf: Record<number, string> = {};
+stream.on("streamEvent", (ev) => {
+  if (ev.type === "content_block_delta" && ev.delta.type === "input_json_delta") {
+    buf[ev.index] = (buf[ev.index] ?? "") + ev.delta.partial_json;
+  } else if (ev.type === "content_block_stop" && ev.index in buf) {
+    const input = buf[ev.index] ? JSON.parse(buf[ev.index]) : {};   // "" means no arguments
+    showToolArgs(ev.index, input);
+  }
+});
+```
+
+This is display only; what you run still comes from `finalMessage()` after the `tool_use` check. The SDK's own accumulation already maps an empty buffer to `{}` (checked in `@anthropic-ai/sdk` 1.25.0), so `finalMessage()` is safe either way.
 
 ## The route handler
 
