@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 404">
+  <title>First contact between an MCP client, a protected MCP server and an authorization server</title>
+  <path class="line dashed" d="M62 37 V400 M220 37 V400 M378 37 V400"/>
+  <rect class="box-accent" x="4.0" y="1" width="116" height="36" rx="7"/>
+  <text class="t t-b t-mid" x="62" y="24">MCP client</text>
+  <rect class="box" x="162.0" y="1" width="116" height="36" rx="7"/>
+  <text class="t t-b t-mid" x="220" y="24">MCP server</text>
+  <rect class="box" x="320.0" y="1" width="116" height="36" rx="7"/>
+  <text class="t t-b t-mid" x="378" y="24">Auth server</text>
+  <text class="t t-sm t-mid" x="141.0" y="62">1. request, no token</text>
+  <path class="arrow" d="M62 70 H216"/>
+  <text class="t t-sm t-mid" x="141.0" y="98">2. 401 + address</text>
+  <path class="arrow dashed" d="M220 106 H66"/>
+  <text class="t t-sm t-mid" x="141.0" y="134">3. resource metadata?</text>
+  <path class="arrow" d="M62 142 H216"/>
+  <text class="t t-sm t-mid" x="141.0" y="170">4. names auth server</text>
+  <path class="arrow dashed" d="M220 178 H66"/>
+  <rect class="fill-soft" x="66" y="194" width="308" height="16"/>
+  <text class="t t-sm t-mid" x="141.0" y="206">5. server metadata?</text>
+  <path class="arrow" d="M62 214 H374"/>
+  <rect class="fill-soft" x="66" y="230" width="308" height="16"/>
+  <text class="t t-sm t-mid" x="141.0" y="242">6. endpoints</text>
+  <path class="arrow dashed" d="M378 250 H66"/>
+  <rect class="fill-soft" x="66" y="266" width="308" height="16"/>
+  <text class="t t-sm t-mid" x="141.0" y="278">7. user approves</text>
+  <path class="arrow" d="M62 286 H374"/>
+  <rect class="fill-soft" x="66" y="302" width="308" height="16"/>
+  <text class="t t-sm t-mid" x="141.0" y="314">8. code + verifier</text>
+  <path class="arrow" d="M62 322 H374"/>
+  <rect class="fill-soft" x="66" y="338" width="308" height="16"/>
+  <text class="t t-sm t-mid" x="141.0" y="350">9. access token</text>
+  <path class="arrow dashed" d="M378 358 H66"/>
+  <text class="t t-sm t-mid" x="141.0" y="386">10. request + token</text>
+  <path class="arrow-accent" d="M62 394 H216"/>
+</svg>

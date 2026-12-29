@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 256">
+  <title>Subscription states: trialing, active, past_due and canceled with their transitions</title>
+  <rect class="box" x="4" y="70" width="100" height="40" rx="7"/>
+  <text class="t t-code t-mid" x="54" y="95">trialing</text>
+  <rect class="box-accent" x="200" y="70" width="100" height="40" rx="7"/>
+  <text class="t t-code t-mid" x="250" y="95">active</text>
+  <rect class="box" x="200" y="190" width="100" height="40" rx="7"/>
+  <text class="t t-code t-mid" x="250" y="215">past_due</text>
+  <rect class="box" x="4" y="190" width="100" height="40" rx="7"/>
+  <text class="t t-code t-mid" x="54" y="215">canceled</text>
+  <path class="arrow" d="M104 90 H196"/>
+  <text class="t t-sm t-mid" x="150" y="82">trial ends</text>
+  <path class="arrow" d="M230 110 V186"/>
+  <text class="t t-sm t-end" x="222" y="140">renewal</text>
+  <text class="t t-sm t-end" x="222" y="156">fails</text>
+  <path class="arrow-accent" d="M270 190 V114"/>
+  <text class="t t-sm" x="278" y="146">retry</text>
+  <text class="t t-sm" x="278" y="162">succeeds</text>
+  <path class="arrow" d="M200 210 H108"/>
+  <text class="t t-sm t-mid" x="152" y="203">retries</text>
+  <text class="t t-sm t-mid" x="152" y="227">exhausted</text>
+  <path class="arrow" d="M54 110 V186"/>
+  <text class="t t-sm" x="60" y="152">canceled</text>
+  <path class="arrow" d="M230 70 V44 H270 V66"/>
+  <text class="t t-sm t-mid" x="250" y="36">renewal paid</text>
+  <path class="arrow" d="M300 90 H346 V250 H54 V234"/>
+  <text class="t t-sm" x="312" y="82">cancel</text>
+</svg>

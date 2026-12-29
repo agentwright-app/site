@@ -73,7 +73,7 @@ The tool is declared with a dated type. As of 23 December 2026 there are three:[
 | `web_search_20260209` | dynamic filtering |
 | `web_search_20260318` | `response_inclusion`, which can leave consumed result blocks out of the response |
 
-In basic search every result enters the [[context-window|context window]], relevant or not. With *dynamic filtering*, Claude writes code that filters the results first. The API runs this code in its own code execution environment, without a charge beyond the tokens. Dynamic filtering needs Claude 4.6 or a later model, or Claude Mythos Preview; models that cannot call tools from code, such as Claude Haiku 4.5 in the tests, get a 400 error unless the tool sets `allowed_callers` to `["direct"]`.[^1]
+In basic search every result enters the [[context-window|context window]], relevant or not. With *dynamic filtering*, Claude writes code that filters the results first. The API runs this code in its own [[code-execution-tool|code execution]] environment, without a charge beyond the tokens. Dynamic filtering needs Claude 4.6 or a later model, or Claude Mythos Preview; models that cannot call tools from code, such as Claude Haiku 4.5 in the tests, get a 400 error unless the tool sets `allowed_callers` to `["direct"]`.[^1]
 
 ![Two paths. In basic search all results go into the context window. In dynamic filtering, code written by Claude filters the results, and a small part goes into the context window](figure:web-search-tool-filtering.svg "Filtering happens before the results reach the model.")
 

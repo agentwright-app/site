@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 202">
+  <title>Three monthly periods with a charge at the start of each; the third charge fails and opens a retry period that ends in active or canceled</title>
+  <rect class="box" x="4" y="46" width="80" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="44" y="67">month 1</text>
+  <rect class="box" x="88" y="46" width="80" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="128" y="67">month 2</text>
+  <rect class="box-accent" x="172" y="46" width="80" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="212" y="67">month 3</text>
+  <text class="t t-sm" x="4" y="14">charge</text>
+  <path class="arrow" d="M10 20 V42"/>
+  <path class="arrow" d="M94 20 V42"/>
+  <path class="arrow-accent" d="M178 20 V42"/>
+  <text class="t t-sm" x="88" y="14">renewal</text>
+  <text class="t t-sm" x="172" y="14">renewal fails</text>
+  <path class="arrow-accent" d="M212 80 V102"/>
+  <rect class="box-accent" x="132" y="106" width="120" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="192" y="127">retries</text>
+  <path class="arrow" d="M150 140 V164"/>
+  <path class="arrow" d="M234 140 V164"/>
+  <rect class="box" x="108" y="168" width="68" height="30" rx="7"/>
+  <text class="t t-sm t-mid" x="142" y="187">active</text>
+  <rect class="box" x="184" y="168" width="68" height="30" rx="7"/>
+  <text class="t t-sm t-mid" x="218" y="187">canceled</text>
+</svg>

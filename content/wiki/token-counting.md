@@ -55,7 +55,7 @@ The guide's examples show the scale. For Claude Opus 5.6 it gives 14 tokens for 
 | system prompt, messages, client tool definitions | yes[^2] |
 | images and PDFs sent as base64 | yes[^1] |
 | images or documents with a `url` or `file` source | no: `invalid_request_error`[^1] |
-| server tools (web search, web fetch, code execution, tool search), except the advisor tool | documented as no: `invalid_request_error`;[^1] accepted in a test (see below) |
+| server tools (web search, web fetch, [[code-execution-tool|code execution]], tool search), except the advisor tool | documented as no: `invalid_request_error`;[^1] accepted in a test (see below) |
 | the advisor tool | yes, for the first sampling call only[^1] |
 | the MCP connector | no: `invalid_request_error`[^1] |
 | thinking in the current assistant turn | yes[^1] |
