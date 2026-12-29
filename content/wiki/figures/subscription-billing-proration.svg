@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 198">
+  <title>Proration of an upgrade from 10 to 20 dollars at the middle of the period</title>
+  <text class="t t-b" x="4" y="16">old plan, 10 USD</text>
+  <rect class="box" x="4" y="24" width="170" height="32" rx="7"/>
+  <text class="t t-sm t-mid" x="89" y="45">used: 5</text>
+  <rect class="fill-bg stroke dashed" x="174" y="24" width="170" height="32" rx="7"/>
+  <text class="t t-sm t-mid" x="259" y="45">unused: credit 5</text>
+  <text class="t t-b" x="4" y="84">new plan, 20 USD</text>
+  <rect class="box-accent" x="174" y="92" width="170" height="32" rx="7"/>
+  <text class="t t-sm t-mid" x="259" y="113">remaining half: charge 10</text>
+  <path class="line" d="M4 140 H344"/>
+  <path class="line" d="M4 136 V144 M174 136 V144 M344 136 V144"/>
+  <text class="t t-sm" x="4" y="160">start</text>
+  <text class="t t-sm t-mid" x="174" y="160">switch</text>
+  <text class="t t-sm t-end" x="344" y="160">renewal</text>
+  <text class="t t-b t-mid" x="174" y="190">due for the change: 10 − 5 = 5 USD</text>
+</svg>

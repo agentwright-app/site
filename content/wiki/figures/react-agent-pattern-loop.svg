@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 182">
+  <title>A cycle: the model writes a thought and an action, the program returns an observation, and the model writes the next thought</title>
+  <rect class="box-accent" x="4" y="4" width="112" height="44" rx="7"/>
+  <text class="t t-b t-mid" x="60" y="31">Thought</text>
+  <rect class="box-accent" x="140" y="4" width="112" height="44" rx="7"/>
+  <text class="t t-b t-mid" x="196" y="31">Action</text>
+  <rect class="box" x="72" y="110" width="112" height="44" rx="7"/>
+  <text class="t t-b t-mid" x="128" y="137">Observation</text>
+  <path class="arrow" d="M116 26 H136"/>
+  <path class="arrow" d="M208 48 V132 H188"/>
+  <path class="arrow" d="M72 132 H48 V52"/>
+  <text class="t t-sm t-mid" x="128" y="68">written by the model</text>
+  <text class="t t-sm t-mid" x="128" y="174">returned by the program</text>
+</svg>

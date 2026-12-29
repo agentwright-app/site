@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 210">
+  <title>Claude sends commands to a container and reads the output; uploaded files go in and generated files come out; the container has no internet access</title>
+  <rect class="box" x="4" y="4" width="248" height="34" rx="7"/>
+  <text class="t t-b t-mid" x="128" y="26">Claude</text>
+  <path class="arrow" d="M80 38 V68"/>
+  <text class="t t-sm" x="88" y="58">run</text>
+  <path class="arrow dashed" d="M170 68 V42"/>
+  <text class="t t-sm" x="178" y="58">output</text>
+  <rect class="box-accent" x="4" y="72" width="248" height="80" rx="7"/>
+  <text class="t t-b t-mid" x="128" y="94">container</text>
+  <text class="t t-sm t-mid" x="128" y="114">Bash, Python 3.11, files</text>
+  <text class="t t-sm t-mid" x="128" y="134">no internet access</text>
+  <path class="arrow" d="M60 186 V156"/>
+  <path class="arrow dashed" d="M196 152 V182"/>
+  <text class="t t-sm t-mid" x="60" y="202">uploaded files</text>
+  <text class="t t-sm t-mid" x="196" y="202">generated files</text>
+</svg>

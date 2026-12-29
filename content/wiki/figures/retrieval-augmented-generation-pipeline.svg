@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 236">
+  <title>Two rows. Ahead of time: documents are split into chunks and stored in an index. For every question: the question goes to search, which reads the index; the best chunks go into the prompt, and the model answers.</title>
+  <text class="t t-sm muted" x="4" y="16">Ahead of time</text>
+  <rect class="box" x="4" y="26" width="112" height="38" rx="6"/><text class="t t-b t-mid" x="60.0" y="50.0">Documents</text>
+  <path class="arrow" d="M116 45 H144"/>
+  <rect class="box" x="148" y="26" width="112" height="38" rx="6"/><text class="t t-b t-mid" x="204.0" y="50.0">Chunks</text>
+  <path class="arrow" d="M260 45 H288"/>
+  <rect class="box-accent" x="292" y="26" width="112" height="38" rx="6"/><text class="t t-b t-mid" x="348.0" y="50.0">Index</text>
+  <path class="line dashed" d="M4 86 H436"/>
+  <path class="arrow-accent" d="M348 64 V130 H262"/>
+  <text class="t t-sm muted" x="4" y="108">For every question</text>
+  <rect class="box" x="4" y="118" width="96" height="38" rx="6"/><text class="t t-b t-mid" x="52.0" y="142.0">Question</text>
+  <path class="arrow" d="M100 137 H134"/>
+  <rect class="box-accent" x="138" y="118" width="120" height="38" rx="6"/><text class="t t-b t-mid" x="198.0" y="142.0">Search</text>
+  <path class="arrow" d="M198 156 V186"/>
+  <text class="t t-sm" x="206" y="176">best chunks</text>
+  <rect class="box" x="118" y="190" width="160" height="40" rx="6"/><text class="t t-b t-mid" x="198.0" y="215.0">Prompt</text>
+  <path class="arrow" d="M278 210 H310"/>
+  <rect class="box" x="314" y="190" width="122" height="40" rx="6"/><text class="t t-b t-mid" x="375.0" y="215.0">Model answers</text>
+  <path class="arrow" d="M52 156 V210 H114"/>
+</svg>

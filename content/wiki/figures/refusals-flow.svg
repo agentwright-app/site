@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330">
+  <title>Decision flow. If stop_reason is not refusal, use the response. If it is, discard partial output and remove the declined turn from the history. Then the category decides: reasoning_extraction leads to changing the prompt; cyber, bio and similar lead to a retry on another model; otherwise show a message.</title>
+  <rect class="box" x="110" y="2" width="220" height="34" rx="6"/><text class="t t-code t-mid" x="220.0" y="24.0">stop_reason = refusal?</text>
+  <path class="arrow" d="M330 19 H362"/>
+  <text class="t t-sm" x="334" y="12">no</text>
+  <rect class="box" x="366" y="2" width="72" height="34" rx="6"/><text class="t t-mid" x="402.0" y="24.0">use it</text>
+  <path class="arrow" d="M220 36 V64"/>
+  <text class="t t-sm" x="228" y="54">yes</text>
+  <rect class="box-accent" x="90" y="68" width="260" height="50" rx="6"/>
+  <text class="t t-sm t-mid" x="220" y="89">discard partial output,</text>
+  <text class="t t-sm t-mid" x="220" y="107">remove the declined turn</text>
+  <path class="arrow" d="M220 118 V140"/>
+  <rect class="box" x="150" y="144" width="140" height="34" rx="6"/><text class="t t-b t-mid" x="220.0" y="166.0">category?</text>
+  <path class="arrow" d="M150 161 H70 V212"/>
+  <path class="arrow" d="M220 178 V212"/>
+  <path class="arrow" d="M290 161 H370 V212"/>
+  <rect class="box" x="2" y="216" width="136" height="68" rx="6"/>
+  <rect class="box" x="152" y="216" width="136" height="68" rx="6"/>
+  <rect class="box" x="302" y="216" width="136" height="68" rx="6"/>
+  <text class="t t-sm t-mid" x="70" y="236">reasoning_</text>
+  <text class="t t-sm t-mid" x="70" y="251">extraction</text>
+  <text class="t t-sm t-b t-mid" x="70" y="274">change the prompt</text>
+  <text class="t t-sm t-mid" x="220" y="236">cyber, bio, null</text>
+  <text class="t t-sm t-mid" x="220" y="251">and similar</text>
+  <text class="t t-sm t-b t-mid" x="220" y="274">try another model</text>
+  <text class="t t-sm t-mid" x="370" y="236">general_harms</text>
+  <text class="t t-sm t-mid" x="370" y="251">or still refused</text>
+  <text class="t t-sm t-b t-mid" x="370" y="274">show a message</text>
+  <text class="t t-sm muted t-mid" x="220" y="314">Count refusals separately: error rates do not include them.</text>
+</svg>

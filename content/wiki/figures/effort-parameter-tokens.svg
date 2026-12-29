@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 198">
+  <title>Horizontal bars of average output tokens by effort level on Claude Haiku 5.5</title>
+  <text class="t t-sm" x="4" y="14">average output tokens, 3 runs each</text>
+  <text class="t t-code t-end" x="56" y="45">low</text>
+  <rect class="muted" x="66" y="30" width="38" height="20" rx="3"/>
+  <text class="t t-sm" x="112" y="45">3,929</text>
+  <text class="t t-code t-end" x="56" y="79">medium</text>
+  <rect class="muted" x="66" y="64" width="37" height="20" rx="3"/>
+  <text class="t t-sm" x="111" y="79">3,895</text>
+  <text class="t t-code t-end" x="56" y="113">high</text>
+  <rect class="muted" x="66" y="98" width="46" height="20" rx="3"/>
+  <text class="t t-sm" x="120" y="113">4,816</text>
+  <text class="t t-code t-end" x="56" y="147">xhigh</text>
+  <rect class="muted" x="66" y="132" width="92" height="20" rx="3"/>
+  <text class="t t-sm" x="166" y="147">9,629</text>
+  <text class="t t-code t-end" x="56" y="181">max</text>
+  <rect class="accent" x="66" y="166" width="220" height="20" rx="3"/>
+  <text class="t t-sm" x="294" y="181">22,985</text>
+</svg>

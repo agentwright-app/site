@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224">
+  <title>Loading all documents up front compared with loading one by reference</title>
+  <text class="t t-b t-mid" x="82" y="16">Up front</text>
+  <text class="t t-b t-mid" x="278" y="16">Just in time</text>
+  <rect class="box" x="4" y="28" width="156" height="178" rx="7"/>
+  <text class="t t-sm t-mid" x="82" y="46">context window</text>
+  <rect class="fill-accent stroke-accent" x="16" y="56" width="132" height="24" rx="4"/>
+  <text class="t t-sm t-mid" x="82" y="72">document 1, full</text>
+  <rect class="fill-accent stroke-accent" x="16" y="85" width="132" height="24" rx="4"/>
+  <text class="t t-sm t-mid" x="82" y="101">document 2, full</text>
+  <rect class="fill-accent stroke-accent" x="16" y="114" width="132" height="24" rx="4"/>
+  <text class="t t-sm t-mid" x="82" y="130">document 3, full</text>
+  <rect class="fill-accent stroke-accent" x="16" y="143" width="132" height="24" rx="4"/>
+  <text class="t t-sm t-mid" x="82" y="159">document 4, full</text>
+  <rect class="fill-accent stroke-accent" x="16" y="172" width="132" height="24" rx="4"/>
+  <text class="t t-sm t-mid" x="82" y="188">document 5, full</text>
+  <rect class="box" x="200" y="28" width="156" height="120" rx="7"/>
+  <text class="t t-sm t-mid" x="278" y="46">context window</text>
+  <rect class="fill-soft stroke" x="212" y="56" width="132" height="44" rx="4"/>
+  <text class="t t-sm t-mid" x="278" y="74">a.md b.md c.md</text>
+  <text class="t t-sm t-mid" x="278" y="91">d.md e.md</text>
+  <rect class="fill-accent stroke-accent" x="212" y="110" width="132" height="28" rx="4"/>
+  <text class="t t-sm t-mid" x="278" y="128">c.md, full</text>
+  <rect class="box" x="200" y="186" width="156" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="278" y="207">file store</text>
+  <path class="arrow-accent" d="M250 186 V152"/>
+  <text class="t t-sm" x="258" y="173">read c.md</text>
+</svg>

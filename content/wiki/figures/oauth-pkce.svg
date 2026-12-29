@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 278">
+  <title>PKCE: challenge first, verifier later, comparison by the authorization server</title>
+  <text class="t t-b t-mid" x="70" y="18">Client</text>
+  <text class="t t-b t-mid" x="278" y="18">Authorization server</text>
+  <rect class="box" x="4" y="28" width="132" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="70" y="49">random verifier</text>
+  <path class="arrow" d="M70 62 V86"/>
+  <text class="t t-sm" x="78" y="79">SHA-256</text>
+  <rect class="box" x="4" y="90" width="132" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="70" y="111">challenge</text>
+  <path class="arrow-accent" d="M136 107 H204"/>
+  <text class="t t-sm t-mid" x="170" y="99">1. sent</text>
+  <rect class="box" x="208" y="90" width="140" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="278" y="111">stores challenge</text>
+  <path class="line dashed" d="M70 124 V178"/>
+  <path class="arrow dashed" d="M278 146 H74"/>
+  <text class="t t-sm t-mid" x="174" y="162">2. code, via browser</text>
+  <rect class="box" x="4" y="178" width="132" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="70" y="199">code + verifier</text>
+  <path class="arrow-accent" d="M136 195 H204"/>
+  <text class="t t-sm t-mid" x="170" y="187">3. sent</text>
+  <rect class="box" x="208" y="178" width="140" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="278" y="199">hashes verifier</text>
+  <path class="line dashed" d="M278 124 V178"/>
+  <path class="arrow" d="M278 212 V236"/>
+  <rect class="box-accent" x="208" y="240" width="140" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="278" y="261">equal? then token</text>
+  <rect class="box" x="4" y="240" width="132" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="70" y="261">thief: only the code</text>
+  <path class="line dashed" d="M136 257 H160"/>
+  <text class="t t-sm" x="165" y="261">fails</text>
+</svg>

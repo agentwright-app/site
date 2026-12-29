@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 256">
+  <title>With H of key and message, the tag equals the internal state after the last block, so an attacker can go on hashing extra data and gets a valid tag. With HMAC, the inner state goes through an outer hash with the key and is never visible.</title>
+  <text class="t t-code" x="4" y="16">H(key || message)</text>
+  <rect class="box" x="4" y="28" width="120" height="36" rx="6"/><text class="t t-sm t-mid" x="64.0" y="51.0">key + message</text>
+  <path class="arrow" d="M124 46 H152"/>
+  <rect class="box-accent" x="156" y="28" width="108" height="36" rx="6"/><text class="t t-sm t-b t-mid" x="210.0" y="51.0">state = tag</text>
+  <path class="arrow-accent" d="M264 46 H300"/>
+  <rect class="box" x="304" y="28" width="132" height="36" rx="6"/><text class="t t-sm t-mid" x="370.0" y="51.0">+ extra data</text>
+  <path class="arrow-accent" d="M370 64 V82"/>
+  <text class="t t-sm t-b t-mid" x="352" y="98">valid tag, no key needed</text>
+  <path class="line dashed" d="M4 120 H436"/>
+  <text class="t t-code" x="4" y="146">HMAC</text>
+  <rect class="box" x="4" y="158" width="120" height="36" rx="6"/><text class="t t-sm t-mid" x="64.0" y="181.0">key + message</text>
+  <path class="arrow" d="M124 176 H152"/>
+  <rect class="fill-soft stroke dashed" x="156" y="158" width="108" height="36" rx="6"/>
+  <text class="t t-sm t-mid" x="210" y="181">inner state</text>
+  <path class="arrow" d="M264 176 H300"/>
+  <rect class="box-accent" x="304" y="158" width="132" height="36" rx="6"/><text class="t t-sm t-mid" x="370.0" y="181.0">key + outer hash</text>
+  <path class="arrow" d="M370 194 V212"/>
+  <text class="t t-sm t-b t-mid" x="370" y="228">tag</text>
+  <text class="t t-sm t-mid" x="210" y="212">never published</text>
+  <text class="t t-sm muted t-mid" x="210" y="248">The tag is not a state from which the inner hash can go on.</text>
+</svg>

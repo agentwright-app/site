@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 232">
+  <title>A question is used to search documents. The best passages and the question go into the prompt, and the model answers from them.</title>
+  <rect class="box" x="68" y="2" width="120" height="32" rx="6"/><text class="t t-b t-mid" x="128.0" y="23.0">Question</text>
+  <path class="arrow" d="M128 34 V52"/>
+  <rect class="box-accent" x="58" y="56" width="140" height="46" rx="6"/><text class="t t-b t-mid" x="128.0" y="76.0">Search</text><text class="t t-sm t-mid" x="128.0" y="93.0">in the documents</text>
+  <path class="arrow" d="M128 102 V120"/>
+  <rect class="box" x="38" y="124" width="180" height="46" rx="6"/><text class="t t-b t-mid" x="128.0" y="144.0">Prompt</text><text class="t t-sm t-mid" x="128.0" y="161.0">question + best passages</text>
+  <path class="arrow" d="M128 170 V188"/>
+  <rect class="box" x="48" y="192" width="160" height="36" rx="6"/><text class="t t-b t-mid" x="128.0" y="215.0">Model answers</text>
+</svg>

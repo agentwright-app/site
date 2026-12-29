@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 178">
+  <title>Timeline with four steps. The old key works until it is disabled in step 3 and is deleted in step 4. The new key is created in step 1 and deployed in step 2. Between steps 1 and 3 both work.</title>
+  <text class="t t-sm" x="4" y="29">Old key</text>
+  <rect class="fill-soft stroke" x="70" y="10" width="250" height="28" rx="3"/>
+  <text class="t t-sm t-mid" x="178" y="29">works</text>
+  <rect class="no-fill stroke dashed" x="320" y="10" width="80" height="28" rx="3"/>
+  <text class="t t-sm t-mid" x="360" y="29">disabled</text>
+  <text class="t t-sm" x="4" y="71">New key</text>
+  <rect class="accent" x="130" y="52" width="306" height="28" rx="3"/>
+  <path class="line dashed" d="M130 4 V104"/>
+  <path class="line dashed" d="M225 4 V104"/>
+  <path class="line dashed" d="M320 4 V104"/>
+  <path class="line dashed" d="M400 4 V104"/>
+  <text class="t t-b t-mid" x="130" y="122">1</text>
+  <text class="t t-b t-mid" x="225" y="122">2</text>
+  <text class="t t-b t-mid" x="320" y="122">3</text>
+  <text class="t t-b t-mid" x="400" y="122">4</text>
+  <text class="t t-sm t-mid" x="130" y="140">create new</text>
+  <text class="t t-sm t-mid" x="225" y="140">deploy new</text>
+  <text class="t t-sm t-mid" x="320" y="140">disable old</text>
+  <text class="t t-sm t-mid" x="400" y="140">delete</text>
+  <text class="t t-sm muted t-mid" x="225" y="168">both keys work from 1 to 3</text>
+</svg>

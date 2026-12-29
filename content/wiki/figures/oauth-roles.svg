@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 196">
+  <title>The user approves at the authorization server, which gives the client a token; the client presents the token to the resource server</title>
+  <rect class="box" x="4" y="4" width="104" height="40" rx="7"/>
+  <text class="t t-b t-mid" x="56" y="29">user</text>
+  <rect class="box" x="148" y="4" width="104" height="40" rx="7"/>
+  <text class="t t-b t-mid" x="200" y="29">auth server</text>
+  <rect class="box-accent" x="4" y="130" width="104" height="40" rx="7"/>
+  <text class="t t-b t-mid" x="56" y="155">client</text>
+  <rect class="box" x="148" y="130" width="104" height="40" rx="7"/>
+  <text class="t t-b t-mid" x="200" y="155">resource</text>
+  <path class="arrow" d="M108 24 H144"/>
+  <text class="t t-sm t-mid" x="126" y="60">approves</text>
+  <path class="arrow-accent" d="M190 44 V88 H56 V126"/>
+  <text class="t t-sm t-mid" x="124" y="104">token</text>
+  <path class="arrow-accent" d="M108 150 H144"/>
+  <text class="t t-sm t-mid" x="126" y="190">request + token</text>
+</svg>

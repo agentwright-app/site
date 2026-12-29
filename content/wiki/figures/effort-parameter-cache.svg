@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 232">
+  <title>A top-level effort change against an appended per-message change, and what stays cached</title>
+  <text class="t t-b" x="4" y="16">Top-level value changed</text>
+  <rect class="box" x="4" y="26" width="100" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="54.0" y="48">tools, system</text>
+  <rect class="box-accent" x="108" y="26" width="116" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="166.0" y="48">earlier messages</text>
+  <rect class="box-accent" x="228" y="26" width="72" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="264.0" y="48">new turn</text>
+  <path class="line" d="M4 68 V74 H104 V68"/>
+  <text class="t t-sm t-mid" x="54" y="90">from cache*</text>
+  <path class="no-fill stroke-accent" d="M108 68 V74 H300 V68"/>
+  <text class="t t-sm t-mid" x="204" y="90">processed again</text>
+  <text class="t t-b" x="4" y="126">Per-message effort appended</text>
+  <rect class="box" x="4" y="136" width="100" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="54.0" y="158">tools, system</text>
+  <rect class="box" x="108" y="136" width="116" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="166.0" y="158">earlier messages</text>
+  <rect class="box-accent" x="228" y="136" width="52" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="254.0" y="158">effort</text>
+  <rect class="box-accent" x="284" y="136" width="72" height="34" rx="7"/>
+  <text class="t t-sm t-mid" x="320.0" y="158">new turn</text>
+  <path class="line" d="M4 178 V184 H224 V178"/>
+  <text class="t t-sm t-mid" x="114" y="200">from cache</text>
+  <path class="no-fill stroke-accent" d="M228 178 V184 H356 V178"/>
+  <text class="t t-sm t-mid" x="292" y="200">new</text>
+  <text class="t t-sm" x="4" y="226">* can be lost too on Claude Opus 5 and earlier</text>
+</svg>
