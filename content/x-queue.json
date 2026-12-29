@@ -754,6 +754,12 @@
       "text": "Gate paid features in code, not in the prompt.\n\n\"Only Pro users may search the web\" in a system prompt is a suggestion. Not sending the web_search tool to a free user is a rule.\n\nCheck again when a tool runs, in case one slips through."
     },
     {
+      "id": "t-20261231-1",
+      "at": "2026-12-31T02:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "A 1M-token context window is a $4 request.\n\nOpus 5.6 input is $4 per million tokens. An agent that re-sends a full window on 10 turns:\nno cache: $40\ncached (one $5 write, nine $0.20 reads): $6.80\n\nThe window size is a limit, not a target."
+    },
+    {
       "id": "h-20261231-b",
       "at": "2026-12-31T23:00:00+09:00",
       "community_id": "1493446837214187523",
@@ -766,6 +772,12 @@
       "text": "Same price per token is not the same cost per request.\n\nA newer model can write longer answers, take an extra turn or call tools in a different order. Before switching, run your evals on both models and compare tokens and turns, not only pass rates."
     },
     {
+      "id": "t-20270101-1",
+      "at": "2027-01-01T02:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "7 weeks on X from a brand-new account, real numbers:\n\nover 120 posts\n8 followers\ntimeline-only posts: ~0 views each\nposts in communities: 45 views on average (last 20)\nbest: 118 views, a model price comparison\n\nWhat worked: one idea per post, a number in the first line."
+    },
+    {
       "id": "h-20270101-b",
       "at": "2027-01-01T23:00:00+09:00",
       "community_id": "1838763245567369450",
@@ -776,6 +788,12 @@
       "at": "2027-01-02T01:00:00+09:00",
       "community_id": "1493446837214187523",
       "text": "A timeout in an agent tool should not be an exception. Return it as a tool result:\n\n\"search_docs did not answer within 8s. Answer with what you have, or try a narrower query once.\"\n\nThe model can work with that. It cannot work with a crashed run."
+    },
+    {
+      "id": "t-20270102-1",
+      "at": "2027-01-02T02:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "A clock at the top of your system prompt can make each turn 25x pricier.\n\n\"Current time: 12:07:42\" changes every request, so the cache never matches and each turn pays a new cache write.\n\n20k-token prefix, Opus 5.6:\nread $0.004\nwrite $0.10\n\nPut the time in the user message."
     },
     {
       "id": "h-20270102-b",
