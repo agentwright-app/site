@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 286">
+  <title>The key is brought to 64 bytes as K0. K0 XOR ipad and the message go into the inner hash. K0 XOR opad and the 32-byte inner result go into the outer hash, whose result is the tag.</title>
+  <rect class="box" x="140" y="2" width="160" height="42" rx="6"/>
+  <text class="t t-b t-mid" x="220" y="20">K0</text>
+  <text class="t t-sm t-mid" x="220" y="37">key as 64 bytes</text>
+  <path class="arrow" d="M140 23 H70 V62"/>
+  <path class="arrow" d="M300 23 H370 V178"/>
+  <rect class="box" x="4" y="66" width="132" height="34" rx="6"/><text class="t t-code t-mid" x="70.0" y="88.0">K0 XOR ipad</text>
+  <rect class="box" x="144" y="66" width="124" height="34" rx="6"/><text class="t t-code t-mid" x="206.0" y="88.0">message</text>
+  <path class="arrow" d="M70 100 V122"/>
+  <path class="arrow" d="M206 100 V122"/>
+  <rect class="box-accent" x="4" y="126" width="264" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="136" y="149">inner hash (SHA-256)</text>
+  <path class="arrow" d="M136 162 V178"/>
+  <rect class="box" x="66" y="182" width="140" height="34" rx="6"/><text class="t t-code t-mid" x="136.0" y="204.0">32 bytes</text>
+  <rect class="box" x="304" y="182" width="132" height="34" rx="6"/><text class="t t-code t-mid" x="370.0" y="204.0">K0 XOR opad</text>
+  <path class="arrow" d="M136 216 V234"/>
+  <path class="arrow" d="M370 216 V234"/>
+  <rect class="box-accent" x="66" y="238" width="370" height="36" rx="6"/>
+  <text class="t t-b t-mid" x="251" y="261">outer hash (SHA-256) = tag</text>
+</svg>

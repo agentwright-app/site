@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 174">
+  <title>Input tokens for the same prose: 6,086 with citations off, 9,847 with citations on for plain text, 6,878 with citations on for custom content in five large passages.</title>
+  <text class="t t-sm t-b" x="4" y="27">Citations off</text>
+  <rect class="fill-soft stroke" x="160" y="8" width="136.0" height="28" rx="2"/>
+  <text class="t t-sm" x="302.0" y="27">6,086</text>
+  <text class="t t-sm t-b" x="4" y="67">On, plain text</text>
+  <text class="t t-sm" x="4" y="83">split by sentence</text>
+  <rect class="accent" x="160" y="56" width="220.0" height="28" rx="2"/>
+  <text class="t t-sm" x="386.0" y="75">9,847</text>
+  <text class="t t-sm t-b" x="4" y="115">On, custom content</text>
+  <text class="t t-sm" x="4" y="131">5 large passages</text>
+  <rect class="fill-soft stroke" x="160" y="104" width="153.7" height="28" rx="2"/>
+  <text class="t t-sm" x="319.7" y="123">6,878</text>
+  <path class="line" d="M160 2 V146"/>
+  <text class="t t-sm muted" x="160" y="166">input tokens</text>
+</svg>

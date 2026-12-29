@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 208">
+  <title>The message is hashed together with the key in an inner hash. The result is hashed together with the key again in an outer hash, which gives the tag.</title>
+  <rect class="box" x="4" y="2" width="100" height="34" rx="6"/><text class="t t-b t-mid" x="54.0" y="24.0">Key</text>
+  <rect class="box" x="132" y="2" width="120" height="34" rx="6"/><text class="t t-b t-mid" x="192.0" y="24.0">Message</text>
+  <path class="arrow" d="M192 36 V66"/>
+  <rect class="box-accent" x="92" y="70" width="160" height="34" rx="6"/><text class="t t-b t-mid" x="172.0" y="92.0">inner hash</text>
+  <path class="arrow" d="M172 104 V126"/>
+  <rect class="box-accent" x="92" y="130" width="160" height="34" rx="6"/><text class="t t-b t-mid" x="172.0" y="152.0">outer hash</text>
+  <path class="arrow" d="M34 36 V147 H88"/>
+  <path class="arrow" d="M74 36 V87 H88"/>
+  <path class="arrow" d="M172 164 V182"/>
+  <text class="t t-b t-mid" x="172" y="200">tag</text>
+</svg>

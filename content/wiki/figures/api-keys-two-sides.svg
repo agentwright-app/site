@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 196">
+  <title>The user's program sends the key acme_live to the application server, which looks up its hash. The server calls the model API with the provider key from a secrets store. The browser never sees the provider key.</title>
+  <rect class="box" x="2" y="30" width="104" height="54" rx="6"/>
+  <text class="t t-b t-mid" x="54" y="53">User's</text>
+  <text class="t t-b t-mid" x="54" y="71">program</text>
+  <rect class="box-accent" x="166" y="30" width="116" height="54" rx="6"/>
+  <text class="t t-b t-mid" x="224" y="53">Application</text>
+  <text class="t t-b t-mid" x="224" y="71">server</text>
+  <rect class="box" x="342" y="30" width="96" height="54" rx="6"/>
+  <text class="t t-b t-mid" x="390" y="53">Model</text>
+  <text class="t t-b t-mid" x="390" y="71">API</text>
+  <path class="arrow" d="M106 57 H162"/>
+  <path class="arrow-accent" d="M282 57 H338"/>
+  <text class="t t-sm t-mid" x="134" y="18">issued key</text>
+  <text class="t t-sm t-mid" x="310" y="18">provider key</text>
+  <path class="line dashed" d="M134 24 V54"/>
+  <path class="line dashed" d="M310 24 V54"/>
+  <path class="arrow" d="M194 84 V124"/>
+  <path class="arrow-accent" d="M254 124 V88"/>
+  <rect class="box" x="84" y="128" width="132" height="56" rx="6"/>
+  <text class="t t-b t-mid" x="150" y="151">Key table</text>
+  <text class="t t-sm t-mid" x="150" y="170">hashes only</text>
+  <rect class="box" x="232" y="128" width="132" height="56" rx="6"/>
+  <text class="t t-b t-mid" x="298" y="151">Secrets store</text>
+  <text class="t t-sm t-mid" x="298" y="170">readable by server</text>
+</svg>
