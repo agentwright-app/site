@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 242">
+  <title>Thought, action and observation as lines of text and as API message blocks</title>
+  <text class="t t-b t-mid" x="82" y="16">As text</text>
+  <text class="t t-b t-mid" x="276" y="16">As messages</text>
+  <rect class="box-accent" x="4" y="28" width="156" height="52" rx="7"/>
+  <text class="t t-code" x="14" y="50">Thought:</text>
+  <text class="t t-sm" x="14" y="68">I need the page</text>
+  <rect class="box-accent" x="196" y="28" width="160" height="52" rx="7"/>
+  <text class="t t-b t-mid" x="276" y="50">thinking block</text>
+  <text class="t t-sm t-mid" x="276" y="68">or plain text</text>
+  <path class="line dashed" d="M160 54 H196"/>
+  <rect class="box-accent" x="4" y="94" width="156" height="52" rx="7"/>
+  <text class="t t-code" x="14" y="116">Action:</text>
+  <text class="t t-sm" x="14" y="134">search[Dijon]</text>
+  <rect class="box-accent" x="196" y="94" width="160" height="52" rx="7"/>
+  <text class="t t-b t-mid" x="276" y="116">tool_use block</text>
+  <text class="t t-sm t-mid" x="276" y="134">input as JSON</text>
+  <path class="line dashed" d="M160 120 H196"/>
+  <rect class="box" x="4" y="160" width="156" height="52" rx="7"/>
+  <text class="t t-code" x="14" y="182">Observation:</text>
+  <text class="t t-sm" x="14" y="200">A city in ...</text>
+  <rect class="box" x="196" y="160" width="160" height="52" rx="7"/>
+  <text class="t t-b t-mid" x="276" y="182">tool_result block</text>
+  <text class="t t-sm t-mid" x="276" y="200">sent by the application</text>
+  <path class="line dashed" d="M160 186 H196"/>
+  <text class="t t-sm" x="4" y="236">Shaded: from the model. Plain: from the program.</text>
+</svg>

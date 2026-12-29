@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 184">
+  <title>Six kinds of candidate content, from the system prompt to notes, pass a selection step and only a part of them enters the context window</title>
+  <rect class="box" x="4" y="4" width="104" height="24" rx="7"/>
+  <text class="t t-sm t-mid" x="56" y="20">system prompt</text>
+  <rect class="box" x="4" y="34" width="104" height="24" rx="7"/>
+  <text class="t t-sm t-mid" x="56" y="50">tool definitions</text>
+  <rect class="box" x="4" y="64" width="104" height="24" rx="7"/>
+  <text class="t t-sm t-mid" x="56" y="80">history</text>
+  <rect class="box" x="4" y="94" width="104" height="24" rx="7"/>
+  <text class="t t-sm t-mid" x="56" y="110">tool results</text>
+  <rect class="box" x="4" y="124" width="104" height="24" rx="7"/>
+  <text class="t t-sm t-mid" x="56" y="140">documents</text>
+  <rect class="box" x="4" y="154" width="104" height="24" rx="7"/>
+  <text class="t t-sm t-mid" x="56" y="170">notes</text>
+  <path class="line" d="M112 6 H118 V176 H112"/>
+  <path class="arrow-accent" d="M118 91 H148"/>
+  <text class="t t-b t-mid" x="204" y="34">selected</text>
+  <rect class="box-accent" x="152" y="42" width="100" height="98" rx="7"/>
+  <rect class="muted" x="162" y="54" width="80" height="8" rx="3"/>
+  <rect class="muted" x="162" y="74" width="62" height="8" rx="3"/>
+  <rect class="muted" x="162" y="94" width="72" height="8" rx="3"/>
+  <rect class="muted" x="162" y="114" width="48" height="8" rx="3"/>
+  <text class="t t-sm t-mid" x="202" y="158">context window</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 274">
+  <title>The way of files into the container and out of it</title>
+  <text class="t t-b t-mid" x="66" y="18">Application</text>
+  <rect class="box" x="4" y="30" width="124" height="44" rx="7"/>
+  <text class="t t-sm t-mid" x="66" y="48">upload file</text>
+  <text class="t t-sm t-mid" x="66" y="65">get file ID</text>
+  <rect class="box" x="4" y="104" width="124" height="44" rx="7"/>
+  <text class="t t-sm t-mid" x="66" y="122">message with</text>
+  <text class="t t-sm t-mid" x="66" y="139">container_upload</text>
+  <path class="arrow" d="M66 74 V100"/>
+  <rect class="box-accent" x="164" y="28" width="192" height="190" rx="7"/>
+  <text class="t t-b t-mid" x="264" y="48">container</text>
+  <rect class="box" x="184" y="60" width="160" height="34" rx="7"/>
+  <text class="t t-code t-mid" x="264" y="81">$INPUT_DIR</text>
+  <path class="arrow" d="M264 94 V108"/>
+  <rect class="box" x="184" y="112" width="160" height="30" rx="7"/>
+  <text class="t t-sm t-mid" x="264" y="131">commands run</text>
+  <path class="arrow" d="M226 142 V168"/>
+  <path class="arrow" d="M316 142 V168"/>
+  <rect class="box" x="174" y="172" width="104" height="34" rx="7"/>
+  <text class="t t-code t-mid" x="226" y="193">$OUTPUT_DIR</text>
+  <rect class="box" x="288" y="172" width="60" height="34" rx="7"/>
+  <text class="t t-code t-mid" x="318" y="193">/tmp</text>
+  <path class="arrow" d="M128 126 H150 V77 H180"/>
+  <path class="arrow-accent" d="M226 206 V252 H132"/>
+  <rect class="box-accent" x="4" y="234" width="124" height="36" rx="7"/>
+  <text class="t t-sm t-mid" x="66" y="256">download by ID</text>
+  <text class="t t-sm t-mid" x="316" y="240">stays inside</text>
+  <path class="line dashed" d="M316 206 V226"/>
+</svg>
