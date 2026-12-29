@@ -43,13 +43,16 @@ sources:
   - title: Claude Platform release notes
     url: https://platform.claude.com/docs/en/release-notes/overview
     read: 2026-12-29
+  - title: Get your Claude API key - Claude API Docs
+    url: https://platform.claude.com/docs/en/get-api-key
+    read: 2026-12-29
 updated: 2027-01-01
 publish: 2027-01-01
 ---
 
 ## Overview
 
-An API key works like a password for a program. Whoever holds it can act as its owner, and the API cannot tell a thief from the rightful user. For an application that calls a language model this has a direct price: every request made with a stolen provider key is charged to the owner's account.
+An API key works like a password for a program. Whoever holds it can act as its owner, and from the key alone the API cannot tell a thief from the rightful user. For an application that calls a language model this has a direct price: every request made with a stolen provider key is charged to the owner's account.
 
 A service with paying customers often stands on both sides. It is a customer of the model provider and authenticates with the provider's key. It may also offer an API of its own and issue keys to its users. The two kinds need different handling, because the first must be available in readable form to make calls, while the second only has to be recognized.
 
@@ -63,15 +66,15 @@ A service with paying customers often stands on both sides. It is a customer of 
 
 | Type | Acts as | Stops working when |
 |---|---|---|
-| Personal key | the person who owns it | the person leaves the organization |
+| Personal key | the person who owns it | the person leaves or is removed from the organization |
 | Service account key | a named non-human account | the service account is archived |
 | Workspace key (legacy) | no one | the workspace is archived |
 
 A shared or unattended workload is better served by a service account key, which does not depend on one employee.[^1] A separate Admin API key manages the organization and cannot call Claude.[^3]
 
-**Workspaces and limits.** A key can be scoped to one *workspace*, a subdivision of the organization with its own members, monthly spend limit and rate limits. The limits of a workspace cannot exceed those of the organization.[^2] Separate workspaces for development and production therefore keep a runaway test from using up the production budget. These limits apply to the application as a whole. Limits for its individual users are the application's own task, through [[usage-metering|usage metering]] and [[plan-caps|plan caps]].
+**Workspaces and limits.** A key can be scoped to one *workspace*, a subdivision of the organization that can have its own members, monthly spend limit and rate limits. The limits of a workspace cannot raise those of the organization, which always apply.[^2] Separate workspaces for development and production, with a limit on the first, can therefore keep a runaway test from using up the budget. These limits apply to the application as a whole. Limits for its individual users are the application's own task, through [[usage-metering|usage metering]] and [[plan-caps|plan caps]].
 
-**Expiration and replacement.** An expiration is chosen when the key is created, from 3 hours to never, and cannot be changed later. An expired key returns a 401 `authentication_error`.[^1] A key is replaced without interruption by creating a second one, deploying it, disabling the first, checking that nothing fails, and only then deleting it. Disabling can be undone and deleting cannot.[^1]
+**Expiration and replacement.** An expiration is chosen when the key is created and cannot be changed later: a preset between 3 hours and 30 days, a custom date, or never. An expired key returns a 401 `authentication_error`.[^1] A key is replaced without interruption by creating a second one, deploying it, disabling the first, checking that nothing fails, and only then deleting it. Disabling can be undone and deleting cannot.[^1]
 
 ![Timeline of a rotation: the old key is valid until it is disabled, the new key is valid before that, and both overlap while the new one is deployed.](figure:api-keys-rotation.svg "During a rotation both keys are valid, so no request fails.")
 
@@ -81,7 +84,7 @@ A shared or unattended workload is better served by a service account key, which
 
 **Format.** A key should be long and random. A fixed prefix makes it recognizable: GitHub introduced prefixes such as `ghp_` so that secret scanners can find leaked keys with few false alarms, and added a checksum so that mistyped or invented ones can be rejected without a database lookup.[^5] Stripe's prefixes separate publishable from secret keys and test from live mode.[^6]
 
-**Storage.** The server does not need the key itself, only a way to recognize it. It stores a hash, computes the hash of each key it receives and looks that up. A stolen table then contains no usable keys. Passwords need a deliberately slow hash because people choose guessable ones. NIST makes the distinction for comparable secrets: random look-up secrets must be stored hashed with an approved function, and only those with less than 112 bits of strength need a salted password hash.[^10] For a key with 256 random bits a single SHA-256 is therefore a reasonable choice. The consequence is that the key can be shown only once, at creation, which is also how Anthropic and Stripe handle their own keys in live use.[^1][^7]
+**Storage.** The server does not need the key itself, only a way to recognize it. It stores a hash, computes the hash of each key it receives and looks that up. A stolen table then contains no usable keys. Passwords need a deliberately slow hash because people choose guessable ones. NIST makes the distinction for comparable secrets: random look-up secrets must be stored hashed with an approved function, and only those with less than 112 bits of strength need a salted password hash.[^10] For a key with 256 random bits a single SHA-256 is therefore a reasonable choice. The consequence is that the key can be shown only once, at creation, which is also how Anthropic and, in live mode, Stripe treat the secret keys they issue.[^12][^6]
 
 **Scopes.** A key should carry only the permissions it needs. Stripe lets the creator of a secret key choose its permissions, which limits the damage if the key leaks.[^6][^7]
 

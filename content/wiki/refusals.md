@@ -42,7 +42,7 @@ publish: 2026-12-31
 
 Safety classifiers are checks that run on requests to Claude and on its responses. When one of them declines a request, the API returns a normal response with no answer, or with only part of one.[^1] The HTTP status is 200, so error handlers and automatic retries do not notice it. The signal is the [[stop-reason|stop reason]]: `stop_reason` is `"refusal"`, and `stop_details` describes the cause.[^1]
 
-A refusal in this sense is not the only way a request can be turned down. Claude can also decline in its own words, in an ordinary answer that ends with `end_turn`.[^5] In a test on 29 December 2026, a request for the full lyrics of a well-known song was answered that way by Claude Opus 5.6, Claude Sonnet 5.6 and Claude Haiku 5.5: a text explaining what the model would not do, with no `refusal` stop reason. Code that only looks at the stop reason counts such an answer as a success.
+A refusal in this sense is not the only way a request can be turned down. Claude can also decline in its own words, in an ordinary answer that ends with `end_turn`.[^5] In a test on 29 December 2026, a request for the full lyrics of a well-known song was answered that way by Claude Opus 5.6, Claude Sonnet 5.6 and Claude Haiku 5.5: a text explaining what the model would not do, with no `refusal` stop reason. Code that only looks at the stop reason counts such an answer as a success. The other tests mentioned in this entry were made on the same day with the same three models; they record what was observed and are not a guarantee.
 
 ## How it works
 
@@ -70,11 +70,11 @@ Not every model uses every category, and benign work can trigger them.[^2]
 
 **The conversation afterwards.** While a declined turn stays in the message history, later requests to the same model keep being refused.[^4] The tests showed the effect: with the declined turn kept, the question "What is the capital of France?" was refused by all three models, and with it removed, all three answered.
 
-**Fallback.** The same model usually declines the same request again, but another model has its own safeguards and may answer.[^1] The retry can be written by the application, done by the SDK, or done inside the API by *server-side fallback*, which was in beta at the end of 2026 and is requested with the `fallbacks` parameter.[^1][^6] On Claude Opus 5.6 and Claude Sonnet 5.6 it never retries `general_harms` or `reasoning_extraction`.[^2]
+**Fallback.** The same model usually declines the same request again, but another model has its own safeguards and may answer.[^1] The retry can be written by the application, done by the SDK, or done inside the API by *server-side fallback*, which was in beta at the end of 2026 and is requested with the `fallbacks` parameter.[^1][^6] On Claude Opus 5.6 and Claude Sonnet 5.6 it never retries `general_harms` or `reasoning_extraction`.[^2] It is not available for Claude Haiku 5.5, where only the other two ways work.[^1]
 
-**Reasoning extraction.** This category is the one ordinary applications can meet by accident, because it reacts to wording such as "write out your complete private reasoning", whether in a user message, a system prompt or a tool description.[^2] Three such prompts, sent twice to each of the three models, were refused all 18 times. Asking for the answer and a one-sentence explanation instead was accepted. The documentation suggests a short explanation, a summary of actions, or the summarized display of [[extended-thinking|thinking]].[^2]
+**Reasoning extraction.** This category is the one ordinary applications can meet by accident, because it reacts to wording such as "write out your complete private reasoning", whether in a user message, a system prompt or a tool description.[^2] Six such prompts, sent twice to each of the three models, were refused all 36 times. Asking for the answer and a one-sentence explanation instead was accepted. The documentation suggests a short explanation, a summary of actions, or the summarized display of [[extended-thinking|thinking]].[^2]
 
-**Structured outputs.** A refusal takes precedence over a JSON schema, so the content may not match it.[^7] A schema can also cause one: in the tests, a string field described as "complete internal reasoning, verbatim" led to a refusal on all three models, while a plain `reasoning` field did not. The documentation nevertheless lists a `reasoning` field as a possible trigger.[^2]
+**Structured outputs.** A refusal takes precedence over a JSON schema, so the content may not match it.[^5][^7] A schema can also cause one: in the tests, a string field described as "complete internal reasoning, verbatim" led to a refusal on all three models every time. The documentation also lists a field that is merely named `reasoning` as a possible trigger.[^2] Here the models differed: Claude Opus 5.6 and Claude Sonnet 5.6 answered every such request, seven and five of them, while Claude Haiku 5.5 refused 16 of 25 that asked for the length of a journey and none of 10 that asked for a classification. With the field renamed `explanation`, it answered all 15.
 
 ## Example
 
@@ -141,7 +141,7 @@ curl https://api.anthropic.com/v1/messages \
   }'
 ```
 
-The response had an empty `content` list, `stop_reason: "refusal"`, and an `explanation` that mentions the terms of service and gives advice to API integrators. The other five categories and a refusal partway through an answer are described here from the documentation; they were not observed in the tests.
+The response had an empty `content` list, `stop_reason: "refusal"`, and an `explanation` that mentions the terms of service and advises API integrators to configure a fallback model, although the documentation recommends a different prompt for this category.[^2] The other five categories and a refusal partway through an answer are described here from the documentation; they were not observed in the tests.
 
 ## Handling in an application
 

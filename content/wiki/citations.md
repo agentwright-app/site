@@ -33,7 +33,7 @@ publish: 2027-01-02
 
 A model can be asked in the prompt to quote its sources, but the quotes are then ordinary generated text and can be wrong. With the citations feature, the API splits the supplied documents into passages and returns references to them as separate fields. The documentation states that the citations are guaranteed to contain valid pointers to the supplied documents.[^1] This concerns the pointer, not the reasoning: whether the passage supports the statement still has to be judged.
 
-In a test on 29 December 2026, 62 of 62 citations returned by Claude Opus 5.6, Claude Sonnet 5.6 and Claude Haiku 5.5 matched the document text at the given position.
+In a test on 29 December 2026, 70 of 70 citations of plain text documents returned by Claude Opus 5.6, Claude Sonnet 5.6 and Claude Haiku 5.5 matched the document text at the given position. The other tests mentioned in this entry were made on the same day; they record what was observed and are not a guarantee.
 
 ## How it works
 
@@ -69,7 +69,7 @@ The input grows, because the documents are marked up for the feature. The docume
 |---|---|---|
 | 2 short sentences | 87 | 840 |
 | 33 sentences of prose | 1,258 | 2,587 |
-| 165 sentences of prose | 6,086 | 9,847 |
+| the same prose five times, 165 sentences | 6,086 | 9,847 |
 | the 165 sentences as custom content in 5 blocks | 6,077 | 6,878 |
 
 ![Bar chart of input tokens for the same prose: 6,086 without citations, 9,847 with sentence citations, 6,878 with five custom blocks.](figure:citations-tokens.svg "Input tokens for the same 165 sentences, counted for Claude Opus 5.6 on 29 December 2026.")
@@ -80,9 +80,9 @@ Source documents can be cached with [[prompt-caching|prompt caching]] by setting
 
 ## Structured outputs
 
-Citations need text and references to alternate, which conflicts with a strict JSON format. The documentation says that a request combining enabled citations with `output_config.format` returns a 400 error.[^1][^3] The tests agreed for `document` blocks. For `search_result` blocks they did not: the request succeeded on all three models, and the JSON simply contained no citations. An application should rely on neither behaviour and keep the two features in separate requests.
+Citations need text and references to alternate, which conflicts with a strict JSON format. The documentation says that a request combining enabled citations with `output_config.format` returns a 400 error.[^1][^3] The tests on Claude Opus 5.6, Claude Sonnet 5.6 and Claude Haiku 5.5 agreed for `document` blocks. For `search_result` blocks they did not: the request succeeded on all three models, and the JSON simply contained no citations. The documentation describes that outcome only for web search.[^3] An application should rely on neither behaviour and keep the two features in separate requests.
 
-To obtain fields with sources, the documentation suggests asking for one field per line, so that each value becomes a cited text block.[^1] With such a prompt, all three models returned a citation for both requested fields. A prompt that asked only for a JSON object returned none in 12 of 12 later runs; in one earlier run Claude Opus 5.6 had placed cited passages inside the JSON.
+To obtain fields with sources, the documentation suggests asking for one field per line, so that each value becomes a cited text block.[^1] With such a prompt, all three models returned a citation for both requested fields. A prompt that asks only for JSON may return few or no citations.[^1] Most test runs with such a prompt returned none; one run on Claude Opus 5.6 and one on Claude Haiku 5.5 returned some.
 
 ## Example
 

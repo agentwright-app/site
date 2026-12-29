@@ -1,7 +1,7 @@
 ---
 title: HMAC
 slug: hmac
-summary: HMAC is a method for computing an authentication code for a message from a secret key and a cryptographic hash function such as SHA-256. Anyone who holds the key can recompute the code and so check that the message came from another holder of the key and was not changed. Most webhook signatures are HMACs.
+summary: HMAC is a method for computing an authentication code for a message from a secret key and a cryptographic hash function such as SHA-256. Anyone who holds the key can recompute the code and so check that the message came from another holder of the key and was not changed. Webhook signatures are commonly HMACs.
 kind: term
 ring: 3
 category: Security
@@ -65,7 +65,7 @@ The message is read only once, in the inner hash. The outer hash processes a sho
 
 ## Length extension
 
-The obvious shortcut, H(key || message), is unsafe with SHA-256 and other hash functions of the same design. These read their input block by block and carry an internal state from one block to the next. The final hash *is* that state. Whoever knows the hash of a message can load it as the starting state and go on hashing, and so obtains the valid code for the original message with extra data at the end, without knowing the key. The authors of HMAC describe this extension attack in their paper.[^4] It is known today as *length extension*.
+The obvious shortcut, H(key || message), is unsafe with SHA-256 and other hash functions of the same design. These read their input block by block and carry an internal state from one block to the next. The final hash *is* that state. Whoever knows the hash of a message can load it as the starting state and go on hashing, and so obtains the valid code for the original message with extra data at the end, without knowing the key; only the key's length has to be known or guessed. The authors of HMAC describe this extension attack in their paper.[^4] It is known today as *length extension*.
 
 ![Top: with a single hash, the published tag is the internal state, and an attacker continues from it. Bottom: with HMAC, the outer hash hides the inner state.](figure:hmac-length-extension.svg "A single hash can be continued from its result; the outer hash of HMAC prevents this.")
 
@@ -73,7 +73,7 @@ A script written for this entry confirmed the effect: from the SHA-256 of a 16-b
 
 ## Key and tag sizes
 
-- **Key length.** RFC 2104 strongly discourages keys shorter than the hash output, 32 bytes for SHA-256, and says that longer keys do not add significant strength.[^1] The NIST draft requires at least 128 bits.[^3] Standard Webhooks asks for 24 to 64 random bytes.[^5]
+- **Key length.** RFC 2104 strongly discourages keys shorter than the hash output, 32 bytes for SHA-256, and says that longer keys do not add significant strength.[^1] NIST SP 800-224, still an initial public draft of June 2024 on 29 December 2026, requires at least 128 bits.[^3] Standard Webhooks asks for 24 to 64 random bytes.[^5]
 - **Key quality.** The key should be random. A memorable word can be guessed offline by anyone who has one message and its tag.
 - **Truncation.** Tags may be shortened. RFC 2104 recommends keeping at least half of the hash output and no fewer than 80 bits.[^1] The NIST draft sets a minimum of 32 bits and allows fewer than 64 only after a risk analysis.[^3]
 - **Hash function.** RFC 6151 says that new protocol designs should not use HMAC with MD5.[^9]
@@ -82,7 +82,7 @@ A script written for this entry confirmed the effect: from the SHA-256 of a 16-b
 
 **Constant-time comparison.** The receiver computes the tag and compares it with the one received. An ordinary string comparison may stop at the first difference, and the time it takes can reveal how much of a guess was right. GitHub's documentation warns against `==` and names functions such as `crypto.timingSafeEqual`.[^7] That function needs inputs of equal length and throws otherwise.[^8] See [[constant-time-comparison|constant-time comparison]].
 
-**Timestamps.** A tag proves that a message is genuine, not that it is new. A recorded message with its tag remains valid and can be sent again, which is a [[replay-attack|replay attack]]. Webhook schemes therefore include the time in the authenticated text, and the receiver rejects old messages. Stripe signs the timestamp together with the body, and its libraries allow a difference of five minutes by default.[^6] A timestamp that is sent beside the message but not covered by the tag offers no protection, because an attacker can change it.
+**Timestamps.** A tag proves that a message is genuine, not that it is new. A recorded message with its tag remains valid and can be sent again, which is a [[replay-attack|replay attack]]. Many webhook schemes therefore include the time in the authenticated text, and the receiver rejects old messages. Stripe signs the timestamp together with the body, and its libraries allow a difference of five minutes by default.[^6] GitHub's signature covers only the body.[^7] A timestamp that is sent beside the message but not covered by the tag offers no protection, because an attacker can change it.
 
 **Unambiguous input.** When several fields are joined, the boundaries must be clear. Without a separator, `ab` + `c` and `a` + `bc` give the same bytes and hence the same tag. Standard Webhooks joins the id, the timestamp and the body with full stops.[^5]
 

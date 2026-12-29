@@ -48,7 +48,7 @@ publish: 2026-12-31
 
 A [[large-language-model|language model]] knows only what was in its training data and what is in its prompt. A company's contracts or yesterday's price list are in neither. Retrieval-augmented generation closes the gap at the time of the question: a search finds the passages that seem relevant, the application adds them to the prompt, and the model writes an answer from them.
 
-The name comes from a paper by Patrick Lewis and others, first posted on 22 May 2020.[^1] Their system combined a text generator with a searchable index of Wikipedia and trained the two together. In current usage the term is broader and covers any pipeline that retrieves first and generates afterwards, usually with an unmodified model behind an API.
+The name comes from a paper by Patrick Lewis and others, first posted on 22 May 2020.[^1] Their system combined a text generator with a searchable index of Wikipedia and trained the generator together with the part that encodes the question, while the index stayed fixed.[^1] In current usage the term is broader and covers any pipeline that retrieves first and generates afterwards, usually with an unmodified model behind an API.
 
 Retrieval is not always needed. Anthropic's guide on the subject says that a knowledge base of less than 200,000 tokens, about 500 pages, can simply be included in the prompt, where [[prompt-caching|prompt caching]] lowers the cost of repeating it.[^2]
 
@@ -68,17 +68,17 @@ The work falls into two phases. Indexing happens ahead of time and again wheneve
 | Embedding | closeness of numeric vectors that represent meaning | paraphrases | can miss exact identifiers |
 | Hybrid | both, with the rankings merged | covers both cases | two indexes to maintain |
 
-BM25 scores a passage by how often the query's words occur in it, with diminishing returns for repetition, a correction for length, and more weight for rare words.[^4] An embedding model turns a text into a list of numbers, so that texts with similar meaning lie close together. Anthropic does not offer an embedding model of its own, and its documentation uses Voyage AI as an example provider.[^6] In the dense passage retrieval paper of April 2020, embeddings trained for the task beat a strong BM25 system by 9 to 19 percentage points in top-20 passage retrieval accuracy.[^3] Keyword search keeps its place for queries such as an error code, where the exact string matters.[^2]
+BM25 scores a passage by how often the query's words occur in it, with diminishing returns for repetition, a correction for length, and more weight for rare words.[^4] An embedding model turns a text into a list of numbers, so that texts with similar meaning lie close together. Anthropic does not offer an embedding model of its own, and its documentation uses Voyage AI as an example provider.[^6] In the dense passage retrieval paper of April 2020, embeddings trained for the task beat a strong BM25 system by 9 to 19 percentage points in top-20 passage retrieval accuracy on most of the datasets tested.[^3] Keyword search keeps its place for queries such as an error code, where the exact string matters.[^2]
 
 Rankings from two searches can be merged by position alone. Reciprocal rank fusion gives each passage the sum of 1 / (60 + rank) over the lists in which it appears.[^5]
 
-**Reranking.** A first search is fast and rough. A reranking model then scores each candidate against the question, and only the best go into the prompt. In Anthropic's experiments the first step returned 150 chunks and the reranker kept 20.[^2] The share of cases in which the relevant passage was missing from the top 20 fell at each stage:[^2]
+**Reranking.** A first search is fast and rough. A reranking model then scores each candidate against the question, and only the best go into the prompt. In Anthropic's experiments the first step returned 150 chunks and the reranker kept 20.[^2] The share of relevant passages missing from the top 20 fell at each stage:[^2]
 
 ![Bar chart of retrieval failure rates: embeddings 5.7 percent, contextual embeddings 3.7, with contextual BM25 2.9, with reranking 1.9.](figure:retrieval-augmented-generation-failure-rate.svg "Top-20 retrieval failure rate in Anthropic's experiments of September 2024.")
 
 These are one company's figures for its own test collections, not a prediction for others.
 
-**Generation.** The chosen passages are placed in the prompt with an instruction to answer from them and to say when they are not enough. More passages raise the chance that the right one is included, but they also use up the [[context-window|context window]] and can distract the model.[^2] Position can matter as well: a 2023 study found that the models it tested used information best at the beginning or the end of a long input.[^8]
+**Generation.** The chosen passages are placed in the prompt with an instruction to answer from them and to say when they are not enough. More passages raise the chance that the right one is included, but they also use up the [[context-window|context window]] and can distract the model.[^2] Position can matter as well: a 2023 study found that the models it tested often used information best at the beginning or the end of a long input.[^8]
 
 **Citing sources.** An answer is easier to check when each statement points to a passage. The Claude API accepts passages as `search_result` blocks, which carry a source, a title and text, and can return [[citations|citations]] to them.[^7][^10] The blocks can be sent in a user message or returned by a [[tool-use|tool]]. In the second form the model decides when to search and with which words.
 

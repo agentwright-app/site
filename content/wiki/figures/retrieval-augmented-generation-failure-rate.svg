@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 182">
-  <title>Share of cases in which the relevant passage was missing from the top 20: embeddings 5.7 percent, contextual embeddings 3.7 percent, with contextual BM25 2.9 percent, with reranking as well 1.9 percent.</title>
+  <title>Share of relevant passages missing from the top 20: embeddings 5.7 percent, contextual embeddings 3.7 percent, with contextual BM25 2.9 percent, with reranking as well 1.9 percent.</title>
   <text class="t t-sm" x="4" y="25">Embeddings</text>
   <rect class="fill-soft stroke" x="160" y="8" width="228.0" height="24" rx="2"/>
   <text class="t t-sm t-b" x="396.0" y="25">5.7%</text>
