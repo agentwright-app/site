@@ -91,7 +91,7 @@ For work that outgrows one window the article describes three techniques:[^1]
 | Technique | What happens | Suits, according to the article |
 |---|---|---|
 | [[compaction|Compaction]] | the conversation is summarised and continues from the summary | tasks with much back-and-forth |
-| Structured note-taking | the agent writes notes outside the window and reads them back later | iterative work with clear milestones |
+| Structured&nbsp;note-taking | the agent writes notes outside the window and reads them back later | iterative work with clear milestones |
 | Sub-agents | separate agents explore in their own windows and return a condensed result, often 1,000 to 2,000 tokens | complex research and analysis |
 
 ![A main context window in the centre. Compaction replaces old turns with a summary; notes are written to a file and read back; a sub-agent works in its own window and returns a short result](figure:context-engineering-long.svg "Three ways to keep the main window small during a long task.")
