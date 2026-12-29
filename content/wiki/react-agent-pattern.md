@@ -62,7 +62,7 @@ The paper reports these scores in percent for the model PaLM-540B with prompting
 | Chain of thought | 29.4 | 56.3 |
 | Actions only | 25.7 | 58.9 |
 | ReAct | 27.4 | 60.9 |
-| Best combination of ReAct with self-consistent chain of thought | 35.1 | 64.6 |
+| Best combination of ReAct with self-consistent chain of thought (a different one for each benchmark) | 35.1 | 64.6 |
 
 ReAct alone was thus not better everywhere: on HotpotQA it was slightly behind chain of thought, and the best results came from combining the two, so that the model could use both its own knowledge and looked-up facts. On two interactive benchmarks, ALFWorld and WebShop, ReAct prompting exceeded imitation and reinforcement learning methods by 34 and 10 percentage points in success rate.[^1]
 
@@ -91,7 +91,7 @@ In the original form everything is one text. The program has to find the action 
 
 With interleaved thinking the model can reason again after each tool result, which corresponds to the thought that follows an observation.[^5] The control flow around it is the [[agent-loop|agent loop]]; Anthropic's article on agents describes agents in similar terms, as models that use tools based on feedback from the environment in a loop.[^7]
 
-The text form does not carry over to every current model. The Claude documentation states that a prompt asking for the model's reasoning in the output in a fixed format can be refused with the category `reasoning_extraction`, and lists the models concerned.[^6] In a test on 29 December 2026, a classic prompt with `Thought:` lines was refused by Claude Opus 5.6, Sonnet 5.6, Haiku 5.5 and Opus 5, while Claude Sonnet 5, Opus 4.6, Sonnet 4.6 and Haiku 4.5 followed it. The documented alternatives are to use thinking blocks, or to ask for a short explanation.[^6] In the same test, the models that followed the format invented their own observations when no stop sequence was set.
+The text form does not carry over to every current model. The Claude documentation states that a prompt asking for the model's reasoning in the output in a fixed format can be refused with the category `reasoning_extraction`, and lists the models concerned.[^6] In a small test on 29 December 2026, with four to seven runs per model, a classic prompt with `Thought:` lines was refused by Claude Opus 5.6, Sonnet 5.6, Haiku 5.5 and Opus 5, while Claude Sonnet 5, Opus 4.6, Sonnet 4.6 and Haiku 4.5 followed it. Another prompt or a later date may give another result. The documented alternatives are to use thinking blocks, or to ask for a short explanation.[^6] In the same test, the models that followed the format invented their own observations in the two runs each that had no stop sequence.
 
 ### Successors
 

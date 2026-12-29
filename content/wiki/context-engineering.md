@@ -98,7 +98,7 @@ For work that outgrows one window the article describes three techniques:[^1]
 
 The lightest form of compaction is clearing old tool results, since a raw result deep in the history is rarely needed again.[^1] The Claude API offers this as a beta feature (`clear_tool_uses_20250919`): by default it starts at 100,000 input tokens and keeps the last three tool uses.[^3] For notes there is a [[agent-memory|memory tool]], whose files are stored by the application.[^6] Splitting work among agents has its own cost: Anthropic reported that its multi-agent research system used about 15 times as many tokens as a chat.[^7]
 
-Removing content always risks removing something that was needed. In a test on 29 December 2026, a conversation with six file reads shrank from 32,219 to 11,271 input tokens when the API cleared all but the last two results. Asked how many files had been read, Claude Opus 5.6 and Sonnet 5.6 still answered six; Claude Haiku 5.5 answered two and explained that the other results had been cleared.
+Removing content always risks removing something that was needed. In a test on 29 December 2026, a conversation with six file reads shrank from 32,219 to 11,271 input tokens when the API cleared all but the last two results. Asked how many files had been read, Claude Opus 5.6 and Sonnet 5.6 still answered six; Claude Haiku 5.5 answered two and explained that the other results had been cleared. In a second run with similar files, Haiku 5.5 answered six but said that it could no longer see the contents of four of them. These are single runs, and answers can vary.
 
 Clearing also changes the prefix of the request, so cached content after that point has to be written again.[^3]
 

@@ -49,6 +49,15 @@ sources:
   - title: Failed payments - Polar Docs
     url: https://polar.sh/docs/features/subscriptions/failed-payments
     read: 2026-12-29
+  - title: Orders and subscriptions - Polar Docs
+    url: https://polar.sh/docs/concepts/orders-and-subscriptions
+    read: 2026-12-29
+  - title: subscription.revoked (webhook reference, API version 2026-10) - Polar Docs
+    url: https://polar.sh/docs/api-reference/2026-10/subscription_revoked
+    read: 2026-12-29
+  - title: subscription.cycled (webhook reference, API version 2026-10) - Polar Docs
+    url: https://polar.sh/docs/api-reference/2026-10/subscription_cycled
+    read: 2026-12-29
 updated: 2027-01-04
 publish: 2027-01-04
 ---
@@ -69,20 +78,22 @@ A plan combines a price with an interval, commonly a month or a year. In Polar t
 
 The status says what stage the agreement is in. Applications usually derive access from it.
 
-| Stage | Stripe[^1] | Polar[^9][^13] |
+| Stage | Stripe[^1] | Polar[^14] |
 |---|---|---|
 | First payment not completed | `incomplete`, after 23 hours `incomplete_expired` | `incomplete` |
 | Trial | `trialing` | `trialing` |
 | Paid and running | `active` | `active` |
 | Renewal payment failed | `past_due` | `past_due` |
-| Retries exhausted | `canceled`, `unpaid` or still `past_due`, depending on settings | `canceled` |
+| Retries exhausted | `canceled`, `unpaid` or still `past_due`, depending on settings | `canceled` or `unpaid` (see below) |
 | Ended | `canceled` | `canceled` |
 
-![State diagram: trialing leads to active; a failed renewal leads from active to past_due; a successful retry leads back to active; exhausted retries or a cancellation lead to canceled](figure:subscription-billing-states.svg "The common path of a subscription. Providers add further states, such as incomplete or paused.")
+Polar's pages differ on the status after the last failed retry. The guide to failed payments and the overview of statuses say that the subscription moves to `canceled`;[^13][^14] the webhook reference for `subscription.revoked` says that the status becomes `unpaid`.[^15] The overview advises treating `unpaid` as ended,[^14] so code that handles both values the same way is correct in either case.
+
+![State diagram: trialing leads to active; a failed renewal leads from active to past_due; a successful retry leads back to active; exhausted retries or a cancellation lead to canceled](figure:subscription-billing-states.svg "The common path of a subscription. Providers add further states, such as incomplete, unpaid or paused.")
 
 ### Trials
 
-During a trial the subscription exists but nothing is charged for it yet. Stripe sends a `customer.subscription.trial_will_end` event three days before the end,[^2] and creates an invoice when the trial is over.[^5] A trial may start with or without a payment method. Without one, the seller decides what happens at the end; Stripe can cancel the subscription, pause it or create an invoice.[^5] Polar puts a trial that ends without a payment method into the status `trial_ended`.[^12]
+During a trial the subscription exists but nothing is charged for it yet. Stripe sends a `customer.subscription.trial_will_end` event three days before the end,[^2] and creates an invoice when the trial is over.[^5] Its documentation now calls these free trial periods a legacy method and recommends *trial offers* for new integrations.[^5] A trial may start with or without a payment method. Without one, the seller decides what happens at the end; Stripe can cancel the subscription, pause it or create an invoice.[^5] Polar puts a trial that ends without a payment method into the status `trial_ended`.[^12]
 
 ### Changing plans
 
@@ -98,10 +109,10 @@ At the end of a period the provider creates an invoice (in Polar, an order) and 
 
 | | Stripe[^7] | Polar[^13] |
 |---|---|---|
-| Retry schedule | Smart Retries choose the times; new accounts start with up to 8 tries within 2 weeks. A custom schedule allows up to 3 retries | 2, 7, 14 and 21 days after the failure |
-| Hard declines, such as a stolen card | a retry goes through only after a new payment method is added | only the last attempt, on day 21, is made |
+| Retry schedule | Smart Retries choose the times; new accounts start with up to 8 retries within 2 weeks. A custom schedule allows up to 3 retries | 2, 7, 14 and 21 days after the failure |
+| Hard declines, such as a lost card | a retry goes through only after a new payment method is added | only the last attempt, on day 21, is made |
 | Access meanwhile | decided by the application | benefits are revoked at once, unless a grace period of 2, 7, 14 or 21 days is set |
-| After the last try | cancel, mark `unpaid` or leave `past_due` | the subscription is canceled |
+| After the last try | cancel, mark `unpaid` or leave `past_due` | the subscription is revoked and benefits end |
 
 A failed first payment is a different case. In Stripe the subscription is then `incomplete`, and the customer has to complete it.[^1]
 
@@ -116,15 +127,16 @@ Ending a subscription and returning money are separate actions. A canceled Strip
 
 Most changes happen without the customer being present, so an application learns of them from events:
 
-| Moment | Stripe[^2] | Polar[^9] |
+| Moment | Stripe[^2] | Polar[^9][^16] |
 |---|---|---|
 | Created | `customer.subscription.created` | `subscription.created` |
-| Renewed | `invoice.paid` | `subscription.cycled` |
+| New period begins | `customer.subscription.updated` | `subscription.cycled` |
+| Renewal paid | `invoice.paid` | `order.paid` |
 | Payment failed | `invoice.payment_failed` | `subscription.past_due` |
 | Changed | `customer.subscription.updated` | `subscription.updated` |
 | Ended | `customer.subscription.deleted` | `subscription.revoked` |
 
-Stripe does not guarantee that events arrive in order, and may deliver the same event more than once.[^8] A handler therefore needs a [[webhook-signature-verification|signature check]], [[idempotency|idempotent]] processing, and a way to tell old news from new, for example by fetching the current object from the API.
+Polar sends `subscription.cycled` when the new period begins, whether or not the renewal payment succeeds, so it does not prove a payment.[^16] Stripe does not guarantee that events arrive in order, and may deliver the same event more than once.[^8] A handler therefore needs a [[webhook-signature-verification|signature check]], [[idempotency|idempotent]] processing, and a way to tell old news from new, for example by fetching the current object from the API.
 
 ## Example
 

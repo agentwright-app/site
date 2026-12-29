@@ -72,7 +72,7 @@ The request's `thinking` object selects a mode. The documentation's per-model ta
 | Claude Opus 4.6 | off | adaptive | extended (deprecated) | off |
 | Claude Opus 4.5 | off | 400 error | extended | off |
 
-**Manual mode** (`type: "enabled"`) sets `budget_tokens`, at least 1,024 and normally below `max_tokens`; the budget is a target rather than a strict cap. The documentation now calls it deprecated: Claude Opus 4.6 and Sonnet 4.6 still accept it, models numbered 4.7 or higher reject it with a 400 error, and on Claude Opus 4.5, Sonnet 4.5 and Haiku 4.5 it is the only mode.[^3] **Adaptive mode** has no budget. The model judges each request, so a simple question may get no thinking block at all, and the documentation warns against code that assumes every assistant turn starts with one.[^2] The main control is the [[effort-parameter|effort level]], `output_config.effort` (`low`, `medium`, `high`, `xhigh` or `max`, with the available levels and the default varying by model);[^2] `max_tokens` remains the hard limit on thinking and answer together.[^11]
+**Manual mode** (`type: "enabled"`) sets `budget_tokens`, at least 1,024 and normally below `max_tokens`; the budget is a target rather than a strict cap. The documentation now calls it deprecated: Claude Opus 4.6 and Sonnet 4.6 still accept it, models numbered 4.7 or higher reject it with a 400 error, and on Claude Opus 4.5, Sonnet 4.5 and Haiku 4.5 it is the only mode.[^3] **Adaptive mode** has no budget. The model judges each request, so a simple question may get no thinking block at all, and the documentation says that code has to handle responses with and without one.[^2] The main control is the [[effort-parameter|effort level]], `output_config.effort` (`low`, `medium`, `high`, `xhigh` or `max`, with the available levels and the default varying by model);[^2] `max_tokens` remains the hard limit on thinking and answer together.[^11]
 
 ### What comes back
 
@@ -82,7 +82,7 @@ Each thinking block carries a `signature`, an encrypted copy of the full reasoni
 
 ### Tool use
 
-A tool-use loop counts as one assistant turn. When the application returns tool results, it must pass every thinking block from the assistant message back complete and unmodified.[^8] The documentation states that editing, reordering or dropping part of a run of blocks returns a 400 error,[^7] and that dropping all of them loses the reasoning even when there is no error.[^8] Not every change is caught: in a test on 22 December 2026 with single thinking blocks, a changed or missing `signature` was rejected with a 400 error, but edited summary text beside an intact signature was accepted on Claude Opus 5.6, Sonnet 5.5 and Haiku 5.5. The application therefore has to preserve the blocks itself. With adaptive thinking the model can also think between tool calls (*interleaved thinking*) without any header.[^1] Forced tool use (`tool_choice` of `any` or `tool`) returns a 400 error in manual mode, and some models do not support it at all.[^8] In a test on 29 December 2026, Claude Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, Fable 5.2 and Fable 5.1 rejected it on every request, while Claude Haiku 5.5, Opus 5 and Sonnet 5 accepted it.
+A tool-use loop counts as one assistant turn. When the application returns tool results, it must pass every thinking block from the assistant message back complete and unmodified.[^8] The documentation states that editing, reordering or dropping part of a run of blocks returns a 400 error,[^7] and that dropping all of them loses the reasoning even when there is no error.[^8] Not every change is caught: in a test on 22 December 2026 with single thinking blocks, a changed or missing `signature` was rejected with a 400 error, but edited summary text beside an intact signature was accepted on Claude Opus 5.6, Sonnet 5.5 and Haiku 5.5. The application therefore has to preserve the blocks itself. With adaptive thinking the model can also think between tool calls (*interleaved thinking*) without any header.[^3] Forced tool use (`tool_choice` of `any` or `tool`) returns a 400 error in manual mode, and some models do not support it at all.[^8] In a test on 29 December 2026, Claude Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, Fable 5.2 and Fable 5.1 rejected it on every request, while Claude Haiku 5.5, Opus 5 and Sonnet 5 accepted it.
 
 ### Cost, cache and context
 
@@ -153,7 +153,7 @@ Of 348 billed output tokens, 312 were reasoning that the response did not show. 
 
 ## History
 
-Prompting a model to write out intermediate steps before an answer, called [[chain-of-thought|chain-of-thought]] prompting, was studied by Wei and others in a paper first submitted on 28 January 2022.[^6] Extended thinking in the API is a trained, separate channel for such reasoning:
+Prompting a model to write out intermediate steps before an answer, called [[chain-of-thought|chain-of-thought]] prompting, was studied by Wei and others in a paper first submitted on 28 January 2022.[^6] Extended thinking in the API returns such reasoning separately from the answer:
 
 | Date | Event |
 |---|---|

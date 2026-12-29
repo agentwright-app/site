@@ -56,7 +56,7 @@ Which levels exist depends on the model, and so does the default. As documented 
 |---|---|---|
 | Claude Opus 5.6, Opus 5.5, Sonnet 5.6, Haiku 5.5 | all five | `medium` |
 | Other models numbered 4.7 or later, such as Claude Opus 5 and Sonnet 5.5 | all five | `high` |
-| Claude Opus 4.6, Sonnet 4.6 | `low`, `medium`, `high`, `max` | `high` |
+| Claude Opus 4.6, Sonnet 4.6, Mythos Preview | `low`, `medium`, `high`, `max` | `high` |
 | Claude Opus 4.5 | `low`, `medium`, `high` | `high` |
 
 Leaving the field out is the same as setting the default.[^1] Test requests on the same day agreed with the table; a level that a model lacks returned a 400 error that lists the supported ones, and Claude Haiku 4.5 rejected the parameter altogether.
@@ -69,7 +69,7 @@ Effort applies to every output token: the text, the tool calls with their argume
 - **Tool calls.** At lower levels the model tends to combine operations into fewer calls and to act without a preamble; at higher levels it makes more calls, explains its plan and writes more detailed summaries.[^1]
 - **Length of the answer.** This varies by model. For Claude Fable 5.2 the documentation says that effort barely changes how long the replies are, and recommends the prompt for that.[^1]
 
-Effort replaced the thinking budget as the recommended control of thinking depth. On Claude Opus 4.5, which still uses `budget_tokens`, both can be set.[^1] Where thinking can be switched off on a current model (Claude Haiku 5.5 and Opus 5), doing so is allowed only at `high` or below; `xhigh` and `max` return a 400 error.[^4]
+Effort replaced the thinking budget as the recommended control of thinking depth. On Claude Opus 4.5, which still uses `budget_tokens`, both can be set.[^1] On Claude Haiku 5.5 and Opus 5, thinking can be switched off only at `high` or below; together with `xhigh` or `max` the request returns a 400 error.[^4] Claude Sonnet 5 has no such limit.[^4]
 
 ### Cost and latency
 
@@ -83,17 +83,17 @@ Output tokens cost the same at every level; a higher level costs more because it
 
 ![Bar chart of average output tokens for Claude Haiku 5.5: low 3,929, medium 3,895, high 4,816, xhigh 9,629 and max 22,985](figure:effort-parameter-tokens.svg "One puzzle on Claude Haiku 5.5, average of three runs per level: the top levels account for most of the growth.")
 
-The three lower levels were hardly distinguishable here, while `max` used two to six times as many tokens as `medium`. One easy puzzle says little about other work. The documentation advises comparing levels on one's own tasks, notes that `max` can use many more tokens for no gain, and warns that levels are calibrated per model, so that the same name does not mean the same amount of thinking after a model change.[^1]
+The three lower levels were hardly distinguishable here, while `max` used two to six times as many tokens as `medium`. One puzzle and three runs per level say little about other work. The documentation advises comparing levels on one's own tasks, notes that `max` can use many more tokens for no gain, and warns that levels are calibrated per model, so that the same name does not mean the same amount of thinking after a model change.[^1]
 
 ### Prompt caching
 
 The top-level effort value is part of the rendered prompt, so changing it between requests can invalidate a [[prompt-caching|prompt cache]]. On Claude Opus 5, Sonnet 5, Fable 5 and earlier models, a change can lose the cached tools and system prompt as well as the messages; on other models it can lose the messages only. Setting the default explicitly changes nothing.[^3]
 
-To vary the level inside a conversation, the API has *per-message effort*, a beta feature. A message with `role: "system"`, empty `content` and its own `output_config.effort` is appended to the conversation, and the top-level value stays as it was. The new level applies from the next user turn with new input, and the cached prefix still matches. The request needs the header `anthropic-beta: mid-conversation-output-config-2026-07-01`. Models such as Claude Fable 5 do not support it and return a 400 error.[^2]
+To vary the level inside a conversation, the API has *per-message effort*, a beta feature. A message with `role: "system"`, empty `content` and its own `output_config.effort` is appended to the conversation, and the top-level value stays as it was. The new level applies from the next user turn with new input, and the cached prefix still matches. The request needs the header `anthropic-beta: mid-conversation-output-config-2026-07-01`. Models such as Claude Fable 5 do not support it and return a 400 error, as does a change of level while thinking is switched off.[^2]
 
 ![Two conversations. Changing the top-level value from medium to high: the cached messages are processed again. Appending a system message with the new level: everything before it is still read from the cache](figure:effort-parameter-cache.svg "A top-level change can lose the cached messages; an appended per-message change does not.")
 
-In a test on 29 December 2026, changing the top-level value from `medium` to `high` in a three-turn conversation lost the cached messages on Claude Opus 5.6 and Sonnet 5.6, the whole prefix on Opus 5, and nothing on Haiku 5.5. With per-message effort all four kept the full cache, provided the beta header had been sent from the first request: on Opus 5, adding the header partway was itself enough to miss the cache.
+In a test on 29 December 2026, changing the top-level value from `medium` to `high` in a three-turn conversation lost the cached messages on Claude Opus 5.6 and Sonnet 5.6, the whole prefix on Opus 5, and nothing on Haiku 5.5. The shape of the conversation mattered: with only two turns and the cache breakpoint on the first message, Opus 5.6 and Sonnet 5.6 lost nothing either. With per-message effort all four kept the full cache, provided the beta header had been sent from the first request: on Opus 5, adding the header partway was itself enough to miss the cache.
 
 ## Example
 

@@ -42,7 +42,7 @@ The tool is enabled by an entry in `tools` with two fixed fields and no other pa
 |---|---|
 | `code_execution_20250522` | legacy, Python only |
 | `code_execution_20250825` | Bash commands and file operations |
-| `code_execution_20260120` | adds programmatic tool calling and a Python state that persists |
+| `code_execution_20260120` | adds programmatic tool calling and a Python state that persists (neither works on Claude Haiku 4.5) |
 | `code_execution_20260521` | same runtime; the description tells Claude about a limit of 90 seconds per Python cell in programmatic tool calling |
 
 None of the last three needs a beta header. The dynamic filtering of the web search tool, from version `web_search_20260209`, needs `code_execution_20260120` or later where both are declared.[^1]
@@ -80,7 +80,7 @@ A program that fails is an ordinary result with a non-zero `return_code`. When t
 
 Two [[stop-reason|stop reasons]] need handling:[^2]
 
-- **`pause_turn`.** The API can pause a long turn. The response is sent back unchanged, with the same tools, and the model continues. In one test, a request for 60 separate commands paused after 50 results; the last block was a call that had not run yet.
+- **`pause_turn`.** The API can pause a long turn. The response is sent back unchanged, with the same tools and the `container` ID, and the model continues. Without the ID the turn goes on in a new container and its earlier files are lost. In one test, a request for 60 separate commands paused after 50 results; the last block was a call that had not run yet.
 - **`tool_use`.** If the model calls a client tool and code execution together, the code execution call comes back without a result. It runs after the application has returned its own `tool_result`.
 
 ### Pricing and limits

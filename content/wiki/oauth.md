@@ -60,7 +60,7 @@ publish: 2027-01-04
 
 Without a delegation protocol, a user who wants one program to read data held by another service would have to hand over a password, which gives full and lasting access. OAuth separates the two: the user signs in at the service's own authorization server and approves a request, and the program receives a token that stands for that approval, with a limited scope and lifetime.[^1]
 
-OAuth is about authorization, meaning what a client may do. Version 2.0 was published as RFC 6749 in October 2012.[^1] OAuth 2.1 is a draft, not yet an RFC, that merges later security practice into the core text.[^2] This article uses the [[model-context-protocol|Model Context Protocol]] (MCP) as its worked case, because the protocol builds its authorization on OAuth 2.1.[^3]
+OAuth is about authorization, meaning what a client may do. Version 2.0 was published as RFC 6749 in October 2012.[^1] OAuth 2.1 is a draft, not yet an RFC (version 18, dated 11 December 2026), that merges later security practice into the core text.[^2] This article uses the [[model-context-protocol|Model Context Protocol]] (MCP) as its worked case, because the protocol builds its authorization on OAuth 2.1.[^3]
 
 ## How it works
 
@@ -91,7 +91,7 @@ A token should also be tied to its destination. With the `resource` parameter (R
 
 According to the draft, the main differences are:[^2]
 
-- PKCE is required for the authorization code flow.
+- PKCE is part of the authorization code flow by default, and its `plain` method is removed.
 - Redirect addresses are compared by exact string matching.
 - The implicit grant and the password grant are omitted.
 - Access tokens may not be sent in the query string of a URL.
@@ -113,7 +113,7 @@ Authorization is optional in MCP. Servers reached over HTTP that support it shou
 | Client ID Metadata Document | the client identifier is an HTTPS address of a JSON file that describes the client | recommended (SHOULD) |
 | Dynamic Client Registration (RFC 7591)[^11] | the client registers itself through an endpoint and receives an identifier | deprecated; optional, kept for backwards compatibility |
 
-Dynamic registration was the recommended method in earlier revisions, so older guides still present it as the normal way.
+Dynamic registration was recommended in the revisions of March and June 2025,[^12][^13] so older guides still present it as the normal way.
 
 **Requests.** The client must use PKCE, with the `S256` method when it can, and must refuse to continue if the server's metadata does not show PKCE support.[^6] It must send the `resource` parameter in both the authorization and the token request.[^3]
 
@@ -139,7 +139,7 @@ const resource = "https://mcp.example.com/mcp";
 const url = new URL("https://auth.example.com/authorize");
 url.search = new URLSearchParams({
   response_type: "code", client_id: "https://app.example.com/client.json",
-  redirect_uri: "http://127.0.0.1:3000/callback", scope: "files:read", state: "af0ifjsldkj",
+  redirect_uri: "http://localhost:3000/callback", scope: "files:read", state: "af0ifjsldkj",
   code_challenge: challengeOf(verifier), code_challenge_method: "S256", resource,
 });
 console.log([...url.searchParams.keys()].join(" "));
