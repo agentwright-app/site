@@ -163,7 +163,7 @@ The first schema would be rejected; the fixed one moves the minimum into the des
 - **Exact string comparison of enum values.** On Claude 5.5 and earlier models, casing can differ.[^7]
 - **Maps with unknown keys.** With `additionalProperties: false`, an object without listed properties can only come back as `{}`; the documentation suggests an array of key–value items.[^6]
 - **Marking every tool strict.** On Claude 5.5 and earlier models, optional parameters and unions count against shared limits;[^7] the documentation advises making only critical tools strict.[^8]
-- **Combining with citations or prefill.** Both are documented as incompatible with JSON outputs.[^1]
+- **Combining with [[citations|citations]] or prefill.** Both are documented as incompatible with JSON outputs.[^1]
 - **Changing the schema per request.** Each new structure compiles a new grammar and breaks the prompt cache.[^1]
 
 ## History

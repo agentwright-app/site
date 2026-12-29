@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 176">
+  <title>An answer sentence with a citation points to the passage in the document with its position.</title>
+  <text class="t t-b" x="4" y="16">Answer</text>
+  <rect class="box" x="2" y="24" width="252" height="36" rx="6"/>
+  <text class="t t-sm" x="12" y="47">Water it twice a week.</text>
+  <rect class="fill-accent" x="214" y="32" width="30" height="20" rx="3"/>
+  <text class="t t-sm t-b t-mid" x="229" y="47">[1]</text>
+  <path class="arrow-accent" d="M229 60 V98"/>
+  <text class="t t-b" x="4" y="92">Document</text>
+  <rect class="box" x="2" y="102" width="252" height="70" rx="6"/>
+  <text class="t t-sm" x="12" y="122">Care sheet.</text>
+  <rect class="fill-accent" x="8" y="128" width="240" height="20" rx="3"/>
+  <text class="t t-sm" x="12" y="143">Water the fern twice a week.</text>
+  <text class="t t-sm muted" x="12" y="163">characters 14 to 43</text>
+</svg>

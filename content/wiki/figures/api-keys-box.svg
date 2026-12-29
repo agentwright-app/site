@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 216">
+  <title>A user sends a request with a key issued by the application. The application server checks it and calls the model API with the provider key.</title>
+  <rect class="box" x="48" y="2" width="160" height="34" rx="6"/><text class="t t-b t-mid" x="128.0" y="24.0">User's program</text>
+  <path class="arrow" d="M128 36 V68"/>
+  <text class="t t-sm" x="136" y="57">application's key</text>
+  <rect class="box-accent" x="28" y="72" width="200" height="62" rx="6"/>
+  <text class="t t-b t-mid" x="128" y="95">Application server</text>
+  <text class="t t-sm t-mid" x="128" y="117">checks key, sets limits</text>
+  <path class="arrow-accent" d="M128 134 V168"/>
+  <text class="t t-sm" x="136" y="156">provider key</text>
+  <rect class="box" x="48" y="172" width="160" height="36" rx="6"/><text class="t t-b t-mid" x="128.0" y="195.0">Model API</text>
+</svg>

@@ -96,7 +96,7 @@ Some request settings are part of the cached prefix even though they are not tex
 | Change between requests | Cached levels lost |
 |---|---|
 | Tool definitions (names, descriptions, parameters) | tools, system, messages |
-| Web search or citations toggled; speed setting changed | system, messages |
+| Web search or [[citations|citations]] toggled; speed setting changed | system, messages |
 | `tool_choice` changed (for example from `auto` to `any`) | messages |
 | Images added or removed anywhere | messages |
 | Thinking parameters changed | messages, and on some models tools and system too |

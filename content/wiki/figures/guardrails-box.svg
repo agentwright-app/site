@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 220">
+  <title>User input passes an input check to the model. The model's tool calls pass a gate to the tools. The answer passes an output check to the user.</title>
+  <rect class="box" x="4" y="2" width="110" height="34" rx="6"/><text class="t t-b t-mid" x="59.0" y="24.0">User input</text>
+  <path class="arrow" d="M59 36 V54"/>
+  <rect class="box-accent" x="4" y="58" width="110" height="34" rx="6"/><text class="t t-sm t-mid" x="59.0" y="80.0">input check</text>
+  <path class="arrow" d="M59 92 V110"/>
+  <rect class="box" x="4" y="114" width="110" height="38" rx="6"/><text class="t t-b t-mid" x="59.0" y="138.0">Model</text>
+  <path class="arrow" d="M114 133 H138"/>
+  <rect class="box-accent" x="142" y="114" width="110" height="38" rx="6"/><text class="t t-sm t-mid" x="197.0" y="138.0">tool gate</text>
+  <path class="arrow" d="M197 114 V96"/>
+  <rect class="box" x="142" y="58" width="110" height="34" rx="6"/><text class="t t-b t-mid" x="197.0" y="80.0">Tools</text>
+  <path class="arrow" d="M59 152 V170"/>
+  <rect class="box-accent" x="4" y="174" width="110" height="34" rx="6"/><text class="t t-sm t-mid" x="59.0" y="196.0">output check</text>
+  <path class="arrow" d="M114 191 H138"/>
+  <rect class="box" x="142" y="174" width="110" height="34" rx="6"/><text class="t t-b t-mid" x="197.0" y="196.0">User</text>
+</svg>

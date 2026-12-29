@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 206">
+  <title>Two timelines of a response. Refusal before any output: content is empty, and billing depends on the category. Refusal partway: some output was generated, is to be discarded, and input and output so far are billed.</title>
+  <text class="t t-b" x="4" y="16">Refused before any output</text>
+  <rect class="box" x="4" y="26" width="110" height="32" rx="6"/>
+  <text class="t t-sm t-mid" x="59" y="47">input</text>
+  <path class="arrow" d="M114 42 H146"/>
+  <rect class="box-accent" x="150" y="26" width="76" height="32" rx="6"/>
+  <text class="t t-sm t-mid" x="188" y="47">refusal</text>
+  <text class="t t-code" x="240" y="38">content: [ ]</text>
+  <text class="t t-sm" x="240" y="56">billed in some categories</text>
+  <path class="line dashed" d="M4 84 H436"/>
+  <text class="t t-b" x="4" y="112">Refused partway through</text>
+  <rect class="box" x="4" y="122" width="110" height="32" rx="6"/>
+  <text class="t t-sm t-mid" x="59" y="143">input</text>
+  <path class="arrow" d="M114 138 H146"/>
+  <rect class="fill-soft stroke dashed" x="150" y="122" width="126" height="32" rx="6"/>
+  <text class="t t-sm t-mid" x="213" y="143">partial output</text>
+  <path class="arrow" d="M276 138 H308"/>
+  <rect class="box-accent" x="312" y="122" width="76" height="32" rx="6"/>
+  <text class="t t-sm t-mid" x="350" y="143">refusal</text>
+  <path class="line dashed" d="M213 154 V174"/>
+  <text class="t t-sm t-mid" x="213" y="190">discard, including tool calls</text>
+  <text class="t t-sm" x="312" y="174">input and output</text>
+  <text class="t t-sm" x="312" y="190">so far are billed</text>
+</svg>

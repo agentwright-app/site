@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 190">
+  <title>A request goes to safety classifiers, which either pass it on to an answer with stop reason end_turn or stop it with stop reason refusal. Both responses have status 200.</title>
+  <rect class="box" x="68" y="2" width="120" height="34" rx="6"/><text class="t t-b t-mid" x="128.0" y="24.0">Request</text>
+  <path class="arrow" d="M128 36 V54"/>
+  <rect class="box-accent" x="48" y="58" width="160" height="34" rx="6"/><text class="t t-b t-mid" x="128.0" y="80.0">Safety classifiers</text>
+  <path class="arrow" d="M88 92 V120"/>
+  <path class="arrow-accent" d="M168 92 V120"/>
+  <rect class="box" x="4" y="124" width="116" height="62" rx="6"/>
+  <text class="t t-b t-mid" x="62" y="144">Answer</text>
+  <text class="t t-code t-mid" x="62" y="161">end_turn</text>
+  <text class="t t-sm t-mid" x="62" y="178">status 200</text>
+  <rect class="box-accent" x="136" y="124" width="116" height="62" rx="6"/>
+  <text class="t t-b t-mid" x="194" y="144">Refusal</text>
+  <text class="t t-code t-mid" x="194" y="161">refusal</text>
+  <text class="t t-sm t-mid" x="194" y="178">status 200</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 228">
+  <title>Left: a document divided into three sentences. Right: an answer in four text blocks. The blocks about water and light carry citations to sentences 2 and 3; the connecting words carry none.</title>
+  <text class="t t-b" x="4" y="16">Document, split by the API</text>
+  <text class="t t-b" x="264" y="16">Answer blocks</text>
+  <rect class="box" x="2" y="28" width="186" height="40" rx="6"/>
+  <text class="t t-sm" x="12" y="53">1  Care sheet.</text>
+  <rect class="box-accent" x="2" y="84" width="186" height="44" rx="6"/>
+  <text class="t t-sm" x="12" y="103">2  Water the fern</text>
+  <text class="t t-sm" x="28" y="119">twice a week.</text>
+  <rect class="box-accent" x="2" y="144" width="186" height="44" rx="6"/>
+  <text class="t t-sm" x="12" y="163">3  Keep it out of</text>
+  <text class="t t-sm" x="28" y="179">direct sun.</text>
+  <rect class="fill-soft stroke dashed" x="262" y="28" width="176" height="34" rx="6"/>
+  <text class="t t-sm" x="272" y="50">To care for the fern:</text>
+  <rect class="box" x="262" y="76" width="176" height="34" rx="6"/>
+  <text class="t t-sm" x="272" y="98">Water it twice a week.</text>
+  <rect class="fill-soft stroke dashed" x="262" y="124" width="176" height="34" rx="6"/>
+  <text class="t t-sm" x="272" y="146">Light:</text>
+  <rect class="box" x="262" y="172" width="176" height="34" rx="6"/>
+  <text class="t t-sm" x="272" y="194">Keep it out of the sun.</text>
+  <path class="arrow-accent" d="M262 93 H192"/>
+  <path class="arrow-accent" d="M262 189 L192 170"/>
+  <text class="t t-sm muted t-mid" x="220" y="222">Dashed blocks have no citation.</text>
+</svg>
