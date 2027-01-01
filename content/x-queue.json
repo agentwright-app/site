@@ -808,6 +808,12 @@
       "text": "Putting the user's language into the system prompt gives you one prompt cache per language.\n\nKeep one static rule (\"answer in the language of the user's latest message\") and put a known preference in the user turn instead."
     },
     {
+      "id": "t-20270103-1",
+      "at": "2027-01-03T02:00:00+09:00",
+      "community_id": "1670204079619055616",
+      "text": "\"Stay inside the repo\" in a prompt is a wish, not a limit.\n\nPut the limit in the file tool:\nresolve the real path, symlinks too\ncheck it starts with the workspace root\nif not, return \"outside workspace\" as the tool result\n\nThe model then picks another path. A prompt can only ask."
+    },
+    {
       "id": "h-20270103-b",
       "at": "2027-01-03T23:00:00+09:00",
       "community_id": "1493446837214187523",
@@ -820,6 +826,12 @@
       "text": "Team plans for an AI product do not need a new metering system.\n\nKeep usage per user and add the team id to each usage row. The cap check sums the team's month; the admin page groups the same rows by member."
     },
     {
+      "id": "t-20270104-1",
+      "at": "2027-01-04T02:00:00+09:00",
+      "community_id": "1493446837214187523",
+      "text": "One heavy user can sink a $20 flat plan.\n\nExample turn on Sonnet 5.6: 30k cached tokens ($0.003) + 2k new input ($0.004) + 800 output ($0.008) = $0.015.\n100 turns a day for 30 days = $45.\n\nThat is why plans in our kit carry a monthly token cap, checked before every model turn."
+    },
+    {
       "id": "h-20270104-b",
       "at": "2027-01-04T23:00:00+09:00",
       "community_id": "1838763245567369450",
@@ -830,6 +842,12 @@
       "at": "2027-01-05T01:00:00+09:00",
       "community_id": "1493446837214187523",
       "text": "Give your support agent a way out: an escalate_to_human tool with a reason, an urgency and a four-sentence summary.\n\nThe person who picks up the ticket reads the summary, not forty messages, and the user does not explain twice."
+    },
+    {
+      "id": "t-20270105-1",
+      "at": "2027-01-05T02:00:00+09:00",
+      "community_id": "1838763245567369450",
+      "text": "Evals on every push can cost more than the app.\n\nExample: 40 cases, 3 turns each, Sonnet 5.6, 8k input + 600 output per turn:\n$0.022 a turn, $2.64 a run.\n20 pushes a day: $52.80.\n\nRun recorded-response tests on every push. Run the live evals nightly or before a release."
     },
     {
       "id": "h-20270105-b",
